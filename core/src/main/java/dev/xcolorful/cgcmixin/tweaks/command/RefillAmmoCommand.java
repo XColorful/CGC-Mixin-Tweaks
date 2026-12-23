@@ -23,7 +23,7 @@ public final class RefillAmmoCommand {
     @NeedHumanReview
     @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("tacztweaks")
+        dispatcher.register(Commands.literal("cgcmtweaks")
                 .then(Commands.literal("refill_ammo")
                         .requires(source -> source.hasPermission(2))
                         .executes(context -> execute(List.of(context.getSource().getPlayerOrException()), context.getSource()))

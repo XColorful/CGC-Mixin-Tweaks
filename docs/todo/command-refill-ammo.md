@@ -1,4 +1,4 @@
-# 指令 `/tacztweaks refill_ammo`
+# 指令 `/cgcmtweaks refill_ammo`
 
 - **分类**：指令
 - **配置项**：无
@@ -10,10 +10,12 @@
 管理员指令（权限等级 2）：
 
 ```
-/tacztweaks refill_ammo [<targets>]
+/cgcmtweaks refill_ammo [<targets>]
 ```
 
 为指定玩家（默认执行者自己）背包内所有枪械补满弹匣与枪管子弹：设置 `bulletInBarrel=true`，并把当前弹药设为配件加成后的最大容量。
+
+> 注：当前 CGC 实现使用 `/cgcmtweaks` 作为指令根（与 modid 一致），不沿用旧模组的 `/tacztweaks` 前缀。
 
 ## TaCZ Tweaks 源码位置
 

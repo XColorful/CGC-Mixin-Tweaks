@@ -16,7 +16,7 @@
 |:--|:--|:--|
 | `6efb7b4` | F04 缴械效果（Disarm） | 注册 `cgcmtweaks:disarm` 状态效果（`FlagStatusEffect`，不可被常规方式清除）；`DisarmManager` 判断持有状态效果；混入 CGC 双端射手操作入口（瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸）与 `shoot`/`prone`/`refit` 的禁用状态判定；状态效果注册走 `forge-compat` 的 `ForgeStatusEffects`（`DeferredRegister`），核心层通过 `ModStatusEffects` 解耦访问 |
 | `8e34743` | F05 无尽弹药效果（Endless Ammo） | 注册 `cgcmtweaks:endless_ammo` 状态效果；混入 `LivingShooterAmmoCheck` 的 `hasInfiniteAmmoFeed` 与 `bypassGunFireConsumption`，持有者射击不消耗弹药、换弹不消耗备弹 |
-| `c301f8a` | F06 指令 `/tacztweaks refill_ammo` | 新增 `RefillAmmoCommand`，权限等级 2，支持 `[<targets>]`，补满背包内枪械弹匣（`getMagAmmoLimit`）与枪管子弹；在 `forge-compat` 监听 `RegisterCommandsEvent` 注册；补充中英文语言条目 |
+| `c301f8a` | F06 指令 `/cgcmtweaks refill_ammo` | 新增 `RefillAmmoCommand`，权限等级 2，支持 `[<targets>]`，补满背包内枪械弹匣（`getMagAmmoLimit`）与枪管子弹；在 `forge-compat` 监听 `RegisterCommandsEvent` 注册；补充中英文语言条目 |
 | `9735abd` | 文档 | 更新 `docs/todo/README.md` 中的迁移状态说明 |
 
 同时更新了 `TODO.md` 与 `docs/todo/` 下 F04–F06 对应文档的迁移状态。
@@ -49,8 +49,8 @@
 **F06 指令**
 
 - [ ] 无权限（权限等级 < 2）执行被拒绝
-- [ ] `/tacztweaks refill_ammo` 补满执行者背包内全部枪械的弹匣与枪管子弹
-- [ ] `/tacztweaks refill_ammo <targets>` 支持多目标与选择器
+- [ ] `/cgcmtweaks refill_ammo` 补满执行者背包内全部枪械的弹匣与枪管子弹
+- [ ] `/cgcmtweaks refill_ammo <targets>` 支持多目标与选择器
 - [ ] 配件扩容后的弹匣容量计算正确
 - [ ] 中英文成功提示文本显示正常
 
@@ -62,7 +62,7 @@
 
 - F04 中依赖未迁移功能的配置未接入：`capability.enabled` 属性（依赖 F03）、`cuffedCompat`（依赖 F14）、`disableWhileRowing` 与 `render=false`（依赖 F36）。
 - 状态效果未提供自定义图标贴图（`assets/cgcmtweaks/textures/mob_effect/*.png` 暂缺）。
-- 指令根名称沿用文档约定的 `/tacztweaks`，未额外注册 `/cgcmtweaks` 别名。
+- 指令根名称为 `/cgcmtweaks`（与 modid 一致），不沿用旧模组的 `/tacztweaks` 前缀。
 
 ## 后续更新要求
 
@@ -70,4 +70,5 @@
 
 ## 变更日志
 
-- 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增 debug 指令（`/tacztweaks debug ...`）；新增根目录 `TESTING.md` 主测试清单。
+- 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增 debug 指令（`/cgcmtweaks debug ...`）；新增根目录 `TESTING.md` 主测试清单。
+- 2026-12-23：指令根前缀由旧模组的 `/tacztweaks` 改为 modid `/cgcmtweaks`（F06 refill_ammo 与 debug 指令统一）。
