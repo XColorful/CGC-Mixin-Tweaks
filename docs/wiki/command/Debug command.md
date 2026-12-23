@@ -1,9 +1,15 @@
 [English](#English)
 
 # 调试指令
-> wiki 版本：`0.0.0`.0
+> wiki 版本：`0.0.0`.1
 
 ## 服务端指令
+
+### 补满弹药
+> _/cgcmtweaks refill_ammo [targets]_
+
+补满目标玩家背包内全部枪械的弹匣与枪管子弹
+- `targets`（目标选择器）：目标玩家列表，未指定时作用于执行者
 
 ### 查看状态
 > _/cgcmtweaks debug status_
@@ -29,9 +35,15 @@
 移除执行者身上的 `disarm` 与 `endless_ammo` 效果
 
 # English
-> wiki version: `0.0.0`.0
+> wiki version: `0.0.0`.1
 
 ## Server command
+
+### Refill ammo
+> _/cgcmtweaks refill_ammo [targets]_
+
+Refill magazine and barrel ammo for all guns in target players' inventories
+- `targets` (Target selector): Target player list; defaults to the executor when omitted
 
 ### Show status
 > _/cgcmtweaks debug status_
