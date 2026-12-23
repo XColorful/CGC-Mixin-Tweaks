@@ -12,6 +12,8 @@ TaCZ Tweaks（`v3` 分支 `3.0.0-alpha.12`）功能统计与 CGC 接入评估。
 
 每个功能的详细说明、源码位置与接入判断见 `docs/todo/` 下对应文档。
 
+各分支的处理记录、待测试项、测试状态与 PR 进度见 `docs/branchs/`（文件名对应分支名，如 [feature/status-effects-and-command](docs/branchs/feature/status-effects-and-command.md)）。
+
 ## 基础设施
 
 | 编号 | 功能 | 当前状态 | 简述 |
