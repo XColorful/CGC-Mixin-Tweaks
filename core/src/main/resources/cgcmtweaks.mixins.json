@@ -1,0 +1,10 @@
+{
+  "package": "dev.xcolorful.cgcmixin.tweaks.mixin",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "cgcmtweaks.refmap.json",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
