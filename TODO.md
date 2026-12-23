@@ -5,6 +5,7 @@ TaCZ Tweaks（`v3` 分支 `3.0.0-alpha.12`）功能统计与 CGC 接入评估。
 状态说明：
 
 - **待办**：尚未在 CGC Mixin Addon 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。简述末尾标注“部分可接入”者，表示仅部分环节可直接接入，其余需按 CGC 自身结构另做处理。
+- **已完成**：已在本仓库实现。
 - **CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
 - **阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
 - **不适用**：不属于 CGC 迁移范围（上游 V3 已移除，或仅服务于 TaCZ 原版/Crawl 体系）。
@@ -23,7 +24,7 @@ TaCZ Tweaks（`v3` 分支 `3.0.0-alpha.12`）功能统计与 CGC 接入评估。
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F04 | [缴械效果（Disarm）](docs/todo/effect-disarm.md) | 待办 | 状态效果：禁用持枪、射击、换弹等枪械操作 |
+| F04 | [缴械效果（Disarm）](docs/todo/effect-disarm.md) | 已完成 | 状态效果：禁用持枪、射击、换弹等枪械操作 |
 | F05 | [无尽弹药效果（Endless Ammo）](docs/todo/effect-endless-ammo.md) | 待办 | 状态效果：消耗型弹药 / 弹匣换弹不扣除物品 |
 | F06 | [指令 `/tacztweaks refill_ammo`](docs/todo/command-refill-ammo.md) | 待办 | 补满目标玩家枪械弹药 |
 
