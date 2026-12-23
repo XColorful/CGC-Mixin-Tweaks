@@ -1,4 +1,6 @@
 {
   "effect.cgcmtweaks.disarm": "Disarmed",
-  "effect.cgcmtweaks.endless_ammo": "Endless Ammo"
+  "effect.cgcmtweaks.endless_ammo": "Endless Ammo",
+  "cgcmtweaks.commands.refill_ammo.success.single": "Refilled ammo for %1$s",
+  "cgcmtweaks.commands.refill_ammo.success.multiple": "Refilled ammo for %1$s players"
 }

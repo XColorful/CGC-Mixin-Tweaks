@@ -26,7 +26,7 @@ TaCZ Tweaks（`v3` 分支 `3.0.0-alpha.12`）功能统计与 CGC 接入评估。
 | --- | --- | --- | --- |
 | F04 | [缴械效果（Disarm）](docs/todo/effect-disarm.md) | 已完成 | 状态效果：禁用持枪、射击、换弹等枪械操作 |
 | F05 | [无尽弹药效果（Endless Ammo）](docs/todo/effect-endless-ammo.md) | 已完成 | 状态效果：消耗型弹药 / 弹匣换弹不扣除物品 |
-| F06 | [指令 `/tacztweaks refill_ammo`](docs/todo/command-refill-ammo.md) | 待办 | 补满目标玩家枪械弹药 |
+| F06 | [指令 `/tacztweaks refill_ammo`](docs/todo/command-refill-ammo.md) | 已完成 | 补满目标玩家枪械弹药 |
 
 ## 按键动作
 

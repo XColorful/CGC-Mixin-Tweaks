@@ -1,4 +1,6 @@
 {
   "effect.cgcmtweaks.disarm": "缴械",
-  "effect.cgcmtweaks.endless_ammo": "无尽弹药"
+  "effect.cgcmtweaks.endless_ammo": "无尽弹药",
+  "cgcmtweaks.commands.refill_ammo.success.single": "已为 %1$s 补满弹药",
+  "cgcmtweaks.commands.refill_ammo.success.multiple": "已为 %1$s 名玩家补满弹药"
 }
