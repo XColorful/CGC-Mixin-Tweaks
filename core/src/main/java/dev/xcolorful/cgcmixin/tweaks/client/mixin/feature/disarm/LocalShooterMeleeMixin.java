@@ -1,9 +1,9 @@
 package dev.xcolorful.cgcmixin.tweaks.client.mixin.feature.disarm;
 
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.tweaks.client.mixin.accessor.LocalShooterAspectAccessor;
-import dev.xcolorful.cgcmixin.tweaks.feature.disarm.DisarmManager;
+import dev.xcolorful.cgcmixin.tweaks.core.feature.disarm.DisarmManager;
 import dev.xcolorful.customgun.client.entity.shooter.LocalShooterMelee;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;

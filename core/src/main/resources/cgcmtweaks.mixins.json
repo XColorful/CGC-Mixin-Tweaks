@@ -1,5 +1,5 @@
 {
-  "package": "dev.xcolorful.cgcmixin.tweaks.mixin",
+  "package": "dev.xcolorful.cgcmixin.tweaks.core.mixin",
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmtweaks.refmap.json",

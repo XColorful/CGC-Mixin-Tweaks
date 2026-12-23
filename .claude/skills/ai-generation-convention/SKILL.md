@@ -22,7 +22,7 @@ description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的�
 - 审核意见可通过 `NeedHumanReview#todo`（需要执行修改的内容）、`NeedHumanReview#comments`（注释说明）与 `PureAiGenerated#comments`（注释说明）标注
 - 审查进度通过移除标记体现：移除 `NeedHumanReview` 仅表示维护者审查过代码，移除 `PureAiGenerated` 表示维护者已完全浏览并认可其设计实现
 - 包含 `PureAiGenerated` 的代码默认不作为稳定 API 与标准示范，同构模仿其生成的代码仍需继续添加标记
-- 具体标记规则以 `dev.xcolorful.cgcmixin.tweaks.api.annotation.PureAiGenerated` 与 `dev.xcolorful.cgcmixin.tweaks.api.annotation.NeedHumanReview` 注解文档为准
+- 具体标记规则以 `dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated` 与 `dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview` 注解文档为准
 
 ## 模块边界与平台隔离
 
@@ -31,6 +31,13 @@ description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的�
   - Forge 通用：`forge-compat/src/main/java/dev/xcolorful/cgcmixin/tweaks/forge/`
   - Forge 客户端：`forge-compat/src/main/java/dev/xcolorful/cgcmixin/tweaks/forgeclient/`
 - 平台能力通过接口/适配器暴露给 `core`，不把平台类型泄漏到 `core` 的字段、方法签名或公开 API
+- `core` 模块包结构遵循 CGC：
+  - 通用/服务端与共享代码：`dev.xcolorful.cgcmixin.tweaks.core.*`（`api`、`command`、`effect`、`feature`、`mixin`、`registry`）
+  - 客户端代码：`dev.xcolorful.cgcmixin.tweaks.client.*`（含 `client.mixin`）
+  - 根包 `dev.xcolorful.cgcmixin.tweaks` 仅保留模组入口 `CgcmTweaks`
+- `forge-compat` 平台包结构遵循 CGC：
+  - 通用适配：`dev.xcolorful.cgcmixin.tweaks.forge.*`
+  - 客户端适配：`dev.xcolorful.cgcmixin.tweaks.forgeclient.*`
 - 新增平台 API 用法时按项目规则报告，由用户决定是否需要兼容封装
 
 ## 优先参考并复用 CGC

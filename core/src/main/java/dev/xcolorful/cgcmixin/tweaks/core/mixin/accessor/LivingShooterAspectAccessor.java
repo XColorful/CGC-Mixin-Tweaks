@@ -1,4 +1,4 @@
-package dev.xcolorful.cgcmixin.tweaks.mixin.accessor;
+package dev.xcolorful.cgcmixin.tweaks.core.mixin.accessor;
 
 import dev.xcolorful.customgun.core.entity.shooter.LivingShooterAspect;
 import net.minecraft.world.entity.LivingEntity;

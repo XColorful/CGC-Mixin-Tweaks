@@ -1,9 +1,9 @@
 package dev.xcolorful.cgcmixin.tweaks.forge;
 
 import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.tweaks.command.RefillAmmoCommand;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.command.RefillAmmoCommand;
 import dev.xcolorful.cgcmixin.tweaks.forgeclient.CgcmTweaksForgeClient;
 import dev.xcolorful.customgun.core.api.common.McSide;
 import net.minecraftforge.api.distmarker.Dist;

@@ -1,4 +1,4 @@
-package dev.xcolorful.cgcmixin.tweaks.command;
+package dev.xcolorful.cgcmixin.tweaks.core.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -6,9 +6,9 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.tweaks.registry.ModStatusEffects;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.registry.ModStatusEffects;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;

@@ -1,8 +1,8 @@
-package dev.xcolorful.cgcmixin.tweaks.command;
+package dev.xcolorful.cgcmixin.tweaks.core.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import dev.xcolorful.customgun.core.api.resource.ResourceApi;

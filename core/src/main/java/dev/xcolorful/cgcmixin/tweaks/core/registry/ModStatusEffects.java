@@ -1,7 +1,7 @@
-package dev.xcolorful.cgcmixin.tweaks.registry;
+package dev.xcolorful.cgcmixin.tweaks.core.registry;
 
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import net.minecraft.world.effect.MobEffect;
 import org.jetbrains.annotations.Nullable;
 

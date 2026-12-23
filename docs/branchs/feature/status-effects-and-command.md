@@ -5,7 +5,7 @@
 
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/status-effects-and-command`
-- **开发状态**：代码已完成，待游戏内测试
+- **开发状态**：代码已完成；2026-12-23 仅完成 Addon 的测试，Tweaks 尚未进行运行时测试
 - **PR / 推送进度**：未推送，未创建 PR
 
 ## 处理记录
@@ -58,6 +58,13 @@
 
 - [ ] 未在客户端/服务端实际启动验证混入目标与运行行为
 
+## 架构整理记录（2026-12-23）
+
+- `core` 模块通用/服务端与共享包迁移至 `dev.xcolorful.cgcmixin.tweaks.core.*`（`api`、`command`、`effect`、`feature`、`mixin`、`registry`），客户端代码保留 `dev.xcolorful.cgcmixin.tweaks.client.*`（含 `client.mixin`），根包仅保留 `CgcmTweaks`
+- `cgcmtweaks.mixins.json` 的 `package` 更新为 `core.mixin`；`cgcmtweaksclient.mixins.json` 保持 `client.mixin`
+- AI 注解包名更新为 `dev.xcolorful.cgcmixin.tweaks.core.api.annotation.*`，skill 已同步
+- 整理后 `:forge-compat:compileJava --offline` 为 `BUILD SUCCESSFUL`，尚未重新启动游戏验证
+
 ## 已知限制 / 未完成项
 
 - F04 中依赖未迁移功能的配置未接入：`capability.enabled` 属性（依赖 F03）、`cuffedCompat`（依赖 F14）、`disableWhileRowing` 与 `render=false`（依赖 F36）。
@@ -72,3 +79,4 @@
 
 - 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增 debug 指令（`/cgcmtweaks debug ...`）；新增根目录 `TESTING.md` 主测试清单。
 - 2026-12-23：指令根前缀由旧模组的 `/tacztweaks` 改为 modid `/cgcmtweaks`（F06 refill_ammo 与 debug 指令统一）。
+- 2026-12-23：完成 core/client 包结构整理；TESTING.md 重写为仅列手动测试项并使用三级标题；本轮未进行 Tweaks 运行时测试。

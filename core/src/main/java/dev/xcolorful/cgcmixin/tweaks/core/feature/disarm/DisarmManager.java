@@ -1,8 +1,8 @@
-package dev.xcolorful.cgcmixin.tweaks.feature.disarm;
+package dev.xcolorful.cgcmixin.tweaks.core.feature.disarm;
 
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.NeedHumanReview;
-import dev.xcolorful.cgcmixin.tweaks.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.tweaks.registry.ModStatusEffects;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.registry.ModStatusEffects;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.LivingEntity;
 
