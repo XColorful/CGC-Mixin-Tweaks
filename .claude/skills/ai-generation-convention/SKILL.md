@@ -66,7 +66,7 @@ description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的�
 
 - 用户在对话中给出游戏测试目录后，先把该目录视为本次运行测试的目标目录，并检查其中是否存在 `debug.log`（可能在根目录，也可能是客户端运行目录日志）、`logs/latest.log`、`mods/`、`server.properties` / `eula.txt` 等
 - 环境判定：检测本机显卡（如 PowerShell `Get-CimInstance Win32_VideoController`）；没有独立显卡/只有远程显示适配器（Microsoft Remote Display Adapter / Basic Render Driver）时判定为服务端环境，否则为客户端环境；也可结合测试目录是否有 `server.properties` 判断
-- 构建完成后，如果目标测试目录下有 `mods/`，直接把本次构建产物（`forge-compat/build/libs/*.jar`）复制进去；如目标是服务端且需要自动测试，可在确认配置后启动服务端（`run.sh` / `run.bat`）做加载与功能日志验证，并检查 `logs/latest.log` / `debug.log`
+- 构建完成后，如果目标测试目录下有 `mods/`，先把重混淆后的构建产物（`forge-compat/build/libs/*.jar`，需运行 `./gradlew :forge-compat:reobfJar` 或完整 `build`；仅运行 `:forge-compat:jar` 得到的是未重混淆类，运行时会报 `NoSuchMethodError`）复制进去；如目标是服务端且需要自动测试，可在确认配置后启动服务端（`run.sh` / `run.bat`）做加载与功能日志验证，并检查 `logs/latest.log` / `debug.log`
 - 测试完成后检查目标目录的 `debug.log` 是否更新（比较修改时间/大小，并检索 `ERROR`、`Exception`、`Mixin`、`[cgcmaddon-debug]` / `[cgcmtweaks-debug]` 等关键行）；如未更新要明确报告，不得假设测试已发生
 - 对话中用户给出的其他目录也检查是否存在 `debug.log`，它可能是用户客户端测试产生的日志；读取最新日志辅助判断测试结果
 - 测试清单主文档为仓库根目录 `TESTING.md`：新增待测试功能或需要用户验证的行为时，把条目以 `- [ ]` 追加到 `TESTING.md`，写清测试步骤、预期结果与所需 debug 指令，用户在根目录文档直接勾选；分支记录文档（`docs/branches/<分支名>.md` 或 `docs/branchs/<分支名>.md`）保留功能提交与汇总状态，并链接到 `TESTING.md`
