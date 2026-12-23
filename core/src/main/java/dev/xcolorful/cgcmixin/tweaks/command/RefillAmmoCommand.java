@@ -28,7 +28,8 @@ public final class RefillAmmoCommand {
                         .requires(source -> source.hasPermission(2))
                         .executes(context -> execute(List.of(context.getSource().getPlayerOrException()), context.getSource()))
                         .then(Commands.argument("targets", EntityArgument.players())
-                                .executes(context -> execute(EntityArgument.getPlayers(context, "targets"), context.getSource())))));
+                                .executes(context -> execute(EntityArgument.getPlayers(context, "targets"), context.getSource()))))
+                .then(TweaksDebugCommand.build()));
     }
 
     @NeedHumanReview

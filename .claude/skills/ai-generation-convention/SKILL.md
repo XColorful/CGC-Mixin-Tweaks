@@ -1,6 +1,6 @@
 ---
 name: ai-generation-convention
-description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的规范：AI 生成代码标记与汇报、core/平台模块边界、优先参考与复用 CGC 结构与基建、审核反馈响应、提交署名
+description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的规范：AI 生成代码标记与汇报、core/平台模块边界、优先参考与复用 CGC 结构与基建、Wiki 维护与同步、游戏测试流程与测试清单、审核反馈响应、提交署名
 ---
 
 ## 目的
@@ -41,6 +41,30 @@ description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的�
   - 其他：平台层包结构、模组加载检测、事件/注册、兼容访问等，都先对照 CGC 现有实现
 - 平台侧代码（如 Forge 入口、事件、注册与 Mixin）按 CGC 的模块/包结构组织到 `forge` / `forgeclient` 适配层，不放进 `core`；不要脱离 CGC 既有布局自行发明一套平行结构
 - 只有 CGC 没有等价能力时才在平台层实现适配器；若 CGC 抽象缺失或与需求冲突，先记录并询问，不要自行在 core 或本模组内另建基础设施
+
+
+## Wiki 维护与同步
+
+- 变更涉及公开功能、配置、指令或行为时，检查 `docs/wiki/` 是否需要同步更新；Wiki 内容与 CGC Wiki 写法保持一致（中英双语，中文在前、`[English](#English)` 锚点，页首写 `> wiki 版本：` / `> wiki version:`）
+- 目录与命名：源码仓库 `docs/wiki/` 是层级目录；本地 `../CGC-Mixin-Tweaks.wiki/` 是扁平目录（去掉子目录，页面标题空格替换为 `-`，如 `command/Debug command.md` → `Debug-command.md`，`Home.md` / `_Sidebar.md` 保持在根）。两边内容保持一致，手动同步，仓库没有 GitHub Actions 自动同步
+- 链接统一参考 CGC 写法：页面间使用完整 GitHub Wiki URL（`https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/<Page-Name>`，英文段落链接追加 `#English`），不要在 `docs/wiki` 写相对层级路径
+- 许可证与 CGC 相同：Wiki 文档内容使用 `CC-BY-SA-4.0`，`docs/wiki/LICENSE` 与 `docs/wiki/NOTICE.md` 保持一致（同时同步到 `.wiki` 仓库）；代码仍为 `GPL-3.0-only`
+- Wiki 版本号按 CGC 规则：`模组版本`.`wiki版本数`，每次 Wiki 更新 `wiki版本数` 加 1；尚未提交过远端的新文档版本从 `0` 开始
+- 如果本次更新内容与 CGC Wiki 已有页面相同/对应（共享规则、通用说明等），同步更新本地 `../CGC-Mixin-Tweaks.wiki/` 仓库
+- 本仓库与本地 `.wiki` 仓库均由 AI 提交，Wiki 内容更新无需等待用户逐项审核或同意，可直接同步并提交本次改动（`docs/wiki/` 与 `.wiki` 仓库一起提交）；推送远端仍按通用规则需要用户明确批准。注意：CGC 主仓库才需要人工逐步审核与不得主动提交 `.wiki` 的规则，不要套用到本仓库
+- Wiki 只写面向用户的正式文档（功能、配置、指令、兼容性等）；开发期间的测试清单、测试状态、PR 进度与审查反馈只保留在仓库内 `TESTING.md`、`docs/branches/`（或 `docs/branchs/`）与 `TODO.md`，不要写入 Wiki，也不要在 Wiki 中链接测试清单
+- 更新 `docs/wiki/` 时同步检查 `Home.md` 与 `_Sidebar.md`
+
+## 游戏测试流程约定
+
+- 用户在对话中给出游戏测试目录后，先把该目录视为本次运行测试的目标目录，并检查其中是否存在 `debug.log`（可能在根目录，也可能是客户端运行目录日志）、`logs/latest.log`、`mods/`、`server.properties` / `eula.txt` 等
+- 环境判定：检测本机显卡（如 PowerShell `Get-CimInstance Win32_VideoController`）；没有独立显卡/只有远程显示适配器（Microsoft Remote Display Adapter / Basic Render Driver）时判定为服务端环境，否则为客户端环境；也可结合测试目录是否有 `server.properties` 判断
+- 构建完成后，如果目标测试目录下有 `mods/`，直接把本次构建产物（`forge-compat/build/libs/*.jar`）复制进去；如目标是服务端且需要自动测试，可在确认配置后启动服务端（`run.sh` / `run.bat`）做加载与功能日志验证，并检查 `logs/latest.log` / `debug.log`
+- 测试完成后检查目标目录的 `debug.log` 是否更新（比较修改时间/大小，并检索 `ERROR`、`Exception`、`Mixin`、`[cgcmaddon-debug]` / `[cgcmtweaks-debug]` 等关键行）；如未更新要明确报告，不得假设测试已发生
+- 对话中用户给出的其他目录也检查是否存在 `debug.log`，它可能是用户客户端测试产生的日志；读取最新日志辅助判断测试结果
+- 测试清单主文档为仓库根目录 `TESTING.md`：新增待测试功能或需要用户验证的行为时，把条目以 `- [ ]` 追加到 `TESTING.md`，写清测试步骤、预期结果与所需 debug 指令，用户在根目录文档直接勾选；分支记录文档（`docs/branches/<分支名>.md` 或 `docs/branchs/<分支名>.md`）保留功能提交与汇总状态，并链接到 `TESTING.md`
+- 测试需要快捷触发功能时，优先补充 debug 指令并在 `TESTING.md` 与 Wiki 调试指令页写明；debug 指令通过日志输出明确标记（`[cgcmaddon-debug]` / `[cgcmtweaks-debug]`），便于从 `debug.log` 验证
+- 每轮测试/修复后回填 `TESTING.md` 勾选状态、分支文档测试状态与 PR 进度；未做运行时验证必须明确说明
 
 ## 工作规范
 

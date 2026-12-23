@@ -1,5 +1,8 @@
 # 分支记录：feature/status-effects-and-command
 
+> 游戏内测试主清单见根目录 [TESTING.md](../../../TESTING.md)（可直接勾选）；本文件的测试项为分支备份记录。
+> Wiki 位于 `docs/wiki/` 并已同步到本地 `../CGC-Mixin-Tweaks.wiki/`（CC-BY-SA-4.0）。
+
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/status-effects-and-command`
 - **开发状态**：代码已完成，待游戏内测试
@@ -64,3 +67,7 @@
 ## 后续更新要求
 
 测试结果、新增待测试项、bug 修复与 PR/推送进度请持续更新本文件。
+
+## 变更日志
+
+- 2026-12-23：更新 ai-generation 规范（Wiki 维护与同步、游戏测试流程约定）；初始化 `docs/wiki/` 与本地 `.wiki` 仓库（CC-BY-SA-4.0）；新增 debug 指令（`/tacztweaks debug ...`）；新增根目录 `TESTING.md` 主测试清单。
