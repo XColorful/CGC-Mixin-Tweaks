@@ -69,7 +69,7 @@ description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的�
 ## 工作规范
 
 生成或修改代码时：
-- 新增类型或方法添加 `PureAiGenerated`，并配套添加 `NeedHumanReview`；对已有代码的修补遵循注解内的标记规则
+- 新增类型或方法添加 `PureAiGenerated`，并配套添加 `NeedHumanReview`（`NeedHumanReview` 放在 `PureAiGenerated` 上一行）；对已有代码的修补遵循注解内的标记规则
 - 所有代码均按 AI 生成处理，统一添加 AI 标记
 - 开工前按需加载项目既有 convention skill/文档
 - 提交前自查：core 是否引入平台 import、是否先查过并复用/照搬 CGC 已有结构与基础设施、平台侧代码是否按 CGC 布局放在 `forge` / `forgeclient`
