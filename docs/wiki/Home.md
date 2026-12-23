@@ -1,7 +1,7 @@
 [English](#English)
 
 # CGC Mixin Tweaks Wiki
-> wiki 版本：`0.0.0`.1
+> wiki 版本：`0.0.0`.2
 
 > 推荐安装[Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne)插件并使用配置[Stylus-Obsidian-Topaz-Nord.json](https://github.com/XColorful/XColorful.github.io/blob/main/stylus/Stylus-Obsidian-Topaz-Nord.json)
 
@@ -11,7 +11,8 @@
 
 ## ⌨️指令
 
-- [指令说明](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Commands)
+- [补满弹药指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Refill-ammo-command)
+- [调试指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command)
 
 ## ℹ️关于模组
 
@@ -31,7 +32,7 @@
 除非另有明确说明，代码、图片及其他材料也不属于本许可证的适用范围
 
 # English
-> wiki version: `0.0.0`.1
+> wiki version: `0.0.0`.2
 
 > Recommend installing the [Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) extension and using the configuration [Stylus-Obsidian-Topaz-Nord.json](https://github.com/XColorful/XColorful.github.io/blob/main/stylus/Stylus-Obsidian-Topaz-Nord.json)
 
@@ -41,7 +42,8 @@
 
 ## ⌨️Command
 
-- [Commands](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Commands#English)
+- [Refill ammo command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Refill-ammo-command#English)
+- [Debug command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command#English)
 
 ## ℹ️About
 
