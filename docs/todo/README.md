@@ -6,7 +6,7 @@
 
 - TaCZ Tweaks：`D:\Github\TaCZTweaks`，`v3` 分支，`gradle.properties` 版本 `3.0.0-alpha.12`
 - CGC：`D:\Github\Custom-Gun-Continued`，`core1.20.1` 分支
-- CGC Mixin Tweaks：`D:\Github\CGC-Mixin-Tweaks`，本仓库，目前仅有基础骨架，所有迁移项尚未开工
+- CGC Mixin Tweaks：`D:\Github\CGC-Mixin-Tweaks`，本仓库，迁移状态见 [TODO.md](../../TODO.md)
 
 下文用 `TaCZTweaks/...` 与 `Custom-Gun-Continued/...` 指代各自仓库相对路径。
 
