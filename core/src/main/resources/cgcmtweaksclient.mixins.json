@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmtweaks.refmap.json",
   "client": [
+    "accessor.AnimControllerAccessor",
     "accessor.LocalShooterAspectAccessor",
     "accessor.LocalShooterPropertyAccessor",
     "feature.disarm.LocalShooterAimMixin",
