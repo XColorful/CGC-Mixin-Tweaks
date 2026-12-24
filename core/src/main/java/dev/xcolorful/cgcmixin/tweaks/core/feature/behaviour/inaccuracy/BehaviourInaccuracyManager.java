@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.tweaks.core.feature.behaviour.inaccuracy;
 
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.feature.balancing.BalancingModifiers;
 import dev.xcolorful.cgcmixin.tweaks.core.feature.behaviour.tiltrework.TiltStateManager;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.IEntityHitboxHistory;
@@ -101,6 +102,7 @@ public final class BehaviourInaccuracyManager {
         float aim = aimValue != null ? aimValue : rawAim;
         // CGC 的 OTHER_INACCURACY 修饰以站立值为基值，移动散布按原始比例随该结果缩放
         float move = rawStand > 0 ? rawMove * (stand / rawStand) : rawMove + stand;
+        move = BalancingModifiers.evalFloat(BalancingModifiers.MOVE_INACCURACY, move);
         return new InaccuracyValues(stand, move, sneak, prone, aim);
     }
 

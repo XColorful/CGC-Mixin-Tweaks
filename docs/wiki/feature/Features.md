@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.15
+> wiki 版本：`0.0.0`.16
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -37,6 +37,8 @@
 | F50 | 强制第一人称射击音 | 其他玩家听到的射击音效改用枪械第一人称射击音（`shoot` / `silence`），而非第三人称射击音；枪械需配置对应第一人称音效（配置 `audioAndVisuals.audio.forceFirstPersonShootingSound`，默认关闭） |
 | F51 | 强制默认命中与击杀音效 | 命中、爆头、击杀时强制播放默认音效 `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill`，不使用枪械自定义反馈音；默认音效资源需由枪包提供（配置 `audioAndVisuals.audio.forceDefaultHitAndKillSounds`，默认关闭） |
 | F52 | 抑制命中 / 爆头 / 击杀音效 | 可分别关闭爆头、命中、击杀反馈音效，不影响命中/击杀标记（准星反馈）与其他音效；同时开启 F51 时抑制优先（配置 `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`，默认均关闭） |
+| F58 | 隐藏命中标记 | 开启时拦截命中/爆头/击杀时间戳写入；当前 CGC core1.20.1 无命中标记渲染器，启用后暂无可见效果（配置 `audioAndVisuals.visuals.hideHitMarkers`，默认关闭） |
+| F59 | 全局属性修正器（26 组） | 通过 `balancing.<key>.{addend,multiplier,function}` 对 26 项枪械属性做全局加值、倍率与 Lua 函数修正：先按 `(原值 + addend) × multiplier`（倍率下限 0）处理，再执行 Lua 函数（`x` 为处理后值、`r` 为原值、`y` 为结果）；默认不修改原值。`moveInaccuracy` 仅在开启 F39 真实化散布时生效，容量修正未覆盖兼容脚本接口 |
 | F26 | 动态配件槽 | 改装界面只显示当前枪械允许类别的配件槽位按钮，隐藏不允许类别的槽位并保留坐标占位以对齐背包配件列表（配置 `general.miscellaneous.dynamicAttachmentSlots`，默认关闭） |
 | F56 | 更平滑的爬行动画 | 按 `swimAmount` 平滑玩家游泳 / 趴下姿态过渡中的模型位移植；作用于所有玩家（含 CGC Prone 与原版游泳），关闭后恢复原版行为（配置 `audioAndVisuals.visuals.smootherCrawlAnimation`，默认开启） |
 | F22 | 禁用子弹剔除 | 关闭子弹实体的视锥体剔除，避免曳光弹/弹丸在视野边缘或快速移动时消失（配置项 `general.fixes.disableBulletCulling`，默认开启） |
@@ -65,6 +67,8 @@
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | 拉栓期间退出并禁止瞄准，拉栓结束后恢复 |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | 检视开始后 3 秒内再次按检视键取消检视动画 |
 | `audioAndVisuals.visuals.smootherCrawlAnimation` | `true` | 平滑玩家游泳 / 趴下姿态过渡中的模型位移植（含 CGC Prone 与原版游泳） |
+| `audioAndVisuals.visuals.hideHitMarkers` | `false` | 开启时拦截命中/爆头/击杀时间戳写入（当前 CGC 无命中标记渲染器，暂无可见效果） |
+| `audioAndVisuals.visuals.hideHitMarkers` | `false` | Suppress hit/headshot/kill timestamp writes (no hit marker renderer in current CGC, no visible effect yet) |
 | `audioAndVisuals.system.mixToMono` | `true` | 将 CGC 枪包资源声音混为单声道 |
 | `audioAndVisuals.audio.broadcastFirstPersonGunSounds` | `false` | 向附近玩家广播本地第一人称枪械资源声音（不含射击枪声） |
 | `audioAndVisuals.audio.forceFirstPersonShootingSound` | `false` | 远程射击使用第一人称射击音 |
@@ -83,6 +87,9 @@
 | `keyActions.tiltGun.cancelSprint` | `true` | 倾斜枪械时取消并阻止冲刺 |
 | `keyActions.tiltGun.reduceSensitivity` | `true` | 倾斜枪械时同时降低灵敏度 |
 | `general.compatibility.cuffedCompat` | `true` | 被 Cuffed 束缚且禁用物品时禁止枪械操作（未安装/版本不符自动降级） |
+| `balancing.<key>.addend` | `0.0` | 全局属性修正加值（`<key>` 为 26 项属性之一：`damage`、`playerDamage`、`explosionDamage`、`playerExplosionDamage`、`headshot`、`playerHeadshot`、`armorIgnore`、`rpm`、`capacity`、`weight`、`speed`、`gravity`、`friction`、`aimTime`、`inaccuracy`、`standInaccuracy`、`aimInaccuracy`、`moveInaccuracy`、`sneakInaccuracy`、`crawlInaccuracy`、`verticalRecoil`、`horizontalRecoil`、`aimVerticalRecoil`、`aimHorizontalRecoil`、`crawlVerticalRecoil`、`crawlHorizontalRecoil`；默认不修改原值） |
+| `balancing.<key>.multiplier` | `1.0` | 全局属性修正倍率（在加值后相乘，结果倍率下限为 0） |
+| `balancing.<key>.function` | `""` | 全局属性修正 Lua 函数（`x` 为加值/倍率处理后值、`r` 为原值，给全局变量 `y` 赋值输出，如 `y = x * 2`） |
 
 ## 状态效果
 
@@ -92,7 +99,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.15
+> wiki version: `0.0.0`.16
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -128,6 +135,8 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F50 | Force first-person shooting sound | Uses the gun's first-person shooting sound (`shoot` / `silence`) instead of the third-person shooting sound for other players; the gun must define a first-person shooting sound (config `audioAndVisuals.audio.forceFirstPersonShootingSound`, disabled by default) |
 | F51 | Force default hit and kill sounds | Forces default sounds `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` on hit, headshot and kill instead of the gun's custom feedback sounds; the default sound resources must be provided by a gunpack (config `audioAndVisuals.audio.forceDefaultHitAndKillSounds`, disabled by default) |
 | F52 | Suppress hit/headshot/kill sounds | Allows separately disabling headshot, hit and kill feedback sounds without affecting hit/kill markers (crosshair feedback) or other sounds; suppression takes precedence over F51 (config `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`, all disabled by default) |
+| F58 | Hide hit markers | Suppresses hit/headshot/kill timestamp writes when enabled; current CGC core1.20.1 has no hit marker renderer, so enabling it has no visible effect yet (config `audioAndVisuals.visuals.hideHitMarkers`, disabled by default) |
+| F59 | Global balancing modifiers (26 groups) | Applies global addend, multiplier and Lua function modifiers to 26 gun attributes via `balancing.<key>.{addend,multiplier,function}`: computes `(raw value + addend) × multiplier` (multiplier clamped to >= 0), then runs the Lua function (`x` = processed value, `r` = raw value, `y` = result); defaults leave values unchanged. `moveInaccuracy` only takes effect with F39 realistic inaccuracy enabled, and capacity modifiers do not cover the back-compat script interface |
 | F26 | Dynamic attachment slots | The refit screen only shows attachment category slot buttons allowed by the held gun, hiding disallowed categories while keeping their grid positions so the inventory attachment list stays aligned (config `general.miscellaneous.dynamicAttachmentSlots`, disabled by default) |
 | F56 | Smoother crawl animation | Smooths the model translation during swim/prone pose transitions using `swimAmount`; applies to all players (CGC Prone and vanilla swimming) and restores vanilla behavior when disabled (config `audioAndVisuals.visuals.smootherCrawlAnimation`, enabled by default) |
 | F22 | Disable bullet culling | Disables frustum culling for bullet entities so tracers/projectiles do not disappear near screen edges or when moving fast (config `general.fixes.disableBulletCulling`, enabled by default) |
@@ -174,6 +183,9 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `keyActions.tiltGun.cancelSprint` | `true` | Cancel and block sprinting while tilting the gun |
 | `keyActions.tiltGun.reduceSensitivity` | `true` | Also reduce sensitivity while tilting the gun |
 | `general.compatibility.cuffedCompat` | `true` | Block gun handling while restrained by Cuffed and item use is disabled (degrades automatically when absent/incompatible) |
+| `balancing.<key>.addend` | `0.0` | Addend for a global attribute modifier (`<key>` is one of 26 attributes: `damage`, `playerDamage`, `explosionDamage`, `playerExplosionDamage`, `headshot`, `playerHeadshot`, `armorIgnore`, `rpm`, `capacity`, `weight`, `speed`, `gravity`, `friction`, `aimTime`, `inaccuracy`, `standInaccuracy`, `aimInaccuracy`, `moveInaccuracy`, `sneakInaccuracy`, `crawlInaccuracy`, `verticalRecoil`, `horizontalRecoil`, `aimVerticalRecoil`, `aimHorizontalRecoil`, `crawlVerticalRecoil`, `crawlHorizontalRecoil`; defaults leave values unchanged) |
+| `balancing.<key>.multiplier` | `1.0` | Multiplier for a global attribute modifier (applied after addend, clamped to >= 0) |
+| `balancing.<key>.function` | `""` | Lua function for a global attribute modifier (`x` = value after addend/multiplier, `r` = raw value; assign the result to global `y`, e.g. `y = x * 2`) |
 
 ## Status effects
 

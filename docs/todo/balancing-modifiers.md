@@ -2,8 +2,8 @@
 
 - **分类**：Balancing
 - **配置项**：`balancing.<key>.addend`（默认 0.0）、`multiplier`（默认 1.0）、`function`（Lua 函数字符串，默认空）
-- **迁移状态**：未开始
-- **CGC 接入结论**：部分可接入
+- **迁移状态**：已迁移（配置 `balancing.<key>.{addend,multiplier,function}` 共 26 组，默认值不修改原值；已接入伤害、爆头、护甲穿透、射速、容量、重量、弹速、重力/摩擦、瞄准时间、散布与 6 项后坐力修正；存在已知限制，见“实现情况”）
+- **CGC 接入结论**：部分可接入（已实现可映射部分，剩余差异见下）
 
 ## 功能说明
 
@@ -42,3 +42,22 @@ CGC 的数值体系已重构为属性缓存与修饰器：`core/api/item/attachm
 - 约半数修正项能直接对应 CGC 的 `AttachmentModifierType` 修饰器或 `ShooterGunModifierCacheEvent`；伤害细分、容量、重力/摩擦、散布细分、逐轴后坐力需要额外 mixin 到 CGC 内部（`_DefaultGunFire`、`_ProjectileHit`、`GunProjectile`、`GunRecoilCalculator` 等）。
 - Lua 函数求值可由本仓库复用 CGC 的 LuaJ 工具（`core/util/ScriptUtils.java`）或 TaCZ Tweaks 原有表达式结构实现，不依赖 TaCZ `AttachmentPropertyManager`。
 - 结论：部分可接入；建议按上表拆成可映射项与需额外钩子项分批迁移，不能在原 mixin 上直接套用。
+
+
+## 实现情况（当前分支 `feature/interface-and-misc`）
+
+- 配置：`balancing.<key>.addend`（默认 `0.0`）、`multiplier`（默认 `1.0`）、`function`（Lua 字符串，默认空），`key` 为上述 26 项。
+- 求值：`BalancingModifierConfig#eval` 按 `(value + addend) * max(multiplier, 0)` 处理后，再用 `ScriptUtils.eval` 执行 `function`（`x` 为加值/倍率处理后值、`r` 为 CGC 原值、`y` 为输出值）；三项均为默认值时直接返回原值。
+- 属性缓存项（`BalancingCacheEventHandler`，监听 `ShooterGunModifierCacheEvent`）：`aimTime` → `ADS`、`rpm` → `RPM`（截断取整）、`weight` → `WEIGHT`、`speed` → `BULLET_SPEED`；`inaccuracy` 先作用于各状态值，`standInaccuracy` 对应 `OTHER`、`aimInaccuracy` 对应 `AIM`、`sneakInaccuracy` 对应 `SNEAK`、`crawlInaccuracy` 对应 `PRONE`。
+- 枪射物状态（`GunProjectileBalancingMixin`，`GunProjectile#constructInitData` 返回时）：`damage` 重写每段 `_DistanceDamageData`、`headshot` 改写 `headshotMultiplier`、`armorIgnore` 改写 `armorIgnorePercent`、`gravity` / `friction` 改写对应值。
+- 命中与爆炸：`ProjectileHitBalancingMixin` 在命中玩家时修正 `playerHeadshot` 与两次 `EntityUtils.hurt` 的 `playerDamage`；`TempExplodeBalancingMixin` 修正 `explosionDamage`；`ProjectileExplosionBalancingMixin` 对爆炸中的玩家修正 `playerExplosionDamage`。
+- 容量：`DefaultGunActionCapacityMixin` 重定向换弹判定/供弹查询，`GunHudBuilderCapacityMixin` 与 `GunStateInfoPartCapacityMixin` 重定向 HUD 与物品提示的容量查询；结果下限为 0。
+- 后坐力：客户端 `GunCameraHelperRecoilContextMixin` 在 `_initCameraRecoil` 记录趴姿/瞄准进度，`GunRecoilCalculatorMixin` 在 `getSplineFunction` 前变换关键帧；先应用 `verticalRecoil` / `horizontalRecoil`，再按状态应用 `crawl*`、按瞄准进度插值 `aim*`（保持原符号）。
+- 零化预览：`GunZeroingAddonBalancingMixin` 同步修正 `GunZeroingAddon` 读取的 `gravity` / `friction`。
+
+### 已知限制 / 缺口
+
+- `inaccuracy` 的 5 状态细分在 CGC 不存在（仅 `OTHER`/`AIM`/`SNEAK`/`PRONE`）；`moveInaccuracy` 仅在另开 F39 真实化散布时作用于其移动分量，未开启 F39 时无独立移动状态可套用。
+- 容量修正未覆盖兼容脚本接口（`IGunScriptBackCompat`）的容量读取，仅覆盖 CGC 原生换弹、HUD 与物品提示查询点。
+- 缓存类修正作用在 CGC 已计算完配件修饰后的最终值（`r` 与上游“基础值”语义可能不同）；`GunProjectile` 的 `stateCache.bulletSpeed` 仍保留未修正值，仅弹射物实际 `bulletSpeed` 生效。
+- 后坐力通过关键帧端点变换后再由 CGC 采样，非线性 Lua 函数结果为近似；趴姿与瞄准修正顺序（先趴姿后按瞄准进度插值）与上游可能存在细微差异。

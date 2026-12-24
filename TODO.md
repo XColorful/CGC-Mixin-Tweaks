@@ -120,13 +120,13 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F55 | [爬行时倾斜枪械](docs/todo/visual-tilt-on-crawl.md) | ❌ 阻塞 | 爬行状态触发枪械倾斜 |
 | F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | ✅ 已完成 | 配置 `audioAndVisuals.visuals.smootherCrawlAnimation`（默认开启），复用原版 `PlayerRenderer#setupRotations` 按 `swimAmount` 平滑游泳 / 趴下姿态过渡的位移（作用于所有玩家，含 CGC Prone 与原版游泳） |
 | F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | ✅ 已完成 | 3 秒内再次按检视键取消检视动画（配置 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
-| F58 | [隐藏命中标记](docs/todo/visual-hide-hit-markers.md) | ⚠️ 待办 | 隐藏准星命中标记（部分可接入） |
+| F58 | [隐藏命中标记](docs/todo/visual-hide-hit-markers.md) | ✅ 已完成 | 配置 `audioAndVisuals.visuals.hideHitMarkers`（默认关闭）开启时拦截命中/爆头/击杀时间戳写入；当前 CGC core1.20.1 无命中标记渲染器，启用后暂无可见效果（前向兼容实现） |
 
 ## Balancing
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F59 | [全局属性修正器（26 组 addend / multiplier / function）](docs/todo/balancing-modifiers.md) | ⚠️ 待办 | 对枪械属性全局叠加、乘积与 Lua 函数修正（部分可接入） |
+| F59 | [全局属性修正器（26 组 addend / multiplier / function）](docs/todo/balancing-modifiers.md) | ✅ 已完成 | 配置 `balancing.<key>.{addend,multiplier,function}`（26 组），对枪械属性全局叠加、乘积与 Lua 函数修正；已知限制见文档（`moveInaccuracy` 仅 F39 生效、容量脚本兼容未覆盖等） |
 
 ## DataPack 与枪射物系统
 
@@ -140,4 +140,4 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F65 | [数据包：自定义盾牌交互](docs/todo/datapack-custom-shield.md) | ❌ 阻塞 | 盾牌格挡的自定义结果（伤害 / 击退 / 耐久 / 禁用时长） |
 | F66 | [射线追踪改造（Raytracer）](docs/todo/raytracer.md) | ❌ 阻塞 | 接管子弹方块 / 实体射线以逐次处理穿透与交互 |
 | F67 | [方块破坏进度（Destroy Progress）](docs/todo/destroy-progress.md) | ❌ 阻塞 | 子弹伤害按进度逐步破坏方块并广播裂纹 |
-| F68 | [声音物理评估（Sound Physics）](docs/todo/sound-physics-evaluate.md) | ⚠️ 待办 | 结合 Sound Physics Remastered 评估 airspace 声音（部分可接入） |
+| F68 | [声音物理评估（Sound Physics）](docs/todo/sound-physics-evaluate.md) | ❌ 阻塞 | 已评估暂缓：依赖缺失的数据包音效 / airspace 触发链路（F63 阻塞），CGC 无 SoundPhysics 接入与评估入口 |

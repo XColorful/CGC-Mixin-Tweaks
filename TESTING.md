@@ -7,11 +7,37 @@
 
 ## 当前测试
 
-> 当前分支：`feature/behaviour-extensions`（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）。
-> 2026-12-24：本分支新增行为功能 F43 枪弹保护附魔、F44 末影人躲避子弹、F45 无限弹药底部弹匣、F46 动态俯仰限制（配置/代码已构建，待游戏内手动测试；四项均有运行时可见行为，无“无运行时可见行为”项）。
-> 以下同时保留此前 `feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
+> 当前分支：`feature/interface-and-misc`（分支记录：[docs/branchs/feature/interface-and-misc.md](docs/branchs/feature/interface-and-misc.md)）。
+> 2026-12-24：本分支新增 F58 隐藏命中标记、F59 全局属性修正器（26 组），并评估 F68 声音物理（已评估暂缓，未新增运行时功能）。F59 有运行时可见行为，F58 当前 CGC core1.20.1 无命中标记渲染器、启用后暂无可见变化（前向兼容实现），F68 无运行时测试项。
+> 以下同时保留此前 `feature/behaviour-extensions` 分支（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）、`feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
 
 配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
+
+### F58 隐藏命中标记（当前无运行时可见行为）
+
+配置项：`audioAndVisuals.visuals.hideHitMarkers`（默认 `false`）。
+
+- [ ] 开启配置并重启/重进世界后，使用枪械命中/爆头/击杀生物与其他玩家：游戏不崩溃，准心与 HUD 正常（CGC core1.20.1 本身不渲染命中标记，开启后无可见变化，属预期；本项用于确认 Mixin 注入无运行时错误）
+- [ ] 关闭配置时作为对照：准心与 HUD 同样正常，无 Mixin 应用失败日志
+
+### F59 全局属性修正器（Balancing Modifiers）
+
+配置项：`balancing.<key>.addend`（默认 `0.0`）、`multiplier`（默认 `1.0`）、`function`（默认空；Lua 脚本给全局变量 `y` 赋值，`x` 为加值/倍率处理后值、`r` 为原值，例如 `y = x * 2`、`y = r + 5`）。
+修改后需重启/重新进入世界同步配置。
+
+- [ ] 全部配置保持默认（`addend=0`、`multiplier=1`、`function=""`）并重启：射击伤害、爆头倍率、射速、换弹容量、散布、后坐力、重量/瞄准时间、弹速、重力/摩擦、爆炸伤害与 HUD/物品提示显示均与未改动前一致，无额外日志报错
+- [ ] 设置 `balancing.damage.addend=2` 或 `multiplier=2`（先重启同步）：枪弹伤害明显按 `(原伤害 + 2) * 1` 或 `原伤害 * 2` 变化；设置 `balancing.headshot.multiplier=2` 时爆头额外伤害同步变化；设置 `balancing.armorIgnore.addend=0.5` 时对有护甲目标穿透提高（护甲减伤降低）
+- [ ] 设置 `balancing.playerDamage.addend=1`（分别测试命中玩家与普通生物）：仅玩家受到的枪弹伤害增加，普通生物伤害不变；设置 `playerHeadshot.multiplier=2` 仅命中玩家爆头时生效；设置 `playerExplosionDamage` 与 `explosionDamage` 可分别影响玩家与其他实体的爆炸伤害
+- [ ] 设置 `balancing.rpm.multiplier=2`、`capacity.addend=10`、`aimTime.multiplier=0.5`、`weight.multiplier=0.5`、`speed.multiplier=1.5`：射速加快、弹匣容量与换弹/供弹容量增加 10（HUD 与物品提示同步）、瞄准时间缩短、重量修正、弹速提高；`capacity` 设为负值或使结果小于 0 时容量下限为 0 且不崩溃
+- [ ] 设置 `balancing.gravity.multiplier=0.5`、`friction.multiplier=0.5`：子弹下坠与空气阻力变化，且开启零化时 `GunZeroingAddon` 预览按修正后的重力/摩擦计算
+- [ ] 散布类：设置 `balancing.inaccuracy.multiplier=2` 时站/瞄/潜/趴各状态散布整体翻倍；分别设置 `standInaccuracy`（站立）、`aimInaccuracy`（瞄准）、`sneakInaccuracy`（潜行）、`crawlInaccuracy`（趴姿）仅在对应状态生效；另开 F39 真实化散布时设置 `moveInaccuracy.multiplier=2`，移动状态额外叠加明显，未开 F39 时 `moveInaccuracy` 无独立效果（已知限制）
+- [ ] 后坐力类：分别设置 `verticalRecoil` / `horizontalRecoil` 的 `multiplier=0` 或 `2` 观察垂直/水平后坐力变化；`aimVerticalRecoil` / `aimHorizontalRecoil` 随瞄准进度渐入；趴姿下 `crawlVerticalRecoil` / `crawlHorizontalRecoil` 生效；参数为 0 时对应方向后坐力归零
+- [ ] Lua 函数：在 `balancing.damage.function` 填入 `y = x * 2` 并重启后枪弹伤害翻倍；填入 `y = r + 5` 时以原值加 5 计算（验证 `x`、`r` 语义）；同时设置 `addend`/`multiplier` 与 `function` 时确认函数接收的是加值/倍率处理后的 `x`；填入语法错误脚本时游戏不崩溃，该属性维持处理后的值并输出错误日志
+- [ ] 多人/专用服务器（双端安装本模组）：服务端配置同步后，客户端画面（HUD 容量、物品提示、后坐力、零化预览）与服务端结算（伤害、射速、弹速、换弹容量等）一致
+
+### F68 声音物理评估（已评估暂缓，无运行时测试项）
+
+本分支未新增任何代码、配置项或资源；F68 阻塞于缺失的 CGC 数据包音效 / airspace 链路（详见 [docs/todo/sound-physics-evaluate.md](docs/todo/sound-physics-evaluate.md)），无需进行游戏内测试。
 
 ### F57 取消检视（剩余项）
 
