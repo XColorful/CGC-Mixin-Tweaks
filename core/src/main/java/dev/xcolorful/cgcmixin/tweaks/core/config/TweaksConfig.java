@@ -17,6 +17,7 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> DISABLE_WHILE_ROWING;
     public static IModConfigSpec<Boolean> DISABLE_REFIT_ON_ADVENTURE;
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_RELOADING;
+    public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_BOLTING;
 
     private TweaksConfig() {
     }
@@ -50,6 +51,9 @@ public final class TweaksConfig {
 
         builder.addComment("Stop aiming while reloading and restore aiming near the end of reload");
         STOP_AIMING_WHILE_RELOADING = builder.addConfig("stopAimingWhileReloading", false);
+
+        builder.addComment("Stop aiming while bolting and restore aiming after bolting");
+        STOP_AIMING_WHILE_BOLTING = builder.addConfig("stopAimingWhileBolting", false);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -89,5 +93,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean stopAimingWhileReloading() {
         return STOP_AIMING_WHILE_RELOADING != null && STOP_AIMING_WHILE_RELOADING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean stopAimingWhileBolting() {
+        return STOP_AIMING_WHILE_BOLTING != null && STOP_AIMING_WHILE_BOLTING.get();
     }
 }

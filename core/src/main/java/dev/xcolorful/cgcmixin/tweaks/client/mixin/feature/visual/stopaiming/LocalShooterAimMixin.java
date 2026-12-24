@@ -26,8 +26,8 @@ public abstract class LocalShooterAimMixin {
     @NeedHumanReview
     @PureAiGenerated
     @ModifyVariable(method = "aim", at = @At("HEAD"), argsOnly = true)
-    private boolean cgcmtweaks$aim$stopAimingWhileReloading(boolean isAiming) {
-        if (isAiming && TweaksConfig.stopAimingWhileReloading() && this.cgcmtweaks$isReloadingBlockingAim()) {
+    private boolean cgcmtweaks$aim$stopAimingWhileAction(boolean isAiming) {
+        if (isAiming && this.cgcmtweaks$isActionBlockingAim()) {
             return false;
         }
         return isAiming;
@@ -36,8 +36,8 @@ public abstract class LocalShooterAimMixin {
     @NeedHumanReview
     @PureAiGenerated
     @Inject(method = "tickAimingProgress", at = @At("HEAD"))
-    private void cgcmtweaks$tickAimingProgress$stopAimingWhileReloading(CallbackInfo ci) {
-        if (!TweaksConfig.stopAimingWhileReloading() || !this.cgcmtweaks$isReloadingBlockingAim()) return;
+    private void cgcmtweaks$tickAimingProgress$stopAimingWhileAction(CallbackInfo ci) {
+        if (!this.cgcmtweaks$isActionBlockingAim()) return;
         LocalShooterProperty property = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooterProperty();
         if (property.clientIsAiming) {
             ((LocalShooterAim) (Object) this).aim(false);
@@ -47,11 +47,27 @@ public abstract class LocalShooterAimMixin {
     @NeedHumanReview
     @PureAiGenerated
     @ModifyVariable(method = "_aimProgressCalculate", at = @At("HEAD"), argsOnly = true)
-    private boolean cgcmtweaks$_aimProgressCalculate$stopAimingWhileReloading(boolean isAiming) {
-        if (isAiming && TweaksConfig.stopAimingWhileReloading() && this.cgcmtweaks$isReloadingBlockingAim()) {
+    private boolean cgcmtweaks$_aimProgressCalculate$stopAimingWhileAction(boolean isAiming) {
+        if (isAiming && this.cgcmtweaks$isActionBlockingAim()) {
             return false;
         }
         return isAiming;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private boolean cgcmtweaks$isActionBlockingAim() {
+        return (TweaksConfig.stopAimingWhileReloading() && this.cgcmtweaks$isReloadingBlockingAim())
+                || (TweaksConfig.stopAimingWhileBolting() && this.cgcmtweaks$isBoltingBlockingAim());
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private boolean cgcmtweaks$isBoltingBlockingAim() {
+        LocalShooterProperty property = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooterProperty();
+        if (property.isBolting) return true;
+        LocalPlayer player = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooter();
+        return ILivingShooterGetter.cgc$fromLivingEntity(player).cgc$getSynIsBolting();
     }
 
     @NeedHumanReview
