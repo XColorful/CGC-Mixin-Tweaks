@@ -6,7 +6,7 @@
 - **基线分支**：`core1.20.1`（基线提交 `68eb99f`）
 - **当前分支**：`feature/interface-and-misc`
 - **开发状态**：已完成 F58 隐藏命中标记、F59 全局属性修正器（代码与文档已构建，待游戏内手动测试）；F68 声音物理评估已完成评估并暂缓（未新增代码/配置）
-- **PR / 推送进度**：仅本地提交，未推送远端、未创建 PR
+- **PR / 推送进度**：已推送 origin/feature/interface-and-misc、PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/6
 
 ## 处理记录
 
