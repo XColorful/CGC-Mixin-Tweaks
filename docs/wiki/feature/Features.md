@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.16
+> wiki 版本：`0.0.0`.17
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -18,8 +18,10 @@
 | F14 | Cuffed 兼容 | 安装 Cuffed 且被束缚禁用物品时，通过反射调用其 API 并入缴械禁枪判定（配置 `general.compatibility.cuffedCompat`，默认开启；未安装或版本不符时安全降级，首次失败记录日志后熔断） |
 | F32 | 换弹打断射击 | 允许在射击期间或射击冷却期间开始换弹（配置项 `gameplay.handling.reloadInterruptsShooting`，默认开启） |
 | F33 | 切换开火模式打断射击 | 允许在射击期间切换开火模式（配置项 `gameplay.handling.fireSelectInterruptsShooting`，默认开启） |
+| F34 | 手动拉栓（Manual Bolting） | 配置 `gameplay.handling.manualBolting`（`DISABLED`/`ENABLED`/`ENABLED_KEY_ONLY`，默认 `DISABLED`），新增“拉栓”按键（默认未绑定）；仅作用于 `manual_action` 拉栓式枪械，禁用或限制自动拉栓：`ENABLED` 可用开火或换弹流程手动拉栓，`ENABLED_KEY_ONLY` 仅拉栓键可拉栓 |
 | F35 | 水下禁用枪械 | 眼部浸入水中时禁止射击（配置项 `gameplay.handling.disableUnderwater`，默认关闭） |
 | F36 | 划船时禁用枪械 | 乘船前进、转向或后退划桨时禁用射击、换弹、瞄准等枪械操作（配置项 `gameplay.handling.disableWhileRowing`，默认关闭） |
+| F37 | 趴下移动时禁用射击（Disable While Moving Prone） | CGC 趴姿下按住移动键移动时禁止射击；客户端拦截并经 C2S 消息同步趴下移动状态到服务端校验（配置项 `gameplay.handling.disableWhileMovingProne`，默认关闭；需双端安装本模组） |
 | F38 | 冒险模式禁用改装 | 冒险模式下禁止打开改装界面与进行配件改装（配置项 `gameplay.handling.disableRefitOnAdventure`，默认关闭） |
 | F39 | 真实化散布（Realistic Inaccuracy） | 同时按移动、潜行、趴姿、满瞄准与倾斜状态叠加散布（站立值 > 0 时叠乘，为 0 时相加），保留过热倍率（配置项 `gameplay.behaviour.realisticInaccuracy`，默认关闭；倾斜状态依赖 F40） |
 | F40 | 倾斜机制重做（Tilt Rework） | 关闭蹲伏自动倾斜，改由倾斜键触发；倾斜状态经 C2S 同步服务端，可按潜行档位计算散布并与 F39 叠加（配置项 `gameplay.behaviour.tiltRework`，默认关闭；需绑定倾斜枪械键） |
@@ -54,6 +56,8 @@
 | `gameplay.handling.disableUnderwater` | `false` | 眼部浸入水中时禁止射击 |
 | `gameplay.handling.disableWhileRowing` | `false` | 乘船前进、转向或后退划桨时禁止枪械操作 |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | 冒险模式下禁止枪械改装 |
+| `gameplay.handling.manualBolting` | `DISABLED` | 手动拉栓模式（`DISABLED` 原版自动 / `ENABLED` 禁用自动拉栓并由开火或换弹触发 / `ENABLED_KEY_ONLY` 仅拉栓键触发；仅作用于拉栓式枪械） |
+| `gameplay.handling.disableWhileMovingProne` | `false` | CGC 趴姿下移动时禁止射击（客户端拦截 + 服务端状态同步校验） |
 | `gameplay.behaviour.realisticInaccuracy` | `false` | 按移动、潜行、趴姿、瞄准与倾斜状态叠加计算散布（保留过热倍率） |
 | `gameplay.behaviour.tiltRework` | `false` | 关闭蹲伏自动倾斜，倾斜键状态同步服务端并按潜行档位计算散布 |
 | `gameplay.behaviour.magazineStyleReloading` | `false` | 换弹开始时丢弃弹匣余弹，仅对 `MAGAZINE` 供弹生效 |
@@ -99,7 +103,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.16
+> wiki version: `0.0.0`.17
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -116,8 +120,10 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F14 | Cuffed compatibility | When Cuffed is installed and restrained item use is disabled, reflectively calls its API and merges the check into the Disarm gun-blocking gate (config `general.compatibility.cuffedCompat`, enabled by default; safely degrades when absent or incompatible, logging once and tripping a circuit breaker) |
 | F32 | Reload interrupts shooting | Allows starting a reload while shooting or during the shoot cooldown (config `gameplay.handling.reloadInterruptsShooting`, enabled by default) |
 | F33 | Fire select interrupts shooting | Allows switching fire mode while shooting (config `gameplay.handling.fireSelectInterruptsShooting`, enabled by default) |
+| F34 | Manual Bolting | Config `gameplay.handling.manualBolting` (`DISABLED` / `ENABLED` / `ENABLED_KEY_ONLY`, default `DISABLED`) and a new Bolt key (unbound by default); applies only to `manual_action` bolt-action guns and disables or restricts auto-bolting: `ENABLED` allows manual bolting via shooting or reloading, `ENABLED_KEY_ONLY` allows bolting only with the Bolt key |
 | F35 | Disable guns underwater | Disables shooting while the shooter's eyes are underwater (config `gameplay.handling.disableUnderwater`, disabled by default) |
 | F36 | Disable guns while rowing | Disables shooting, reloading, aiming and other gun handling while paddling a boat forward, turning or backward (config `gameplay.handling.disableWhileRowing`, disabled by default) |
+| F37 | Disable while moving prone | Disables shooting while prone and holding a movement key in CGC prone; blocks on the client and syncs the moving-prone state to the server for validation (config `gameplay.handling.disableWhileMovingProne`, disabled by default; requires the mod on both sides) |
 | F38 | Disable refit on Adventure | Blocks opening the refit screen and refitting attachments in Adventure mode (config `gameplay.handling.disableRefitOnAdventure`, disabled by default) |
 | F39 | Realistic Inaccuracy | Combines movement, sneak, prone, full-aim and tilt states when calculating inaccuracy (multiplies ratios when stand > 0, adds values when stand is 0) while preserving the heat multiplier (config `gameplay.behaviour.realisticInaccuracy`, disabled by default; tilt requires F40) |
 | F40 | Tilt Rework | Crouching no longer triggers tilting; the Tilt Gun key triggers it instead. Tilt state is synced to the server and uses sneak inaccuracy, combining with F39 (config `gameplay.behaviour.tiltRework`, disabled by default; requires a bound Tilt Gun key) |
@@ -152,6 +158,8 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `gameplay.handling.disableUnderwater` | `false` | Disable shooting while the shooter's eyes are underwater |
 | `gameplay.handling.disableWhileRowing` | `false` | Disable gun handling while paddling a boat forward, turning or backward |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | Disable gun refitting in Adventure mode |
+| `gameplay.handling.manualBolting` | `DISABLED` | Manual bolting mode (`DISABLED` default auto-bolt / `ENABLED` disable auto-bolt, bolt via shooting or reloading / `ENABLED_KEY_ONLY` bolt only with the Bolt key; applies to bolt-action guns) |
+| `gameplay.handling.disableWhileMovingProne` | `false` | Disable shooting while prone and moving in CGC prone (client interception plus server-synced validation) |
 | `gameplay.behaviour.realisticInaccuracy` | `false` | Combine movement, sneak, prone, aim and tilt states when calculating inaccuracy (keeps the heat multiplier) |
 | `gameplay.behaviour.tiltRework` | `false` | Disable crouch tilting; sync Tilt Gun key state to the server and use sneak inaccuracy while tilting |
 | `gameplay.behaviour.magazineStyleReloading` | `false` | Discard remaining magazine rounds when a reload starts (MAGAZINE feed only) |

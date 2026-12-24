@@ -7,11 +7,36 @@
 
 ## 当前测试
 
-> 当前分支：`feature/interface-and-misc`（分支记录：[docs/branchs/feature/interface-and-misc.md](docs/branchs/feature/interface-and-misc.md)）。
-> 2026-12-24：本分支新增 F58 隐藏命中标记、F59 全局属性修正器（26 组），并评估 F68 声音物理（已评估暂缓，未新增运行时功能）。F59 有运行时可见行为，F58 当前 CGC core1.20.1 无命中标记渲染器、启用后暂无可见变化（前向兼容实现），F68 无运行时测试项。
-> 以下同时保留此前 `feature/behaviour-extensions` 分支（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）、`feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
+> 当前分支：`feature/handling-extensions`（分支记录：[docs/branchs/feature/handling-extensions.md](docs/branchs/feature/handling-extensions.md)）。
+> 2026-12-25：本分支新增 F34 手动拉栓、F37 趴下移动时禁用射击。
+> 以下同时保留此前 `feature/interface-and-misc` 分支（分支记录：[docs/branchs/feature/interface-and-misc.md](docs/branchs/feature/interface-and-misc.md)）、`feature/behaviour-extensions` 分支（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）、`feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
 
 配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
+
+### F34 手动拉栓（Manual Bolting）
+
+配置项：`gameplay.handling.manualBolting`（`DISABLED` / `ENABLED` / `ENABLED_KEY_ONLY`，默认 `DISABLED`）。
+需在控制设置（分类“自定义枪械永续: 射手”）为 “拉栓 / Bolt” 绑定按键（默认未绑定）；使用 CGC `manual_action`（拉栓式）枪械，如栓动狙击枪。
+
+- [ ] `DISABLED` 对照：射击后膛内无弹时后台自动拉栓，行为与 CGC 原版一致；绑定拉栓键后按拉栓键不产生额外行为
+- [ ] `ENABLED`：射击后不自动拉栓；再次点击开火（空膛）触发拉栓动画/音效并上膛，拉栓期间不能射击；拉栓结束后可正常射击
+- [ ] `ENABLED`：膛内无弹但仍有备弹（弹匣/背包直读/虚拟备弹）时按换弹键：先自动拉栓，拉栓完成后自动续接换弹；换弹期间枪膛保持有弹
+- [ ] `ENABLED_KEY_ONLY`：射击后不自动拉栓；空膛点击开火不触发拉栓；按绑定后的拉栓键才拉栓，拉栓结束后可射击
+- [ ] `ENABLED_KEY_ONLY`：膛内无弹但仍有备弹时按换弹键不触发自动拉栓或换弹；先按拉栓键上膛后再按换弹键可正常换弹
+- [ ] 切换枪械/切枪后未完成的“先拉栓再换弹”待办被清除（切枪后不会自动继续换弹）；开膛 / 闭膛待击枪械始终保持 CGC 原有行为
+- [ ] 弹匣与枪膛均无弹时换弹：正常空仓换弹，换弹结束时由 CGC 自动上膛（已知限制，无需额外拉栓）；关闭配置后恢复 CGC 原自动拉栓行为
+- [ ] 持有缴械效果或划船禁枪等状态时按拉栓键不生效；专用服务器双端安装时拉栓与换弹流程状态同步正常，无状态锁残留
+
+### F37 趴下移动时禁用射击（Disable While Moving Prone）
+
+配置项：`gameplay.handling.disableWhileMovingProne`（默认 `false`）。需客户端与服务端均安装本模组。
+需使用 `enable_prone` 为 `true` 的枪械并按 CGC 趴下键（默认 C）进入趴姿。
+
+- [ ] 关闭配置对照：CGC 趴下并按住任意移动键时仍可正常射击
+- [ ] 开启配置并重启/重进世界：趴下静止（不按移动键）可正常射击；趴下按住 W/A/S/D 移动时无法射击（无射击动画/枪声，服务端也拒绝）
+- [ ] 趴下移动中松开移动键立即恢复射击；起身后无论是否移动均可射击；原版游泳/鞘翅飞行不视为 CGC 趴姿，不触发禁射
+- [ ] 服务端校验：开启配置后，趴下移动时即使绕过客户端发送开火请求仍被服务端拒绝；状态变化时服务端日志输出 `[cgcmtweaks-debug] Moving-prone state for <玩家>: <true/false>`，客户端日志输出 `[cgcmtweaks-debug] Synced moving-prone state: <true/false>`
+- [ ] 专用服务器双端安装多人测试：状态同步正确，不出现静止无法射击或移动仍可射击的残留；配置同步一致，仅限制射击不影响换弹/瞄准等其他操作
 
 ### F58 隐藏命中标记（当前无运行时可见行为）
 
