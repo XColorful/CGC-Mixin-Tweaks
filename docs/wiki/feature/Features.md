@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.11
+> wiki 版本：`0.0.0`.12
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -25,6 +25,8 @@
 | F50 | 强制第一人称射击音 | 其他玩家听到的射击音效改用枪械第一人称射击音（`shoot` / `silence`），而非第三人称射击音；枪械需配置对应第一人称音效（配置 `audioAndVisuals.audio.forceFirstPersonShootingSound`，默认关闭） |
 | F51 | 强制默认命中与击杀音效 | 命中、爆头、击杀时强制播放默认音效 `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill`，不使用枪械自定义反馈音；默认音效资源需由枪包提供（配置 `audioAndVisuals.audio.forceDefaultHitAndKillSounds`，默认关闭） |
 | F52 | 抑制命中 / 爆头 / 击杀音效 | 可分别关闭爆头、命中、击杀反馈音效，不影响命中/击杀标记（准星反馈）与其他音效；同时开启 F51 时抑制优先（配置 `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`，默认均关闭） |
+| F26 | 动态配件槽 | 改装界面只显示当前枪械允许类别的配件槽位按钮，隐藏不允许类别的槽位并保留坐标占位以对齐背包配件列表（配置 `general.miscellaneous.dynamicAttachmentSlots`，默认关闭） |
+| F56 | 更平滑的爬行动画 | 按 `swimAmount` 平滑玩家游泳 / 趴下姿态过渡中的模型位移植；作用于所有玩家（含 CGC Prone 与原版游泳），关闭后恢复原版行为（配置 `audioAndVisuals.visuals.smootherCrawlAnimation`，默认开启） |
 | F22 | 禁用子弹剔除 | 关闭子弹实体的视锥体剔除，避免曳光弹/弹丸在视野边缘或快速移动时消失（配置项 `general.fixes.disableBulletCulling`，默认开启） |
 
 ## 配置
@@ -41,6 +43,7 @@
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复 |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | 拉栓期间退出并禁止瞄准，拉栓结束后恢复 |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | 检视开始后 3 秒内再次按检视键取消检视动画 |
+| `audioAndVisuals.visuals.smootherCrawlAnimation` | `true` | 平滑玩家游泳 / 趴下姿态过渡中的模型位移植（含 CGC Prone 与原版游泳） |
 | `audioAndVisuals.system.mixToMono` | `true` | 将 CGC 枪包资源声音混为单声道 |
 | `audioAndVisuals.audio.broadcastFirstPersonGunSounds` | `false` | 向附近玩家广播本地第一人称枪械资源声音（不含射击枪声） |
 | `audioAndVisuals.audio.forceFirstPersonShootingSound` | `false` | 远程射击使用第一人称射击音 |
@@ -49,6 +52,7 @@
 | `audioAndVisuals.audio.suppressHitSounds` | `false` | 抑制命中反馈音效 |
 | `audioAndVisuals.audio.suppressKillSounds` | `false` | 抑制击杀反馈音效 |
 | `general.fixes.disableBulletCulling` | `true` | 关闭子弹实体的视锥体剔除，始终渲染子弹 |
+| `general.miscellaneous.dynamicAttachmentSlots` | `false` | 在改装界面隐藏当前枪械不允许类别的配件槽位按钮 |
 
 ## 状态效果
 
@@ -58,7 +62,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.11
+> wiki version: `0.0.0`.12
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -82,6 +86,8 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F50 | Force first-person shooting sound | Uses the gun's first-person shooting sound (`shoot` / `silence`) instead of the third-person shooting sound for other players; the gun must define a first-person shooting sound (config `audioAndVisuals.audio.forceFirstPersonShootingSound`, disabled by default) |
 | F51 | Force default hit and kill sounds | Forces default sounds `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` on hit, headshot and kill instead of the gun's custom feedback sounds; the default sound resources must be provided by a gunpack (config `audioAndVisuals.audio.forceDefaultHitAndKillSounds`, disabled by default) |
 | F52 | Suppress hit/headshot/kill sounds | Allows separately disabling headshot, hit and kill feedback sounds without affecting hit/kill markers (crosshair feedback) or other sounds; suppression takes precedence over F51 (config `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`, all disabled by default) |
+| F26 | Dynamic attachment slots | The refit screen only shows attachment category slot buttons allowed by the held gun, hiding disallowed categories while keeping their grid positions so the inventory attachment list stays aligned (config `general.miscellaneous.dynamicAttachmentSlots`, disabled by default) |
+| F56 | Smoother crawl animation | Smooths the model translation during swim/prone pose transitions using `swimAmount`; applies to all players (CGC Prone and vanilla swimming) and restores vanilla behavior when disabled (config `audioAndVisuals.visuals.smootherCrawlAnimation`, enabled by default) |
 | F22 | Disable bullet culling | Disables frustum culling for bullet entities so tracers/projectiles do not disappear near screen edges or when moving fast (config `general.fixes.disableBulletCulling`, enabled by default) |
 
 ## Configuration
@@ -98,6 +104,7 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | Exit and block aiming while reloading; restore aiming 500ms before reload ends |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | Exit and block aiming while bolting; restore aiming after bolting ends |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | Press the inspect key again within 3 seconds after starting an inspection to cancel the inspect animation |
+| `audioAndVisuals.visuals.smootherCrawlAnimation` | `true` | Smooth the model translation during swim/prone pose transitions (CGC Prone and vanilla swimming) |
 | `audioAndVisuals.system.mixToMono` | `true` | Mix CGC gunpack resource sounds to mono |
 | `audioAndVisuals.audio.broadcastFirstPersonGunSounds` | `false` | Broadcast local first-person gun resource sounds to nearby players (excluding shooting sounds) |
 | `audioAndVisuals.audio.forceFirstPersonShootingSound` | `false` | Use first-person shooting sound for remote gunshots |
@@ -106,6 +113,7 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `audioAndVisuals.audio.suppressHitSounds` | `false` | Suppress hit feedback sound |
 | `audioAndVisuals.audio.suppressKillSounds` | `false` | Suppress kill feedback sound |
 | `general.fixes.disableBulletCulling` | `true` | Disable frustum culling of bullet entities so bullets are always rendered |
+| `general.miscellaneous.dynamicAttachmentSlots` | `false` | Hide attachment category slot buttons not allowed by the held gun in the refit screen |
 
 ## Status effects
 

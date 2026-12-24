@@ -5,7 +5,7 @@
 
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/visual-handling`
-- **开发状态**：已实现 F53（换弹时停止瞄准）、F54（拉栓时停止瞄准）、F57（取消检视，修复待重测）；已处理修复类 F21（CGC 已内置，无需迁移）、F22（禁用子弹剔除，已验证通过并归档）、F23（不适用）；已实现音频类 F48–F52（混为单声道、广播第一人称枪声、强制第一人称射击音、强制默认命中/击杀音效、抑制命中/爆头/击杀音效，均待游戏内测试）；F58（隐藏命中标记）按文档说明未调研、未实现
+- **开发状态**：已实现 F53（换弹时停止瞄准）、F54（拉栓时停止瞄准）、F57（取消检视，修复待重测）；已处理修复类 F21（CGC 已内置，无需迁移）、F22（禁用子弹剔除，已验证通过并归档）、F23（不适用）；已实现音频类 F48–F52（混为单声道、广播第一人称枪声、强制第一人称射击音、强制默认命中/击杀音效、抑制命中/爆头/击杀音效，均待游戏内测试）；已实现杂项 F26（动态配件槽）与视觉 F56（更平滑的爬行动画，均待游戏内测试）；F27（RPS 显示）核对为阻塞（CGC `core1.20.1` 无枪械基础信息 / 属性面板与 RPM 显示文本，不新增配置与代码）；F58（隐藏命中标记）按文档说明未调研、未实现
 - **PR / 推送进度**：未推送、未创建 PR
 
 ## 处理记录
@@ -22,6 +22,8 @@
 | `de10211 feat: implement audio handling tweaks (F48-F52)` | F48–F52 音频处理 | F48：`audioAndVisuals.system.mixToMono` + `GunSoundMonoMixer` + `SoundBufferLibraryMixin`；F49：`audioAndVisuals.audio.broadcastFirstPersonGunSounds` + `TweaksNetwork`/`C2SMessageBroadcastSound`/`S2CMessageBroadcastSound`/`_S2CMessageBroadcastSound` + `SoundPlayManagerMixin`/`SoundBroadcastGuard`；F50：`audioAndVisuals.audio.forceFirstPersonShootingSound` + `S2CMessageResourceSoundMixin`；F51/F52：`audioAndVisuals.audio.forceDefaultHitAndKillSounds` 与 `suppressHeadshotSounds`/`suppressHitSounds`/`suppressKillSounds` + `LocalHitHandlerMixin`；新增 `NetworkHandlerAccessor` 并登记 Mixin 配置 |
 | 本轮文档提交 | F48–F52 文档、测试清单与 Wiki | 更新 `TODO.md`、五份 `docs/todo/audio-*.md`、`TESTING.md`（归档已通过项并新增 F48–F52 测试项）、本分支记录与 Wiki |
 | 本轮文档提交 | F21 / F22 / F23 文档与状态核对 | F21 核对结论为 CGC 已内置（`GunDataAccessor#canInstallAttachment` 已校验槽位类型；提示框可用枪械列表/工作台筛选/JEI 在 CGC 无实现），不新增代码与配置；F23 核对结论为不适用（`GunSmithTableScreen` 与 `GunSmithTableMenu` 均为空占位，工作台已拆到单独模组，无 `selectedRecipeList`/`mouseScrolled`）；更新 `TODO.md`、`docs/todo/fix-*.md`、`TESTING.md`、Wiki |
+| `696cac2 feat: dynamic attachment slots and smoother crawl animation (F26, F56)` | F26 动态配件槽、F56 更平滑的爬行动画 | F26：`TweaksConfig` 新增 `general.miscellaneous.dynamicAttachmentSlots`（默认 `false`），新增客户端 `GunRefitScreenMixin` 在 `_addAttachmentCategoryButtons` 返回后移除 `isCategoryEnabled=false` 的 `AttachmentCategorySlot` 按钮并登记 Mixin 配置，保留原有槽位坐标占位；F56：新增 `audioAndVisuals.visuals.smootherCrawlAnimation`（默认 `true`），新增客户端 `PlayerRendererMixin` 复用原版 `setupRotations` 平滑逻辑（`isVisuallySwimming` 恒真 + `swimAmount` 插值 Y/Z 位移）并登记 Mixin 配置 |
+| 本轮文档提交 | F26 / F27 / F56 文档、测试清单与 Wiki | 更新 `TODO.md`、`docs/todo/misc-dynamic-attachment-slots.md`、`docs/todo/misc-rps.md`、`docs/todo/visual-smoother-crawl-animation.md`、`TESTING.md`（新增 F26 / F56 测试项并注明 F27 无运行时可见行为）、本分支记录与 Wiki |
 
 ## F21 / F22 / F23 核对与处理记录
 
@@ -40,6 +42,12 @@
 - **F52 抑制命中/爆头/击杀音效**：配置 `audioAndVisuals.audio.suppressHeadshotSounds`、`suppressHitSounds`、`suppressKillSounds`（默认均 `false`）。同一 `LocalHitHandlerMixin` 在对应开关开启时让 `getGunSound` 返回 `null`，并重定向 `SoundPlayManager#playGunSound` 跳过空位置调用；命中/击杀标记 overlay 不受影响；抑制优先于 F51。
 - **未做运行时验证**：以上功能仅完成编译/重混淆与静态检查（core 无平台 import、未新增美术/音频资源、Mixin 配置已登记），未启动游戏实测；待测项见 `TESTING.md`。
 
+## F26 / F27 / F56 核对与处理记录
+
+- **F26 动态配件槽**：实现见上表 commit `696cac2`。CGC `GunRefitScreen#_addAttachmentCategoryButtons` 无论类别是否允许都会创建槽位按钮；`GunRefitScreenMixin` 在方法返回后移除不允许类别的 `AttachmentCategorySlot`，保留坐标占位以维持与 `_addInventoryAttachmentButtons` 的 `ordinal` 对齐。配置 `general.miscellaneous.dynamicAttachmentSlots`（默认 `false`）。待游戏内测试（见 `TESTING.md`）。
+- **F27 RPS 显示**：核对结论为阻塞，不新增代码与配置。CGC `core1.20.1` 的枪械提示框基础信息组件 `GunBaseInfoPart` 为空实现（扩展挂点），其余提示框组件不含枪械属性面板，改装界面也无 TaCZ 的 `GunPropertyDiagrams` / `getPropertyDiagramsData`；全仓库无 RPM 显示数值、速率条与 `%rpm` 语言键，`RpmModifier` 仅参与射击数值修正。因此无可替换的射速显示目标，不新增无生效点的 `general.miscellaneous.rps` 配置；待 CGC 实现基础信息 / 属性面板后再评估。
+- **F56 更平滑的爬行动画**：实现见上表 commit `696cac2`。复用原版 `PlayerRenderer#setupRotations` 的平滑逻辑（强制过渡分支内 `isVisuallySwimming` 为真，按 `swimAmount` 插值 Y/Z 位移并扣除 Y 的 -0.4 偏移），配置 `audioAndVisuals.visuals.smootherCrawlAnimation`（默认 `true`）。CGC Prone 使用 `Pose.SWIMMING`，原版游泳同姿态，因此该功能同时平滑 CGC Prone 与原版游泳（含非枪械游泳），未按枪械限定（与上游一致，且退出趴下时姿态已切换、远程玩家无法区分 Prone 与游泳）；关闭配置恢复原版。待游戏内测试（见 `TESTING.md`）。
+
 ## 配置接入
 
 复用 CGC `IModConfigSpecBuilder`（`core/config/TweaksConfig`）与 `ForgeTweaksConfig` 的 SERVER 配置注册。验证 `ForgeModConfigSpecBuilder` 的 `startBuild` / `finishBuild` 对应 `ForgeConfigSpec.Builder#push` / `pop`，可正常注册嵌套路径：
@@ -47,7 +55,9 @@
 - `audioAndVisuals.visuals.stopAimingWhileReloading`（默认 `false`）
 - `audioAndVisuals.visuals.stopAimingWhileBolting`（默认 `false`）
 - `audioAndVisuals.visuals.cancelInspection`（默认 `true`）
+- `audioAndVisuals.visuals.smootherCrawlAnimation`（默认 `true`，F56）
 - `general.fixes.disableBulletCulling`（默认 `true`，F22）
+- `general.miscellaneous.dynamicAttachmentSlots`（默认 `false`，F26）
 - `audioAndVisuals.system.mixToMono`（默认 `true`，F48）
 - `audioAndVisuals.audio.broadcastFirstPersonGunSounds`（默认 `false`，F49）
 - `audioAndVisuals.audio.forceFirstPersonShootingSound`（默认 `false`，F50）
@@ -67,7 +77,9 @@
 - [x] `./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 编译与重混淆通过（JDK 17，F22 `9fdbe4b`）
 - [x] F22 禁用子弹剔除游戏内测试通过（已归档）
 - [x] `./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 编译与重混淆通过（JDK 17，F48–F52 `de10211`；core 无平台 import，未新增美术/音频资源）
+- [x] `./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 编译与重混淆通过（JDK 17，F26/F56 `696cac2`；core 无平台 import，未新增美术/音频资源，新增 Mixin 已登记且 refmap 已生成原版方法映射）
 - [ ] F48–F52 待游戏内测试（未做运行时验证）
+- [ ] F26、F56 待游戏内测试（未做运行时验证）
 
 ### 已通过归档（来自根 `TESTING.md`）
 
@@ -75,11 +87,11 @@
 - F54 拉栓时停止瞄准：2 项已通过（用户勾选）
 - F57 取消检视：第 1、2 项已通过（用户勾选）；剩余第 3 项待测
 - F22 禁用子弹剔除：2 项已通过（用户勾选）
-- F21（CGC 已内置）、F23（不适用）：无运行时可见行为，无测试项
+- F21（CGC 已内置）、F23（不适用）、F27（阻塞）：无运行时可见行为，无测试项
 
 ### 待游戏内测试
 
-待测试项已写入根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`：F57 第三项待测，以及本轮新增 F48–F52 待测项（F49、F50 需至少 2 名玩家且双方均安装本模组；F48 修改配置后需重启或 F3+T 重载音频）。
+待测试项已写入根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`：F57 第三项待测，本轮新增 F48–F52 待测项（F49、F50 需至少 2 名玩家且双方均安装本模组；F48 修改配置后需重启或 F3+T 重载音频），以及 F26、F56 待测项（F27 无运行时可见行为，无测试项）。
 
 ## 已知限制 / 未完成项
 
@@ -97,6 +109,9 @@
 - **F50 前提**：仅客户端改写远程射击音类型，需要枪械显示资源存在第一人称射击音（`SHOOT_SOUND`/`SILENCE_SOUND`），否则该远程射击不发声；仅本模组客户端安装即可生效。
 - **F51 默认资源依赖**：强制返回 `tacz:head_hit` / `tacz:flesh_hit` / `tacz:kill`，需要已安装提供这些默认音效资源的枪包（如旧 TaCZ 默认枪包）；若资源不存在则 `SoundPlayManager` 不播放。与上游“仅替换非空自定义音效”不同，本实现配置开启即强制返回默认位置。
 - **F52 优先级与作用域**：抑制仅影响本地射手命中/爆头/击杀反馈音，不影响命中/击杀标记 overlay 与其他音效；同时开启 F51 时抑制优先；服务端事件与标记逻辑不变。
+- **F26 布局与范围**：只在改装界面隐藏不允许类别的槽位按钮，原有槽位坐标占位保留（隐藏处留空），以保持与 `_addInventoryAttachmentButtons` 的 `ordinal` 对齐；未重排按钮、未修改背包配件列表与配件兼容判定。`AttachmentCategory.NONE` 仍由 CGC 自身跳过；若枪械全部类别均不允许，则不会显示任何类别槽位按钮。
+- **F27 阻塞**：CGC `core1.20.1` 未实现枪械基础信息 / 属性面板与 RPM 显示数值、速率条、`%rpm` 提示文本，未新增 `general.miscellaneous.rps` 配置与代码；若后续 CGC 实现 `GunBaseInfoPart` / 属性面板，需要按展示层结构和单位换算再迁移。
+- **F56 作用范围**：作用于所有 `PlayerRenderer#setupRotations` 的游泳 / 趴下姿态过渡（CGC Prone 与原版游泳均受影响，含非枪械游泳），不是仅限持枪或 Prone；关闭 `audioAndVisuals.visuals.smootherCrawlAnimation` 后恢复原版。仅平滑位移植，不改变旋转、瞄准姿态与判定逻辑。
 
 ## 后续更新要求
 
@@ -108,3 +123,4 @@
 - 2026-12-24：F57 首轮测试失败修复（`7f79cc2`）：取消时主动停止检视动画并恢复准星，兼容 `inspect.exit` 不停止主动画的脚本；更新 TESTING、分支记录、TODO 与 Wiki。
 - 2026-12-24：处理修复类 F21/F22/F23：F22 实现（`9fdbe4b`，`general.fixes.disableBulletCulling` + `GunProjectileRendererMixin`）；F21 核对为 CGC 已内置、F23 核对为不适用，均不新增代码；更新 TODO、todo 文档、TESTING、分支记录与 Wiki。
 - 2026-12-24：实现音频类 F48–F52（`de10211`）：F48 单声道混音、F49 第一人称声音广播（复用 CGC 网络通道，消息 ID 64/65）、F50 强制 1P 射击音、F51 强制默认命中/击杀音、F52 抑制反馈音；归档用户已通过的 F53/F54/F57 前两项/F22 测试项到本记录，新增 F48–F52 待测项；更新 TODO、五份 `docs/todo/audio-*.md`、分支记录与 Wiki（`0.0.0`.11）。未做运行时验证。
+- 2026-12-24：实现 F26 动态配件槽与 F56 更平滑的爬行动画（`696cac2`）：F26 新增 `general.miscellaneous.dynamicAttachmentSlots` 与 `GunRefitScreenMixin`（移除不允许类别的 `AttachmentCategorySlot` 并保留槽位占位）；F56 新增 `audioAndVisuals.visuals.smootherCrawlAnimation` 与 `PlayerRendererMixin`（复用原版 `setupRotations` 按 `swimAmount` 平滑游泳 / 趴下位移植，作用于所有玩家）；F27 核对为阻塞（CGC 无枪械基础信息 / 属性面板与 RPM 显示文本，不新增配置与代码）；更新 TODO、三份 `docs/todo/misc-*.md` / `visual-smoother-crawl-animation.md`、`TESTING.md`（新增 F26 / F56 待测项，注明 F27 无运行时可见行为）、分支记录与 Wiki（`0.0.0`.12）。未做运行时验证。

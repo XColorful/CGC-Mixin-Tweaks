@@ -68,8 +68,8 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F26 | [动态配件槽（Dynamic Attachment Slots）](docs/todo/misc-dynamic-attachment-slots.md) | ⚠️ 待办 | 按槽位类型动态开放 / 隐藏配件槽 |
-| F27 | [RPS 显示（RPM → RPS）](docs/todo/misc-rps.md) | ⚠️ 待办 | 射速以 RPS 显示替代 RPM |
+| F26 | [动态配件槽（Dynamic Attachment Slots）](docs/todo/misc-dynamic-attachment-slots.md) | ✅ 已完成 | 配置 `general.miscellaneous.dynamicAttachmentSlots`（默认关闭），改装界面隐藏枪械未允许类别的配件槽按钮，保留槽位坐标占位以对齐背包配件列表 |
+| F27 | [RPS 显示（RPM → RPS）](docs/todo/misc-rps.md) | ❌ 阻塞 | CGC `core1.20.1` 未实现枪械基础信息 / 属性面板（`GunBaseInfoPart` 为空扩展挂点、`RpmModifier` 仅参与数值修正），无射速显示数值与 `%rpm` 文本可替换；不新增配置与代码 |
 | F28 | [始终按手持物品过滤（遗留）](docs/todo/legacy-always-filter-by-item-in-hand.md) | ❌ 不适用 | 旧版工作台过滤项；上游 V3 已移除，CGC 已有 `AUTO_SELECT_GUN_SMITH_TABLE_FILTER` |
 | F29 | [调试日志开关](docs/todo/debug-logging.md) | ❌ 阻塞 | 旧版数据包各管理器的调试日志开关，依附缺失的数据包系统 |
 
@@ -118,7 +118,7 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | ✅ 已完成 | 换弹期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
 | F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | ✅ 已完成 | 拉栓期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
 | F55 | [爬行时倾斜枪械](docs/todo/visual-tilt-on-crawl.md) | ❌ 阻塞 | 爬行状态触发枪械倾斜 |
-| F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | ⚠️ 待办 | 平滑爬行视角 / 动画过渡（部分可接入） |
+| F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | ✅ 已完成 | 配置 `audioAndVisuals.visuals.smootherCrawlAnimation`（默认开启），复用原版 `PlayerRenderer#setupRotations` 按 `swimAmount` 平滑游泳 / 趴下姿态过渡的位移（作用于所有玩家，含 CGC Prone 与原版游泳） |
 | F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | ✅ 已完成 | 3 秒内再次按检视键取消检视动画（配置 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
 | F58 | [隐藏命中标记](docs/todo/visual-hide-hit-markers.md) | ⚠️ 待办 | 隐藏准星命中标记（部分可接入） |
 
