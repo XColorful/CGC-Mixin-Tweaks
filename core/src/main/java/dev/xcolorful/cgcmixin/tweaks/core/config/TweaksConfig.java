@@ -29,6 +29,15 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> SUPPRESS_KILL_SOUNDS;
     public static IModConfigSpec<Boolean> DYNAMIC_ATTACHMENT_SLOTS;
     public static IModConfigSpec<Boolean> SMOOTHER_CRAWL_ANIMATION;
+    public static IModConfigSpec<Boolean> UNLOAD_ENABLED;
+    public static IModConfigSpec<Boolean> UNLOAD_ROUND_IN_CHAMBER;
+    public static IModConfigSpec<KeyActionType> REDUCE_SENSITIVITY_TYPE;
+    public static IModConfigSpec<Double> REDUCE_SENSITIVITY_MULTIPLIER;
+    public static IModConfigSpec<Boolean> REDUCE_SENSITIVITY_DISABLE_WHILE_AIMING;
+    public static IModConfigSpec<KeyActionType> TILT_GUN_TYPE;
+    public static IModConfigSpec<Boolean> TILT_GUN_CANCEL_SPRINT;
+    public static IModConfigSpec<Boolean> TILT_GUN_REDUCE_SENSITIVITY;
+    public static IModConfigSpec<Boolean> CUFFED_COMPAT;
 
     private TweaksConfig() {
     }
@@ -104,6 +113,45 @@ public final class TweaksConfig {
         builder.finishBuild();
         builder.finishBuild();
 
+        builder.startBuild("keyActions");
+
+        builder.startBuild("unload");
+
+        builder.addComment("Allow unloading the held gun with the unload key");
+        UNLOAD_ENABLED = builder.addConfig("enabled", true);
+
+        builder.addComment("Also unload the round in the chamber when unloading a gun");
+        UNLOAD_ROUND_IN_CHAMBER = builder.addConfig("unloadRoundInChamber", true);
+
+        builder.finishBuild();
+
+        builder.startBuild("reduceSensitivity");
+
+        builder.addComment("Trigger mode of the reduce sensitivity key (HOLD or TOGGLE)");
+        REDUCE_SENSITIVITY_TYPE = builder.addConfig("type", KeyActionType.HOLD);
+
+        builder.addComment("Mouse sensitivity multiplier while reducing sensitivity");
+        REDUCE_SENSITIVITY_MULTIPLIER = builder.addConfig("sensitivityMultiplier", 0.5, 0.0, 1.0);
+
+        builder.addComment("Restore sensitivity progressively while aiming");
+        REDUCE_SENSITIVITY_DISABLE_WHILE_AIMING = builder.addConfig("disableWhileAiming", false);
+
+        builder.finishBuild();
+
+        builder.startBuild("tiltGun");
+
+        builder.addComment("Trigger mode of the tilt gun key (HOLD or TOGGLE)");
+        TILT_GUN_TYPE = builder.addConfig("type", KeyActionType.HOLD);
+
+        builder.addComment("Cancel sprinting while tilting the gun");
+        TILT_GUN_CANCEL_SPRINT = builder.addConfig("cancelSprint", true);
+
+        builder.addComment("Trigger sensitivity reduction while tilting the gun");
+        TILT_GUN_REDUCE_SENSITIVITY = builder.addConfig("reduceSensitivity", true);
+
+        builder.finishBuild();
+        builder.finishBuild();
+
         builder.startBuild("general");
         builder.startBuild("fixes");
 
@@ -116,6 +164,13 @@ public final class TweaksConfig {
 
         builder.addComment("Hide attachment category slots that are not allowed by the held gun in the refit screen");
         DYNAMIC_ATTACHMENT_SLOTS = builder.addConfig("dynamicAttachmentSlots", false);
+
+        builder.finishBuild();
+
+        builder.startBuild("compatibility");
+
+        builder.addComment("Disable gun handling while restrained by the Cuffed mod and item use is disabled");
+        CUFFED_COMPAT = builder.addConfig("cuffedCompat", true);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -227,5 +282,62 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean smootherCrawlAnimation() {
         return SMOOTHER_CRAWL_ANIMATION != null && SMOOTHER_CRAWL_ANIMATION.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean unloadEnabled() {
+        return UNLOAD_ENABLED != null && UNLOAD_ENABLED.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean unloadRoundInChamber() {
+        return UNLOAD_ROUND_IN_CHAMBER != null && UNLOAD_ROUND_IN_CHAMBER.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static KeyActionType reduceSensitivityType() {
+        KeyActionType type = REDUCE_SENSITIVITY_TYPE != null ? REDUCE_SENSITIVITY_TYPE.get() : null;
+        return type != null ? type : KeyActionType.HOLD;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static double reduceSensitivityMultiplier() {
+        double value = REDUCE_SENSITIVITY_MULTIPLIER != null ? REDUCE_SENSITIVITY_MULTIPLIER.get() : 0.5;
+        return Math.max(0.0, Math.min(1.0, value));
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean reduceSensitivityDisableWhileAiming() {
+        return REDUCE_SENSITIVITY_DISABLE_WHILE_AIMING != null && REDUCE_SENSITIVITY_DISABLE_WHILE_AIMING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static KeyActionType tiltGunType() {
+        KeyActionType type = TILT_GUN_TYPE != null ? TILT_GUN_TYPE.get() : null;
+        return type != null ? type : KeyActionType.HOLD;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean tiltGunCancelSprint() {
+        return TILT_GUN_CANCEL_SPRINT != null && TILT_GUN_CANCEL_SPRINT.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean tiltGunReduceSensitivity() {
+        return TILT_GUN_REDUCE_SENSITIVITY != null && TILT_GUN_REDUCE_SENSITIVITY.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean cuffedCompat() {
+        return CUFFED_COMPAT != null && CUFFED_COMPAT.get();
     }
 }
