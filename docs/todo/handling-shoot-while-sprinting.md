@@ -20,3 +20,4 @@
 - CGC 已原生支持该行为并有配置开关：`core/src/main/java/dev/xcolorful/customgun/core/config/SyncConfig.java` 的 `ENABLE_SPRINT_WHILE_SHOOTING`（默认 `true`，`enableSprintWhileShooting_path`）。
 - 对应逻辑：`core/entity/shooter/LivingShooterShoot.java#_shouldForceDisableShoot` 判断 `sprintTimeS > 0 && !SyncConfig.ENABLE_SPRINT_WHILE_SHOOTING`；客户端 `client/entity/shooter/LocalShooterShoot.java` 与 `LocalShooterSprint.java` 同步处理；另有 `ENABLE_SPRINT_WHILE_AIMING`。
 - 结论：CGC 原生已有，不需要迁移本功能；若需要按玩家个体限制，可另行结合属性系统扩展。
+- F03 接入：`gameplay.handling.shootWhileSprinting` 已作为 `cgcmtweaks:handling.shoot_while_sprinting` 属性的默认值来源，属性在射击冲刺判定中替换 CGC `SyncConfig.ENABLE_SPRINT_WHILE_SHOOTING`。

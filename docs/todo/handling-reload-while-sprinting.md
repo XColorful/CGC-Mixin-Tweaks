@@ -21,3 +21,4 @@
 - 相关逻辑在 `core/entity/shooter/LivingShooterSprint.java`（`isIllegalSprintState`、`_doTickSprint`）与 `client/entity/shooter/LocalShooterSprint.java`；CGC 还提供 `ENABLE_SPRINT_WHILE_AIMING`。
 - 差异：CGC 该项默认值为 `false`，TaCZ Tweaks 默认值为 `true`。若想保持上游默认行为，可在整合包/配置中调整 CGC 的值，无需迁移实现。
 - 结论：CGC 原生已有，不需要迁移本功能。
+- F03 接入：`gameplay.handling.reloadWhileSprinting` 已作为 `cgcmtweaks:handling.sprint_while_reloading` 属性的默认值来源，属性在冲刺判定与客户端换弹取消行为中替换 CGC `SyncConfig.ENABLE_SPRINT_WHILE_RELOADING`。

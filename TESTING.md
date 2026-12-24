@@ -7,9 +7,9 @@
 
 ## 当前测试
 
-> 当前分支：`feature/core-infrastructure`（分支记录：[docs/branchs/feature/core-infrastructure.md](docs/branchs/feature/core-infrastructure.md)）。
-> 2026-12-25：本分支新增 F01 配置系统（JSON 持久化 / 迁移 / 同步）与 F02 网络消息评估（配置同步消息）。
-> 以下同时保留此前 `feature/handling-extensions` 分支（分支记录：[docs/branchs/feature/handling-extensions.md](docs/branchs/feature/handling-extensions.md)）、`feature/interface-and-misc` 分支（分支记录：[docs/branchs/feature/interface-and-misc.md](docs/branchs/feature/interface-and-misc.md)）、`feature/behaviour-extensions` 分支（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）、`feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
+> 当前分支：`feature/attribute-system`（分支记录：[docs/branchs/feature/attribute-system.md](docs/branchs/feature/attribute-system.md)）。
+> 2026-12-25：本分支新增 F03 自定义属性系统（枪械伤害属性、能力/操作布尔属性、属性工具提示），并新增配置项 `gameplay.handling.shootWhileSprinting` / `reloadWhileSprinting` 与其 V2 迁移。
+> 以下同时保留此前 `feature/core-infrastructure` 分支（分支记录：[docs/branchs/feature/core-infrastructure.md](docs/branchs/feature/core-infrastructure.md)）、`feature/handling-extensions` 分支（分支记录：[docs/branchs/feature/handling-extensions.md](docs/branchs/feature/handling-extensions.md)）、`feature/interface-and-misc` 分支（分支记录：[docs/branchs/feature/interface-and-misc.md](docs/branchs/feature/interface-and-misc.md)）、`feature/behaviour-extensions` 分支（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）、`feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
 
 配置文件为 `config/tacztweaks.json`（JSON，`version=1`；服务器配置，登录时下发客户端，客户端断线后恢复本地配置；旧 `config/cgcmtweaks-server.toml` 不再使用）。
 
@@ -19,7 +19,7 @@
 未实现 YACL 图形配置界面（不引入外部依赖），以下为可验证项。
 
 - [ ] 首次启动：生成 `config/tacztweaks.json`，包含 `version: 1` 与现有全部配置分组/路径（如 `gameplay.handling.manualBolting`、`audioAndVisuals.audio.broadcastFirstPersonGunSounds`、`balancing.damage.addend`），日志出现 `[cgcmtweaks-debug] Loaded config ... (version 1, migrated 0 legacy entries)`；修改 JSON 中已有开关（如 `gameplay.handling.disableUnderwater`）并重启/重进世界后行为与旧 TOML 配置一致
-- [ ] V2 旧配置迁移：在 `config/tacztweaks.json` 放入无 `version` 字段的 V2 旧格式配置（如 `gun.disableUnderwater=true`、`gun.manualBolting=true`、`gun.reloadDiscardsMagazine=true`、`tweaks.audibleFirstPersonGunSounds=true`、`tweaks.suppressHeadHitSounds=true`、`crawl.dynamicPitchLimit=true`、`modifiers.damage.addend=2.0` 等旧键），启动后日志出现 `migrated N legacy entries`，文件重写为 `version: 1` 且对应新路径值一致（`gun.manualBolting=true` 转为 `ENABLED`）；无法对应的旧键（如 `gun.shootWhileSprinting`、`tweaks.rps`）被忽略且不崩溃
+- [ ] V2 旧配置迁移：在 `config/tacztweaks.json` 放入无 `version` 字段的 V2 旧格式配置（如 `gun.disableUnderwater=true`、`gun.manualBolting=true`、`gun.reloadDiscardsMagazine=true`、`gun.shootWhileSprinting=false`、`gun.sprintWhileReloading=false`、`tweaks.audibleFirstPersonGunSounds=true`、`tweaks.suppressHeadHitSounds=true`、`crawl.dynamicPitchLimit=true`、`modifiers.damage.addend=2.0` 等旧键），启动后日志出现 `migrated N legacy entries`，文件重写为 `version: 1` 且对应新路径值一致（`gun.manualBolting=true` 转为 `ENABLED`，`gun.shootWhileSprinting` 迁至 `gameplay.handling.shootWhileSprinting`，`gun.sprintWhileReloading` 迁至 `gameplay.handling.reloadWhileSprinting`）；无法对应的旧键（如 `tweaks.rps`）被忽略且不崩溃
 - [ ] 非法配置容错：把 `config/tacztweaks.json` 写成非法 JSON 或非对象根节点后启动，游戏使用默认值并输出错误日志，原文件不被覆盖；把某项改成非法类型/越界值（如把 `keyActions.reduceSensitivity.sensitivityMultiplier` 设为字符串），该项使用默认值或按范围夹取，其余项正常加载
 - [ ] 客户端本地配置与同步：单人游戏或未连接服务端时执行 `/cgcmtweaks config set gameplay.handling.disableUnderwater true`：聊天提示 `Updated local config: ...`，日志出现 `[cgcmtweaks-debug] Updated local config: ...`，`config/tacztweaks.json` 立即更新；`/cgcmtweaks config get gameplay.handling.disableUnderwater` 显示生效值与本地值
 - [ ] 登录同步与断线恢复（需专用服务器双端安装）：客户端本地把 `gameplay.handling.disableUnderwater` 设为 `false`，服务端 JSON 设为 `true`，客户端登录后日志出现服务端 `[cgcmtweaks-debug] Sent config sync to <玩家>` 与客户端 `[cgcmtweaks-debug] Synced config from server (N entries)`；`get` 显示生效值 `true`（local=false，synced），游戏行为按服务端值生效；断线后日志出现 `[cgcmtweaks-debug] Reset config to local values after disconnect`，`get` 恢复本地值 `false`
@@ -33,6 +33,22 @@
 - 配置同步消息 `C2SMessageSyncConfig` / `S2CMessageSyncConfig` 的登录下发、权限校验与断线恢复已包含在 F01 测试项中。
 - 第一人称枪声广播由 F49 的 `C2SMessageBroadcastSound` / `S2CMessageBroadcastSound` 覆盖，测试项见下方 F49。
 - 滑铲状态同步、airspace 音效与声音物理缺失提示未实现代码与消息（分别阻塞于 F47、F63/F68），无运行时测试项。
+
+### F03 自定义属性系统（Custom Attributes）
+
+属性 ID（命名空间 `cgcmtweaks:`）：`stats.damage`、`capability.enabled`、`capability.shooting`、`capability.reloading`、`capability.refitting`、`handling.shoot_while_sprinting`、`handling.sprint_while_reloading`。
+可用原版 `/attribute` 指令测试（例如 `/attribute @s cgcmtweaks:capability.shooting base set 0`，恢复时 `base set 1` 或 `base reset`；`/attribute @s cgcmtweaks:stats.damage modifier add cgcmtweaks:test 2 multiply` 等，移除用 `modifier remove cgcmtweaks:test`）；专用服务器需双端安装本模组。
+
+- [ ] 属性注册：进入世界后执行 `/attribute @s cgcmtweaks:capability.enabled get` 等 7 个属性均能查询到（默认值：伤害为 `1`，6 个布尔属性为 `0` 或 `1`，其中配置默认均为 `true` 时按 `1`）；`/attribute` 补全列表或标签页切换正常，无 Mixin 应用失败日志
+- [ ] 工具提示：主手持枪并打开物品栏悬停枪械物品，提示框基础信息区域显示 “伤害：<数值>”（英文 `Damage: <数值>`），数值与当前枪械伤害（含配件/开火模式修正，开启 `balancing.damage` 时按修正后数值）一致；通过 `/attribute @s cgcmtweaks:capability.shooting base set 0` 修改后，提示框追加 “可射击：禁用”（绿色/红色专用格式），恢复后该行消失
+- [ ] `capability.enabled`：`/attribute @s cgcmtweaks:capability.enabled base set 0` 后无法射击、瞄准、拉栓、换弹、近战、趴下、切开火模式、缩放、检视、打开改装界面与卸弹（行为与缴械效果一致）；恢复 `1` 后全部恢复
+- [ ] `capability.shooting`：`base set 0` 后无法射击与开火，仍可瞄准/换弹/改装；恢复 `1` 后可正常射击；专用服务器上绕过客户端发送射击请求仍被服务端拒绝
+- [ ] `capability.reloading`：`base set 0` 后按换弹键不开始换弹（客户端无换弹动画、服务端拒绝），射击仍正常；恢复 `1` 后换弹正常
+- [ ] `capability.refitting`：`base set 0` 后按改装键无法打开改装界面，改装界面内的配件安装/卸载消息也被拒绝（重开后仍无法打开）；恢复 `1` 后改装恢复正常
+- [ ] `handling.shoot_while_sprinting` 个体覆盖：默认（配置 `true`）下冲刺时可射击；`/attribute @s cgcmtweaks:handling.shoot_while_sprinting base set 0` 后冲刺中无法射击（客户端拦截且服务端拒绝），停止冲刺后可射击；恢复后恢复冲刺射击。将配置 `gameplay.handling.shootWhileSprinting` 设为 `false` 并重启后默认禁止冲刺射击，此时把该属性 `base reset` 后设为 `1`（或添加 modifier）可个体放行
+- [ ] `handling.sprint_while_reloading` 个体覆盖：默认（配置 `true`）下换弹时可继续冲刺且换弹不被打断；`/attribute @s cgcmtweaks:handling.sprint_while_reloading base set 0` 后换弹期间尝试冲刺被阻止（换弹继续）；恢复后恢复冲刺换弹。将配置 `gameplay.handling.reloadWhileSprinting` 设为 `false` 并重启后默认禁止换弹时冲刺，此时把该属性设为 `1` 可个体放行；专用服务器双端行为一致
+- [ ] `stats.damage` 伤害属性：对生物射击记录基础伤害；`/attribute @s cgcmtweaks:stats.damage modifier add cgcmtweaks:test 1 multiply` 后同一枪械对同一目标伤害约为基础值的 2 倍，工具提示伤害同步翻倍；`modifier add cgcmtweaks:test2 5 addition` 等其他 modifier 生效；移除 modifier 后伤害与提示恢复。切换枪械/安装或卸载配件/切换开火模式后属性基础值更新为新枪械缓存伤害（`/attribute @s cgcmtweaks:stats.damage get` 与提示一致）
+- [ ] 多人/同步：服务端对目标玩家执行 `/attribute <玩家> cgcmtweaks:capability.shooting base set 0` 后，客户端属性面板/行为同步为禁用；重进世界后属性基础值与 modifier 保持；断线重连无异常日志
 
 ### F34 手动拉栓（Manual Bolting）
 
