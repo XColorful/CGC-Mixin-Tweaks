@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.8
+> wiki 版本：`0.0.0`.9
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -19,7 +19,7 @@
 | F38 | 冒险模式禁用改装 | 冒险模式下禁止打开改装界面与进行配件改装（配置项 `gameplay.handling.disableRefitOnAdventure`，默认关闭） |
 | F53 | 换弹时停止瞄准 | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
 | F54 | 拉栓时停止瞄准 | 拉栓期间退出并禁止瞄准，拉栓结束后恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
-| F57 | 取消检视 | 检视开始后 3 秒内再次按检视键可取消检视动画并停止检视音效；对使用自定义 Lua 状态机脚本且不处理 `inspect_retreat` 的枪械可能不生效（配置项 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
+| F57 | 取消检视 | 检视开始后 3 秒内再次按检视键可立即取消检视动画、恢复准星并停止检视音效；不处理 `inspect_retreat` 的自定义 Lua 脚本可能不会退出检视状态机（配置项 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
 
 ## 配置
 
@@ -44,7 +44,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.7
+> wiki version: `0.0.0`.9
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -62,7 +62,7 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F38 | Disable refit on Adventure | Blocks opening the refit screen and refitting attachments in Adventure mode (config `gameplay.handling.disableRefitOnAdventure`, disabled by default) |
 | F53 | Stop aiming while reloading | Exits and blocks aiming while reloading; aiming can be restored 500ms before reload ends (config `audioAndVisuals.visuals.stopAimingWhileReloading`, disabled by default) |
 | F54 | Stop aiming while bolting | Exits and blocks aiming while bolting and restores aiming after bolting ends (config `audioAndVisuals.visuals.stopAimingWhileBolting`, disabled by default) |
-| F57 | Cancel inspection | Pressing the inspect key again within 3 seconds after starting an inspection cancels the inspect animation and stops the inspect sound; may not take effect for guns whose custom Lua state machine scripts do not handle `inspect_retreat` (config `audioAndVisuals.visuals.cancelInspection`, enabled by default) |
+| F57 | Cancel inspection | Pressing the inspect key again within 3 seconds after starting an inspection immediately cancels the inspect animation, restores the crosshair and stops the inspect sound; custom Lua scripts that do not handle `inspect_retreat` may not exit the inspect state machine (config `audioAndVisuals.visuals.cancelInspection`, enabled by default) |
 
 ## Configuration
 
