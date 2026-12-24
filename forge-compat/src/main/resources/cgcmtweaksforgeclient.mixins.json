@@ -1,0 +1,10 @@
+{
+  "package": "dev.xcolorful.cgcmixin.tweaks.forgeclient.mixin",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "cgcmtweaks.refmap.json",
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
