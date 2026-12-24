@@ -7,9 +7,9 @@
 
 ## 当前测试
 
-> 当前分支：`feature/behaviour-handling`（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）。
-> 2026-12-24：本分支新增行为功能 F39 真实化散布、F40 倾斜重做、F41 弹匣式换弹、F42 消音器隐藏死亡消息（配置/代码已构建，待游戏内手动测试；四项均有运行时可见行为）。
-> 以下同时保留此前 `feature/visual-handling` 分支尚未归档的待测试项（分支记录：[docs/branchs/feature/visual-handling.md](docs/branchs/feature/visual-handling.md)）。
+> 当前分支：`feature/behaviour-extensions`（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）。
+> 2026-12-24：本分支新增行为功能 F43 枪弹保护附魔、F44 末影人躲避子弹、F45 无限弹药底部弹匣、F46 动态俯仰限制（配置/代码已构建，待游戏内手动测试；四项均有运行时可见行为，无“无运行时可见行为”项）。
+> 以下同时保留此前 `feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
 
 配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
 
@@ -123,6 +123,49 @@
 - [ ] 开启配置并重启/重进世界后，使用安装消音（`SILENCED`）或静音（`MUTED`）枪口的枪械击杀另一名玩家：其他玩家聊天栏不再收到该玩家的死亡消息；被击杀玩家自己的死亡界面仍正常显示
 - [ ] 开启配置后，消音枪械击杀可驯服动物（狼/猫等）：动物主人不再收到该动物的死亡消息；非消音枪械击杀仍正常显示
 - [ ] 非消音枪械或爆炸/间接伤害击杀玩家：聊天栏死亡消息与原来一致
+
+### F43 枪弹保护附魔（Bullet Protection）
+
+配置项：`gameplay.behaviour.bulletProtection`（默认 `false`）。
+需在配置文件中确认新键位于 `[gameplay.behaviour]` 段（该段结构本次一并修正，旧分支 F39–F42 的 `gameplay.behaviour.*` 键现与文档路径一致）。
+
+- [ ] 关闭配置时作为对照：玩家穿戴弹射物保护 IV 护甲被 CGC 枪械击中：受到的枪弹伤害与不穿该附魔时一致（不减免）；被骷髅箭等原版弹射物命中仍按原版减免
+- [ ] 开启配置并重启/重进世界后，同样穿戴弹射物保护 IV 护甲被 CGC 枪械（`customgun:bullet` / `piercer` 伤害）击中：伤害按附魔等级减免（每级约 8%，IV 约 32%），不穿/穿非弹射物保护附魔护甲时无额外减免
+- [ ] 保护（`ALL`）/火焰保护/摔落保护/爆炸保护附魔对枪弹伤害不额外生效（仅弹射物保护生效）；枪械近战/爆炸等非子弹伤害不受影响
+- [ ] （说明）`customgun:breaker` / `customgun:overrider` 属原版无视无敌伤害标签，即使在弹射物保护下仍不减免，属预期行为
+
+### F44 末影人躲避子弹
+
+配置项：`gameplay.behaviour.endermenEvadeBullets`（默认 `false`）。
+
+- [ ] 关闭配置时作为对照：使用 CGC 枪械射击末影人：末影人不瞬移，正常受到枪弹伤害（可被击杀）
+- [ ] 开启配置并重启/重进世界后，使用 CGC 枪械射击末影人：末影人在子弹命中时触发原版瞬移躲避、不结算该次枪弹伤害（近距离/贴脸情形可能仍命中，属原版瞬移随机失败逻辑）
+- [ ] 开启配置后，原版弹射物（箭/雪球/三叉戟等）仍会被末影人躲避；近战、爆炸等非弹射物伤害仍正常伤害末影人
+- [ ] 对照更换枪械伤害类型（普通/穿甲/破甲类枪弹）均会触发躲避；关闭配置后恢复不躲避
+
+### F45 无限弹药底部弹匣（Infinite Ammo Disables Consumption）
+
+配置项：`gameplay.behaviour.infiniteAmmoDisablesConsumption`（默认 `false`）。
+测试用创造/无限供弹弹药盒可通过指令获得：`/give @s customgun:ammo_box{ammo_count:1,infinite_feed:1b,almighty_ammo:1b}`（全能无限供弹盒，匹配任意枪械；也可用 `ammo_rl:"<枪械弹药资源 ID>"` 指定弹种并去掉 `almighty_ammo`）。
+
+- [ ] 关闭配置时作为对照：背包持有匹配主手枪械的无限供弹弹药盒并射击，弹匣子弹仍正常逐发减少，并消耗备弹
+- [ ] 开启配置并重启/重进世界后，主手持枪、背包持有匹配的无限供弹弹药盒（含全能无限盒）连续射击：弹匣内子弹数量保持不变、枪管/备弹不减少，无需换弹；击杀/命中与枪声等正常
+- [ ] 将弹药盒换成非无限供弹的普通弹药盒，或换成不匹配当前枪械弹种的无限供弹盒：弹匣仍正常消耗；背包移除弹药盒后立即恢复消耗
+- [ ] （已知限制）弹匣为 0 时仍需换弹一次（CGC 开火前检查可消耗弹药数量），补入至少 1 发后即可无限射击；换弹本身仍按 CGC 原流程消耗/补充
+- [ ] 多人/专用服务器（双端均安装本模组）：客户端预测与服务端结果一致，不会出现客户端不扣弹而服务端扣弹或反之
+
+### F46 动态俯仰限制（Dynamic Pitch Limit）
+
+配置项：`gameplay.crawl.dynamicPitchLimit`（默认 `false`）。
+需使用 CGC Prone（手持 `enable_prone` 为 `true` 的枪械并趴下），且 CGC 客户端配置 `enablePronePitchLimit=true`（默认）、`maxPronePitch=25`（默认）。
+
+- [ ] 关闭配置时作为对照：趴下持枪，鼠标上抬时仰角限制在 CGC 固定上限（默认 25°），向下限制在 `minPronePitch`（默认 -20°）
+- [ ] 开启配置并重启/重进世界后，在开阔处趴下（沿视线向前 1.5 格内未命中方块）：俯仰限制与关闭配置一致
+- [ ] 开启配置后，面向约 1 格及更远的方块趴下：鼠标上抬被收紧到更小仰角（命中距离约 1 格及以上时上限接近水平 0°；命中距离约 0.95 格时约 18°），无法再抬到固定 25°；向下限制 -20° 不变
+- [ ] 转身离开方块使视线 1.5 格内未命中方块后，仰角上限恢复 25°；方块被移除/放置后限制随下一帧射线检测更新
+- [ ] 未趴下、未持枪、或 CGC `enablePronePitchLimit=false` 时动态限制不生效；关闭配置后恢复 CGC 固定限制
+- [ ] 服务端校验：开启配置并面向近处方块、仰角处于动态上限与固定上限之间时尝试射击：客户端视角被夹取，服务端也按动态上限拒绝越界射击；正常允许角度内可射击（方块边缘因朝向同步可能存在极少数误判，范围沿用 CGC 5° 容差）
+- [ ] （说明）命中距离小于 `cos(maxPronePitch)`（默认约 0.906 格）时动态角度大于固定上限，仍按固定上限限制；这是对上游 `acos(距离)` 公式做单位/定义域修正后的预期行为
 
 ### F07 卸弹（Unload）
 

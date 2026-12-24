@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.14
+> wiki 版本：`0.0.0`.15
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -25,6 +25,10 @@
 | F40 | 倾斜机制重做（Tilt Rework） | 关闭蹲伏自动倾斜，改由倾斜键触发；倾斜状态经 C2S 同步服务端，可按潜行档位计算散布并与 F39 叠加（配置项 `gameplay.behaviour.tiltRework`，默认关闭；需绑定倾斜枪械键） |
 | F41 | 弹匣式换弹（Magazine-Style Reloading） | 换弹开始时丢弃弹匣内剩余子弹，按满弹匣消耗备弹（仅 `MAGAZINE` 供弹）；可按枪械 ID 排除（配置项 `gameplay.behaviour.magazineStyleReloading` 默认关闭、`magazineStyleReloadingExclusions` 默认 `tacz:m870`、`tacz:db_short`、`tacz:db_long`） |
 | F42 | 消音器隐藏死亡消息（Suppressors Hide Death Messages） | 被消音/静音枪射物击杀的玩家不再广播聊天死亡消息（保留个人死亡界面），可驯服动物不再向主人发送死亡消息；不影响爆炸/间接伤害（配置项 `gameplay.behaviour.suppressorsHideDeathMessages`，默认关闭） |
+| F43 | 枪弹保护附魔（Bullet Protection） | 弹射物保护附魔同时减免 CGC 枪弹伤害（`BULLET_DAMAGE` 标签中的 `bullet` / `piercer` 等；无视无敌的 `breaker` / `overrider` 仍不减免）（配置项 `gameplay.behaviour.bulletProtection`，默认关闭） |
+| F44 | 末影人躲避子弹（Endermen Evade Bullets） | 末影人将 CGC 枪弹伤害视为弹射物并触发原版瞬移躲避，不结算该次枪弹伤害；不影响原版弹射物与其他伤害（配置项 `gameplay.behaviour.endermenEvadeBullets`，默认关闭） |
+| F45 | 无限弹药底部弹匣（Infinite Ammo Disables Consumption） | 背包中存在与主手枪械匹配的无限供弹弹药盒（或全能无限盒）时射击不消耗弹药；空弹匣仍需先换弹一次（配置项 `gameplay.behaviour.infiniteAmmoDisablesConsumption`，默认关闭） |
+| F46 | 动态俯仰限制（Dynamic Pitch Limit） | CGC 趴姿俯仰限制生效时，从眼位沿视线向前 1.5 格检测方块，命中后以 `acos(距离)` 换算角度并与固定上限取较严值收紧向上仰角上限；仅收紧不放松，客户端与服务端同步校验（配置项 `gameplay.crawl.dynamicPitchLimit`，默认关闭） |
 | F53 | 换弹时停止瞄准 | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
 | F54 | 拉栓时停止瞄准 | 拉栓期间退出并禁止瞄准，拉栓结束后恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
 | F57 | 取消检视 | 检视开始后 3 秒内再次按检视键可立即取消检视动画、恢复准星并停止检视音效；不处理 `inspect_retreat` 的自定义 Lua 脚本可能不会退出检视状态机（配置项 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
@@ -53,6 +57,10 @@
 | `gameplay.behaviour.magazineStyleReloading` | `false` | 换弹开始时丢弃弹匣余弹，仅对 `MAGAZINE` 供弹生效 |
 | `gameplay.behaviour.magazineStyleReloadingExclusions` | `tacz:m870`、`tacz:db_short`、`tacz:db_long` | 不应用弹匣式换弹的枪械 ID 列表 |
 | `gameplay.behaviour.suppressorsHideDeathMessages` | `false` | 消音/静音枪射物击杀时隐藏死亡消息 |
+| `gameplay.behaviour.bulletProtection` | `false` | 弹射物保护附魔减免 CGC 枪弹伤害 |
+| `gameplay.behaviour.endermenEvadeBullets` | `false` | 末影人瞬移躲避 CGC 枪弹 |
+| `gameplay.behaviour.infiniteAmmoDisablesConsumption` | `false` | 背包有匹配主手枪械的无限供弹弹药盒时射击不消耗弹药 |
+| `gameplay.crawl.dynamicPitchLimit` | `false` | 趴姿下按前方 1.5 格方块碰撞动态收紧向上仰角上限 |
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复 |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | 拉栓期间退出并禁止瞄准，拉栓结束后恢复 |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | 检视开始后 3 秒内再次按检视键取消检视动画 |
@@ -84,7 +92,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.14
+> wiki version: `0.0.0`.15
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -108,6 +116,10 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F40 | Tilt Rework | Crouching no longer triggers tilting; the Tilt Gun key triggers it instead. Tilt state is synced to the server and uses sneak inaccuracy, combining with F39 (config `gameplay.behaviour.tiltRework`, disabled by default; requires a bound Tilt Gun key) |
 | F41 | Magazine-Style Reloading | Discards remaining rounds in the magazine when reload starts so a full magazine is consumed (MAGAZINE feed only); guns can be excluded by ID (config `gameplay.behaviour.magazineStyleReloading`, disabled by default; `magazineStyleReloadingExclusions` defaults to `tacz:m870`, `tacz:db_short`, `tacz:db_long`) |
 | F42 | Suppressors Hide Death Messages | Kills by silenced/muted gun projectiles no longer broadcast player chat death messages (personal death screen remains) and do not notify tamable animal owners; explosions/indirect damage are unaffected (config `gameplay.behaviour.suppressorsHideDeathMessages`, disabled by default) |
+| F43 | Bullet Protection | The Projectile Protection enchantment also reduces CGC gun bullet damage (`bullet` / `piercer` in the `BULLET_DAMAGE` tag; invulnerability-bypassing `breaker` / `overrider` remain unaffected) (config `gameplay.behaviour.bulletProtection`, disabled by default) |
+| F44 | Endermen Evade Bullets | Endermen treat CGC gun bullet damage as projectile damage and trigger vanilla teleport evasion without taking that hit; vanilla projectiles and other damage are unaffected (config `gameplay.behaviour.endermenEvadeBullets`, disabled by default) |
+| F45 | Infinite Ammo Disables Consumption | Shooting does not consume ammo while the inventory contains an infinite-feed ammo box matching the held gun (including an all-type infinite box); an empty magazine still needs one reload first (config `gameplay.behaviour.infiniteAmmoDisablesConsumption`, disabled by default) |
+| F46 | Dynamic Pitch Limit | While CGC prone pitch limiting is active, casts a 1.5-block ray along the view direction; on a block hit, converts `acos(distance)` to an upward pitch cap and takes the stricter of that and the fixed limit; only tightens and is validated on both client and server (config `gameplay.crawl.dynamicPitchLimit`, disabled by default) |
 | F53 | Stop aiming while reloading | Exits and blocks aiming while reloading; aiming can be restored 500ms before reload ends (config `audioAndVisuals.visuals.stopAimingWhileReloading`, disabled by default) |
 | F54 | Stop aiming while bolting | Exits and blocks aiming while bolting and restores aiming after bolting ends (config `audioAndVisuals.visuals.stopAimingWhileBolting`, disabled by default) |
 | F57 | Cancel inspection | Pressing the inspect key again within 3 seconds after starting an inspection immediately cancels the inspect animation, restores the crosshair and stops the inspect sound; custom Lua scripts that do not handle `inspect_retreat` may not exit the inspect state machine (config `audioAndVisuals.visuals.cancelInspection`, enabled by default) |
@@ -136,6 +148,10 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `gameplay.behaviour.magazineStyleReloading` | `false` | Discard remaining magazine rounds when a reload starts (MAGAZINE feed only) |
 | `gameplay.behaviour.magazineStyleReloadingExclusions` | `tacz:m870`, `tacz:db_short`, `tacz:db_long` | Gun IDs excluded from magazine-style reloading |
 | `gameplay.behaviour.suppressorsHideDeathMessages` | `false` | Hide death messages for kills by silenced/muted gun projectiles |
+| `gameplay.behaviour.bulletProtection` | `false` | Projectile Protection enchantment reduces CGC gun bullet damage |
+| `gameplay.behaviour.endermenEvadeBullets` | `false` | Endermen teleport away from CGC gun bullets |
+| `gameplay.behaviour.infiniteAmmoDisablesConsumption` | `false` | Shooting does not consume ammo while holding a gun with a matching infinite-feed ammo box |
+| `gameplay.crawl.dynamicPitchLimit` | `false` | Dynamically tighten the prone upward pitch limit based on block collisions within 1.5 blocks ahead |
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | Exit and block aiming while reloading; restore aiming 500ms before reload ends |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | Exit and block aiming while bolting; restore aiming after bolting ends |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | Press the inspect key again within 3 seconds after starting an inspection to cancel the inspect animation |
