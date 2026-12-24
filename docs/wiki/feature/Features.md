@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.10
+> wiki 版本：`0.0.0`.11
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -20,6 +20,11 @@
 | F53 | 换弹时停止瞄准 | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
 | F54 | 拉栓时停止瞄准 | 拉栓期间退出并禁止瞄准，拉栓结束后恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
 | F57 | 取消检视 | 检视开始后 3 秒内再次按检视键可立即取消检视动画、恢复准星并停止检视音效；不处理 `inspect_retreat` 的自定义 Lua 脚本可能不会退出检视状态机（配置项 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
+| F48 | 声音混为单声道 | 将 CGC 枪包资源声音（`cgc_sounds/`、`tacz_sounds/`）的 8/16-bit 立体声解码后左右声道平均混为单声道（配置 `audioAndVisuals.system.mixToMono`，默认开启；修改后需重启或 F3+T 重载音频） |
+| F49 | 广播第一人称枪声 | 将本地玩家播放的第一人称动作/动画/切枪/配件/空击等资源声音按声音距离广播给附近其他玩家；射击枪声仍由 CGC 远程枪声广播，不重复广播；需客户端与服务端均安装本模组（配置 `audioAndVisuals.audio.broadcastFirstPersonGunSounds`，默认关闭） |
+| F50 | 强制第一人称射击音 | 其他玩家听到的射击音效改用枪械第一人称射击音（`shoot` / `silence`），而非第三人称射击音；枪械需配置对应第一人称音效（配置 `audioAndVisuals.audio.forceFirstPersonShootingSound`，默认关闭） |
+| F51 | 强制默认命中与击杀音效 | 命中、爆头、击杀时强制播放默认音效 `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill`，不使用枪械自定义反馈音；默认音效资源需由枪包提供（配置 `audioAndVisuals.audio.forceDefaultHitAndKillSounds`，默认关闭） |
+| F52 | 抑制命中 / 爆头 / 击杀音效 | 可分别关闭爆头、命中、击杀反馈音效，不影响命中/击杀标记（准星反馈）与其他音效；同时开启 F51 时抑制优先（配置 `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`，默认均关闭） |
 | F22 | 禁用子弹剔除 | 关闭子弹实体的视锥体剔除，避免曳光弹/弹丸在视野边缘或快速移动时消失（配置项 `general.fixes.disableBulletCulling`，默认开启） |
 
 ## 配置
@@ -36,6 +41,13 @@
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复 |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | 拉栓期间退出并禁止瞄准，拉栓结束后恢复 |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | 检视开始后 3 秒内再次按检视键取消检视动画 |
+| `audioAndVisuals.system.mixToMono` | `true` | 将 CGC 枪包资源声音混为单声道 |
+| `audioAndVisuals.audio.broadcastFirstPersonGunSounds` | `false` | 向附近玩家广播本地第一人称枪械资源声音（不含射击枪声） |
+| `audioAndVisuals.audio.forceFirstPersonShootingSound` | `false` | 远程射击使用第一人称射击音 |
+| `audioAndVisuals.audio.forceDefaultHitAndKillSounds` | `false` | 命中/爆头/击杀强制播放默认音效 `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` |
+| `audioAndVisuals.audio.suppressHeadshotSounds` | `false` | 抑制爆头反馈音效 |
+| `audioAndVisuals.audio.suppressHitSounds` | `false` | 抑制命中反馈音效 |
+| `audioAndVisuals.audio.suppressKillSounds` | `false` | 抑制击杀反馈音效 |
 | `general.fixes.disableBulletCulling` | `true` | 关闭子弹实体的视锥体剔除，始终渲染子弹 |
 
 ## 状态效果
@@ -46,7 +58,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.10
+> wiki version: `0.0.0`.11
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -65,6 +77,11 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F53 | Stop aiming while reloading | Exits and blocks aiming while reloading; aiming can be restored 500ms before reload ends (config `audioAndVisuals.visuals.stopAimingWhileReloading`, disabled by default) |
 | F54 | Stop aiming while bolting | Exits and blocks aiming while bolting and restores aiming after bolting ends (config `audioAndVisuals.visuals.stopAimingWhileBolting`, disabled by default) |
 | F57 | Cancel inspection | Pressing the inspect key again within 3 seconds after starting an inspection immediately cancels the inspect animation, restores the crosshair and stops the inspect sound; custom Lua scripts that do not handle `inspect_retreat` may not exit the inspect state machine (config `audioAndVisuals.visuals.cancelInspection`, enabled by default) |
+| F48 | Mix gun sounds to mono | Decodes 8/16-bit stereo CGC gunpack resource sounds (`cgc_sounds/`, `tacz_sounds/`) and averages left/right channels into mono (config `audioAndVisuals.system.mixToMono`, enabled by default; restart or press F3+T to reload audio after changing) |
+| F49 | Broadcast first-person gun sounds | Broadcasts resource sounds played locally by the local player (handling/animation/weapon switch/attachments/dry fire etc.) to nearby players within sound distance; shooting sounds are still broadcast by CGC's remote gunshot and are not duplicated; requires the mod on both client and server (config `audioAndVisuals.audio.broadcastFirstPersonGunSounds`, disabled by default) |
+| F50 | Force first-person shooting sound | Uses the gun's first-person shooting sound (`shoot` / `silence`) instead of the third-person shooting sound for other players; the gun must define a first-person shooting sound (config `audioAndVisuals.audio.forceFirstPersonShootingSound`, disabled by default) |
+| F51 | Force default hit and kill sounds | Forces default sounds `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` on hit, headshot and kill instead of the gun's custom feedback sounds; the default sound resources must be provided by a gunpack (config `audioAndVisuals.audio.forceDefaultHitAndKillSounds`, disabled by default) |
+| F52 | Suppress hit/headshot/kill sounds | Allows separately disabling headshot, hit and kill feedback sounds without affecting hit/kill markers (crosshair feedback) or other sounds; suppression takes precedence over F51 (config `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`, all disabled by default) |
 | F22 | Disable bullet culling | Disables frustum culling for bullet entities so tracers/projectiles do not disappear near screen edges or when moving fast (config `general.fixes.disableBulletCulling`, enabled by default) |
 
 ## Configuration
@@ -81,6 +98,13 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | Exit and block aiming while reloading; restore aiming 500ms before reload ends |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | Exit and block aiming while bolting; restore aiming after bolting ends |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | Press the inspect key again within 3 seconds after starting an inspection to cancel the inspect animation |
+| `audioAndVisuals.system.mixToMono` | `true` | Mix CGC gunpack resource sounds to mono |
+| `audioAndVisuals.audio.broadcastFirstPersonGunSounds` | `false` | Broadcast local first-person gun resource sounds to nearby players (excluding shooting sounds) |
+| `audioAndVisuals.audio.forceFirstPersonShootingSound` | `false` | Use first-person shooting sound for remote gunshots |
+| `audioAndVisuals.audio.forceDefaultHitAndKillSounds` | `false` | Force default `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` sounds on hit/headshot/kill |
+| `audioAndVisuals.audio.suppressHeadshotSounds` | `false` | Suppress headshot feedback sound |
+| `audioAndVisuals.audio.suppressHitSounds` | `false` | Suppress hit feedback sound |
+| `audioAndVisuals.audio.suppressKillSounds` | `false` | Suppress kill feedback sound |
 | `general.fixes.disableBulletCulling` | `true` | Disable frustum culling of bullet entities so bullets are always rendered |
 
 ## Status effects

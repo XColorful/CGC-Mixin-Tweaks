@@ -110,11 +110,11 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F48 | [声音系统：混为单声道（Mix to Mono）](docs/todo/audio-mix-to-mono.md) | ⚠️ 待办 | 将立体声枪声混为单声道（部分可接入） |
-| F49 | [广播第一人称枪声](docs/todo/audio-broadcast-first-person-gun-sounds.md) | ⚠️ 待办 | 向其他玩家广播第一人称视角枪声 |
-| F50 | [强制第一人称射击音](docs/todo/audio-force-first-person-shooting-sound.md) | ⚠️ 待办 | 统一使用第一人称射击音效（部分可接入） |
-| F51 | [强制默认命中与击杀音效](docs/todo/audio-force-default-hit-and-kill-sounds.md) | ⚠️ 待办 | 命中 / 击杀音效强制使用默认音效（部分可接入） |
-| F52 | [抑制命中 / 爆头 / 击杀音效](docs/todo/audio-suppress-hit-sounds.md) | ⚠️ 待办 | 分别关闭三类反馈音效（部分可接入） |
+| F48 | [声音系统：混为单声道（Mix to Mono）](docs/todo/audio-mix-to-mono.md) | ✅ 已完成 | 配置 `audioAndVisuals.system.mixToMono`（默认开启），混入 `SoundBufferLibrary` 将 CGC 枪包资源声音的立体声 PCM 左右声道平均混为单声道 |
+| F49 | [广播第一人称枪声](docs/todo/audio-broadcast-first-person-gun-sounds.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.broadcastFirstPersonGunSounds`（默认关闭），复用 CGC 网络通道注册 C2S/S2C 声音消息向附近玩家广播本地第一人称动作音效 |
+| F50 | [强制第一人称射击音](docs/todo/audio-force-first-person-shooting-sound.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.forceFirstPersonShootingSound`（默认关闭），远程枪声消息将 3P 射击音映射为 1P 射击音 |
+| F51 | [强制默认命中与击杀音效](docs/todo/audio-force-default-hit-and-kill-sounds.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.forceDefaultHitAndKillSounds`（默认关闭），命中/爆头/击杀改用默认 `tacz:head_hit`/`tacz:flesh_hit`/`tacz:kill` |
+| F52 | [抑制命中 / 爆头 / 击杀音效](docs/todo/audio-suppress-hit-sounds.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`（默认关闭），分别跳过对应反馈音效 |
 | F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | ✅ 已完成 | 换弹期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
 | F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | ✅ 已完成 | 拉栓期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
 | F55 | [爬行时倾斜枪械](docs/todo/visual-tilt-on-crawl.md) | ❌ 阻塞 | 爬行状态触发枪械倾斜 |

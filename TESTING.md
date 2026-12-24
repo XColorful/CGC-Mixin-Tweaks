@@ -8,40 +8,54 @@
 ## 当前测试
 
 > 当前分支：`feature/visual-handling`（分支记录：[docs/branchs/feature/visual-handling.md](docs/branchs/feature/visual-handling.md)）。
-> 2026-12-24：F53、F54、F57 已实现并完成编译/重混淆，待游戏内手动测试；本轮另处理 F21（CGC 已内置，无需测试）、F22（禁用子弹剔除，新增待测项）、F23（不适用，无需测试）。
+> 2026-12-24：F53、F54、F57 前两项与 F22 已通过并归档到分支记录；本轮新增音频功能 F48–F52（配置/代码已构建，待游戏内手动测试）。F21（CGC 已内置）、F23（不适用）无运行时可见行为，无测试项。
 
 配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
 
-### F53 换弹时停止瞄准
-
-配置项：`audioAndVisuals.visuals.stopAimingWhileReloading`（默认 `false`）。
-
-- [x] 开启配置后，在瞄准状态下开始换弹（或换弹期间尝试瞄准）：换弹期间退出瞄准且无法进入瞄准，客户端与服务端瞄准状态一致
-- [x] 换弹结束前约 500ms（收尾阶段）或换弹完成后可重新进入瞄准；按住瞄准模式下换弹结束后保持按住可自动恢复瞄准，切换瞄准模式下再次按瞄准键可恢复
-- [x] 关闭配置后，换弹期间瞄准行为与 CGC 原版一致
-
-### F54 拉栓时停止瞄准
-
-配置项：`audioAndVisuals.visuals.stopAimingWhileBolting`（默认 `false`）。
-
-- [x] 开启配置后，使用栓动枪在瞄准状态下射击触发拉栓：拉栓期间退出瞄准且无法进入瞄准，客户端与服务端瞄准状态一致
-- [x] 拉栓结束后可重新进入瞄准；关闭配置后拉栓期间瞄准行为与 CGC 原版一致
-
-### F57 取消检视
+### F57 取消检视（剩余项）
 
 配置项：`audioAndVisuals.visuals.cancelInspection`（默认 `true`）。
 
-- [ ] 开启配置后，按检视键开始检视，3 秒内再次按检视键：检视动画取消并回到闲置状态、准星恢复、检视音效停止，不会重新播放检视动画（待重测；上次失败现象：3秒内再按一次无反应，按第二次会重新检视）
-- [x] 超过 3 秒窗口后再次按检视键会重新开始检视动画；关闭配置后再次按检视键的行为与 CGC 原版一致
 - [ ] 使用默认 TaCZ Lua 脚本的枪械可正常取消检视；使用自定义 Lua 脚本且未处理 `inspect_retreat` 时仅确认输入不会叠加/重播检视（动画与准星会取消，但脚本状态机未退出检视态属已知限制）
 
-### F22 禁用子弹剔除
+### F48 声音混为单声道
 
-配置项：`general.fixes.disableBulletCulling`（默认 `true`）。
+配置项：`audioAndVisuals.system.mixToMono`（默认 `true`）。
 
-- [ ] 开启配置后，快速射击/连续射击并在视野边缘观察曳光弹与弹丸：子弹在靠近屏幕边缘及离屏时仍持续渲染，不因视锥剔除突然消失；大量同屏子弹下无明显卡顿
-- [ ] 关闭配置并重启/重新进入世界后，子弹恢复 CGC 原版视锥剔除行为（视野外子弹不再渲染）
-- [ ] F21（配件兼容性检查）与 F23（枪械工作台界面崩溃）在 CGC 上无对应可运行行为，无需游戏内测试
+- [ ] 开启配置并重启（或 F3+T 重载音频）后，使用立体声枪包声音（本机第一人称枪声与其他玩家枪声均可）：声音左右声道被平均混为单声道，不再偏向单侧或丢弃一个声道
+- [ ] 关闭配置并重启（或 F3+T 重载音频）后，枪包资源声音恢复 CGC 原版立体声播放
+
+### F49 广播第一人称枪声
+
+配置项：`audioAndVisuals.audio.broadcastFirstPersonGunSounds`（默认 `false`）。
+需至少 2 名玩家（专用服务器或局域网，双方均安装本模组）。
+
+- [ ] 开启配置后，玩家 A 执行换弹、检视、拉栓、切枪、切换开火模式、近战、空击（无弹匣/空仓）或配件装卸：玩家 B 在对应声音距离内能听到该音效，A 本机正常播放且射击枪声不重复广播（射击仍走 CGC 远程枪声）
+- [ ] 关闭配置后，玩家 B 听不到 A 的第一人称动作音效（与 CGC 原版一致）
+
+### F50 强制第一人称射击音
+
+配置项：`audioAndVisuals.audio.forceFirstPersonShootingSound`（默认 `false`）。
+需至少 2 名玩家。
+
+- [ ] 开启配置后，玩家 B 听到玩家 A 开枪时播放该枪第一人称射击音（普通为 `shoot`，消音器为 `silence`），不再播放第三人称射击音（`shoot_3p` / `silence_3p`）
+- [ ] 关闭配置后，玩家 B 恢复听到 CGC 原版第三人称射击音
+
+### F51 强制默认命中与击杀音效
+
+配置项：`audioAndVisuals.audio.forceDefaultHitAndKillSounds`（默认 `false`）。
+
+- [ ] 开启配置后，使用配置了自定义命中 / 爆头 / 击杀音效的枪械命中、爆头或击杀生物：分别播放默认音效 `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill`，不再播放枪械自定义音效；关闭配置后恢复枪械自定义音效
+
+### F52 抑制命中 / 爆头 / 击杀音效
+
+配置项（均默认 `false`）：
+- `audioAndVisuals.audio.suppressHeadshotSounds`
+- `audioAndVisuals.audio.suppressHitSounds`
+- `audioAndVisuals.audio.suppressKillSounds`
+
+- [ ] 分别开启三个开关并命中 / 爆头 / 击杀生物：仅对应反馈音效不再播放，命中与击杀标记（准星反馈）及其他音效不受影响；同时开启 `forceDefaultHitAndKillSounds` 时抑制优先生效
+- [ ] 上例开关全部关闭后，命中 / 爆头 / 击杀反馈音效恢复 CGC 原版播放
 
 ## 堆积测试
 
