@@ -18,6 +18,7 @@
     "feature.audio.forcefirstperson.S2CMessageResourceSoundMixin",
     "feature.audio.hitandkill.LocalHitHandlerMixin",
     "feature.audio.mono.SoundBufferLibraryMixin",
+    "feature.crawl.dynamicpitchlimit.EntityTurnPitchLimitMixin",
     "feature.fixes.disablebulletculling.GunProjectileRendererMixin",
     "feature.handling.fireselect.LocalShooterSwitchFireModeMixin",
     "feature.handling.refit.LocalShooterRefitAdventureMixin",
