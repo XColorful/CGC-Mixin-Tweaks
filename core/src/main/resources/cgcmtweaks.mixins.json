@@ -5,6 +5,7 @@
   "refmap": "cgcmtweaks.refmap.json",
   "mixins": [
     "accessor.LivingShooterAspectAccessor",
+    "accessor.NetworkHandlerAccessor",
     "feature.disarm.LivingShooterAimMixin",
     "feature.disarm.LivingShooterBoltMixin",
     "feature.disarm.LivingShooterMeleeMixin",

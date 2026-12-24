@@ -20,6 +20,13 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_BOLTING;
     public static IModConfigSpec<Boolean> CANCEL_INSPECTION;
     public static IModConfigSpec<Boolean> DISABLE_BULLET_CULLING;
+    public static IModConfigSpec<Boolean> MIX_TO_MONO;
+    public static IModConfigSpec<Boolean> BROADCAST_FIRST_PERSON_GUN_SOUNDS;
+    public static IModConfigSpec<Boolean> FORCE_FIRST_PERSON_SHOOTING_SOUND;
+    public static IModConfigSpec<Boolean> FORCE_DEFAULT_HIT_AND_KILL_SOUNDS;
+    public static IModConfigSpec<Boolean> SUPPRESS_HEADSHOT_SOUNDS;
+    public static IModConfigSpec<Boolean> SUPPRESS_HIT_SOUNDS;
+    public static IModConfigSpec<Boolean> SUPPRESS_KILL_SOUNDS;
 
     private TweaksConfig() {
     }
@@ -49,6 +56,35 @@ public final class TweaksConfig {
         builder.finishBuild();
 
         builder.startBuild("audioAndVisuals");
+        builder.startBuild("system");
+
+        builder.addComment("Average stereo gun-pack resource sounds into mono instead of discarding a channel");
+        MIX_TO_MONO = builder.addConfig("mixToMono", true);
+
+        builder.finishBuild();
+
+        builder.startBuild("audio");
+
+        builder.addComment("Broadcast locally played first-person gun sounds to nearby players");
+        BROADCAST_FIRST_PERSON_GUN_SOUNDS = builder.addConfig("broadcastFirstPersonGunSounds", false);
+
+        builder.addComment("Make other players' gun shots use the first-person shooting sound instead of the third-person sound");
+        FORCE_FIRST_PERSON_SHOOTING_SOUND = builder.addConfig("forceFirstPersonShootingSound", false);
+
+        builder.addComment("Force the default hit, headshot and kill sounds instead of the gun display's custom sounds");
+        FORCE_DEFAULT_HIT_AND_KILL_SOUNDS = builder.addConfig("forceDefaultHitAndKillSounds", false);
+
+        builder.addComment("Suppress the headshot hit sound");
+        SUPPRESS_HEADSHOT_SOUNDS = builder.addConfig("suppressHeadshotSounds", false);
+
+        builder.addComment("Suppress the normal hit sound");
+        SUPPRESS_HIT_SOUNDS = builder.addConfig("suppressHitSounds", false);
+
+        builder.addComment("Suppress the kill sound");
+        SUPPRESS_KILL_SOUNDS = builder.addConfig("suppressKillSounds", false);
+
+        builder.finishBuild();
+
         builder.startBuild("visuals");
 
         builder.addComment("Stop aiming while reloading and restore aiming near the end of reload");
@@ -125,5 +161,47 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean disableBulletCulling() {
         return DISABLE_BULLET_CULLING != null && DISABLE_BULLET_CULLING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean mixToMono() {
+        return MIX_TO_MONO != null && MIX_TO_MONO.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean broadcastFirstPersonGunSounds() {
+        return BROADCAST_FIRST_PERSON_GUN_SOUNDS != null && BROADCAST_FIRST_PERSON_GUN_SOUNDS.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean forceFirstPersonShootingSound() {
+        return FORCE_FIRST_PERSON_SHOOTING_SOUND != null && FORCE_FIRST_PERSON_SHOOTING_SOUND.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean forceDefaultHitAndKillSounds() {
+        return FORCE_DEFAULT_HIT_AND_KILL_SOUNDS != null && FORCE_DEFAULT_HIT_AND_KILL_SOUNDS.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean suppressHeadshotSounds() {
+        return SUPPRESS_HEADSHOT_SOUNDS != null && SUPPRESS_HEADSHOT_SOUNDS.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean suppressHitSounds() {
+        return SUPPRESS_HIT_SOUNDS != null && SUPPRESS_HIT_SOUNDS.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean suppressKillSounds() {
+        return SUPPRESS_KILL_SOUNDS != null && SUPPRESS_KILL_SOUNDS.get();
     }
 }
