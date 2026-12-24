@@ -6,6 +6,7 @@ import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.tweaks.core.mixin.accessor.NetworkHandlerAccessor;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageBroadcastSound;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageShooterUnload;
+import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageTiltState;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.S2CMessageBroadcastSound;
 import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
 import dev.xcolorful.customgun.core.api.network.MessageDirection;
@@ -22,6 +23,7 @@ public final class TweaksNetwork {
     private static final int C2S_BROADCAST_SOUND_ID = 64;
     private static final int S2C_BROADCAST_SOUND_ID = 65;
     private static final int C2S_SHOOTER_UNLOAD_ID = 66;
+    private static final int C2S_TILT_STATE_ID = 67;
 
     private TweaksNetwork() {
     }
@@ -39,5 +41,7 @@ public final class TweaksNetwork {
                 S2CMessageBroadcastSound::decode, MessageDirection.SERVER_TO_CLIENT);
         adapter.registerMessage(C2S_SHOOTER_UNLOAD_ID, C2SMessageShooterUnload.class,
                 C2SMessageShooterUnload::decode, MessageDirection.CLIENT_TO_SERVER);
+        adapter.registerMessage(C2S_TILT_STATE_ID, C2SMessageTiltState.class,
+                C2SMessageTiltState::decode, MessageDirection.CLIENT_TO_SERVER);
     }
 }

@@ -6,6 +6,13 @@
   "mixins": [
     "accessor.LivingShooterAspectAccessor",
     "accessor.NetworkHandlerAccessor",
+    "feature.behaviour.inaccuracy.DefaultGunFireInaccuracyMixin",
+    "feature.behaviour.magazine.LivingShooterReloadMagazineMixin",
+    "feature.behaviour.suppressors.DefaultGunFireSilencedMixin",
+    "feature.behaviour.suppressors.GunProjectileSilencedMixin",
+    "feature.behaviour.suppressors.ServerPlayerDeathMessageMixin",
+    "feature.behaviour.suppressors.TamableAnimalDeathMessageMixin",
+    "feature.behaviour.tiltrework.ServerPlayerTiltStateMixin",
     "feature.disarm.LivingShooterAimMixin",
     "feature.disarm.LivingShooterBoltMixin",
     "feature.disarm.LivingShooterMeleeMixin",
