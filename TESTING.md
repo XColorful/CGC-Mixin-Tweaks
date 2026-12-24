@@ -7,8 +7,9 @@
 
 ## 当前测试
 
-> 当前分支：`feature/visual-handling`（分支记录：[docs/branchs/feature/visual-handling.md](docs/branchs/feature/visual-handling.md)）。
-> 2026-12-24：F53、F54、F57 前两项与 F22 已通过并归档到分支记录；本轮新增音频功能 F48–F52（配置/代码已构建，待游戏内手动测试）。F21（CGC 已内置）、F23（不适用）、F27（阻塞，CGC 无射速显示，无运行时可见行为）无测试项；本轮新增 F26 动态配件槽与 F56 更平滑的爬行动画（配置/代码已构建，待游戏内手动测试）。本轮另新增按键动作 F07–F09 与 Cuffed 兼容 F14（配置/代码已构建，待游戏内手动测试；F14 未安装 Cuffed 时无运行时可见行为）。
+> 当前分支：`feature/behaviour-handling`（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）。
+> 2026-12-24：本分支新增行为功能 F39 真实化散布、F40 倾斜重做、F41 弹匣式换弹、F42 消音器隐藏死亡消息（配置/代码已构建，待游戏内手动测试；四项均有运行时可见行为）。
+> 以下同时保留此前 `feature/visual-handling` 分支尚未归档的待测试项（分支记录：[docs/branchs/feature/visual-handling.md](docs/branchs/feature/visual-handling.md)）。
 
 配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
 
@@ -79,6 +80,49 @@
 - [ ] 对比关闭配置：趴下 / 起身的位移植恢复 CGC 原版瞬移 / 跳变行为
 - [ ] 默认开启配置：原版游泳（入水游泳 / 上岸）第三人称过渡同样平滑（本功能作用于所有玩家 `PlayerRenderer` 的游泳姿态过渡，包含非枪械游泳；关闭配置后恢复原版）
 - [ ] 多人 / 旁观视角观察其他玩家趴下 / 起身与游泳：过渡平滑，无模型位置或朝向异常
+
+### F39 真实化散布（Realistic Inaccuracy）
+
+配置项：`gameplay.behaviour.realisticInaccuracy`（默认 `false`）。
+
+- [ ] 关闭配置时作为对照：使用一张 `inaccuracy.stand`/`move`/`sneak`/`prone`/`aim` 差异明显的枪械（如狙击枪、霰弹枪），确认保持 CGC 原版单状态散布
+- [ ] 开启配置并重启/重进世界后，分别站立静止、移动、潜行、趴下、满瞄准进度、同时移动+瞄准/潜行射击：散布按所有激活状态相对站立值叠加（站立值 > 0 时叠乘，站立值设为 0 时相加），不再只取单一状态
+- [ ] 使用 `inaccuracy.move` 与 `stand` 明显不同的枪械对比开关配置：开启后移动散布使用 `move` 槽位数值（CGC 原版 MOVE 会落到 `OTHER_INACCURACY`/站立档），且安装影响 `OTHER_INACCURACY` 的配件会按比例同步影响移动散布
+- [ ] 连续射击使过热值上升：开启后散布仍随 CGC 过热倍率增大，与关闭时过热增长趋势一致
+- [ ] 同时开启 F40：站立按倾斜键后散布按潜行档位降低；满瞄准或趴姿时不额外叠加倾斜档位；关闭 F39 仅开 F40 时，倾斜仍按潜行档位重算散布
+
+### F40 倾斜机制重做（Tilt Rework）
+
+配置项：`gameplay.behaviour.tiltRework`（默认 `false`）。
+需先在控制设置中为“倾斜枪械”绑定按键；使用 `enable_tilting=true` 且 Lua 脚本读取 `shouldTilting()` / `shouldSlide()` 的枪械。
+
+- [ ] 关闭配置时作为对照：CGC 原版蹲伏触发的倾斜与 F09 倾斜键行为不变
+- [ ] 开启配置并重启/重进世界后，蹲下不再自动倾斜（即使 `DisableGunTilting=false`）；站立/移动时按住/切换倾斜键可倾斜，松开（`HOLD`）或再次按键（`TOGGLE`）恢复
+- [ ] 倾斜状态变化时客户端出现 `[cgcmtweaks-debug] Synced tilt state: true/false`，服务端出现 `[cgcmtweaks-debug] Tilt state for <玩家名>: true/false`；倾斜期间服务端约每 20 tick 收到一次保持同步
+- [ ] 服务端散布校验：开启配置后，站立按倾斜键射击的散布按潜行档位降低（与不倾斜对比）；`enable_tilting=false` 的枪械按倾斜键不进入倾斜且服务端不按潜行档位计算
+- [ ] 同时开启 F39（真实化散布）：倾斜作为潜行状态与其他激活状态叠加；满瞄准或趴姿时倾斜不覆盖原有状态
+- [ ] 重新进入世界/切换维度后倾斜状态正确复位；切换枪械或打开界面后倾斜状态不残留
+
+### F41 弹匣式换弹（Magazine-Style Reloading）
+
+配置项：`gameplay.behaviour.magazineStyleReloading`（默认 `false`）；`magazineStyleReloadingExclusions`（默认 `tacz:m870`、`tacz:db_short`、`tacz:db_long`）。
+
+- [ ] 关闭配置时作为对照：弹匣为 16/32 时换弹只消耗 16 发备弹并补满至 32/32（CGC 原版行为）
+- [ ] 开启配置并重启/重进世界后，弹匣为 16/32 时换弹：消耗 32 发备弹并补满至 32/32；服务端日志出现 `[cgcmtweaks-debug] Discarded magazine for <玩家名> (<枪械ID>): 16->0`
+- [ ] 备弹不足时（如弹匣 16/32、备弹仅 10）：换弹后为 10/32（旧弹匣被丢弃，消耗全部 10 发）；备弹为 0 时无法开始换弹
+- [ ] 排除列表中的枪械（默认 `tacz:m870` / `tacz:db_short` / `tacz:db_long`，或把测试枪械 ID 加入排除列表）：换弹不丢弃余弹，恢复 16/32 只消耗 16 发的原版行为且无丢弃日志
+- [ ] 非 `MAGAZINE` 供弹类型（手动逐发 / 燃料 / 背包直读）枪械不受影响：换弹不丢弃弹匣余弹
+- [ ] 已知限制核对：换弹开始后中途取消/切枪打断，旧弹匣余弹不会返还；客户端 HUD 可能短暂显示 0 后同步
+- [ ] 创造模式/无限弹药/`free_ammo_feed` 枪械换弹仍可补满且不消耗备弹
+
+### F42 消音器隐藏死亡消息（Suppressors Hide Death Messages）
+
+配置项：`gameplay.behaviour.suppressorsHideDeathMessages`（默认 `false`）。
+
+- [ ] 关闭配置时作为对照：玩家/可驯服动物被消音枪械击杀时，聊天栏正常显示死亡消息
+- [ ] 开启配置并重启/重进世界后，使用安装消音（`SILENCED`）或静音（`MUTED`）枪口的枪械击杀另一名玩家：其他玩家聊天栏不再收到该玩家的死亡消息；被击杀玩家自己的死亡界面仍正常显示
+- [ ] 开启配置后，消音枪械击杀可驯服动物（狼/猫等）：动物主人不再收到该动物的死亡消息；非消音枪械击杀仍正常显示
+- [ ] 非消音枪械或爆炸/间接伤害击杀玩家：聊天栏死亡消息与原来一致
 
 ### F07 卸弹（Unload）
 

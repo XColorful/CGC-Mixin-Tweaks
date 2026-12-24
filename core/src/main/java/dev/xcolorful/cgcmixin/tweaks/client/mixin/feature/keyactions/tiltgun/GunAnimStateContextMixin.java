@@ -23,7 +23,9 @@ public abstract class GunAnimStateContextMixin {
     public boolean shouldTilting() {
         GunAnimStateContext context = (GunAnimStateContext) (Object) this;
         // CGC 的 DisableGunTilting 仅作用于蹲伏倾斜；倾斜键是独立的主动触发来源
-        boolean crouchTilting = context.isCrouching() && !RenderConfig.DISABLE_GUN_TILTING.get();
+        // 倾斜重做开启后蹲下不再触发倾斜，仅由倾斜键触发
+        boolean crouchTilting = !TweaksConfig.tiltRework()
+                && context.isCrouching() && !RenderConfig.DISABLE_GUN_TILTING.get();
         boolean tiltKeyActive = TiltGunKey.get().isKeyActive();
         if (tiltKeyActive && !TweaksConfig.tiltGunCancelSprint()) {
             Entity cameraShooter = context.getCameraShooter();

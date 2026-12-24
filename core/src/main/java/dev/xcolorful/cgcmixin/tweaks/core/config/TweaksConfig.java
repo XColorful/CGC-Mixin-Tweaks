@@ -7,12 +7,21 @@ import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
 import dev.xcolorful.customgun.core.api.config.ModConfigType;
 
+import java.util.List;
+
 /**
  * 本模组配置定义，复用 CGC 的配置构建器接口，由 core 模组初始化阶段注册（Forge 会把 SERVER 配置同步到客户端）
  */
 @NeedHumanReview
 @PureAiGenerated
 public final class TweaksConfig {
+    private static final List<String> DEFAULT_MAGAZINE_STYLE_RELOADING_EXCLUSIONS =
+            List.of("tacz:m870", "tacz:db_short", "tacz:db_long");
+    public static IModConfigSpec<Boolean> REALISTIC_INACCURACY;
+    public static IModConfigSpec<Boolean> TILT_REWORK;
+    public static IModConfigSpec<Boolean> MAGAZINE_STYLE_RELOADING;
+    public static IModConfigSpec<List<String>> MAGAZINE_STYLE_RELOADING_EXCLUSIONS;
+    public static IModConfigSpec<Boolean> SUPPRESSORS_HIDE_DEATH_MESSAGES;
     public static IModConfigSpec<Boolean> RELOAD_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
@@ -63,6 +72,27 @@ public final class TweaksConfig {
 
         builder.addComment("Disable gun refitting in Adventure mode");
         DISABLE_REFIT_ON_ADVENTURE = builder.addConfig("disableRefitOnAdventure", false);
+
+        builder.finishBuild();
+        builder.finishBuild();
+
+        builder.startBuild("behaviour");
+
+        builder.addComment("Combine all active movement, stance and aiming states when calculating gun inaccuracy");
+        REALISTIC_INACCURACY = builder.addConfig("realisticInaccuracy", false);
+
+        builder.addComment("Crouching no longer triggers gun tilting; tilting is triggered by the Tilt Gun key and uses sneak inaccuracy");
+        TILT_REWORK = builder.addConfig("tiltRework", false);
+
+        builder.addComment("Discard remaining rounds in the magazine when reloading so a full magazine is consumed");
+        MAGAZINE_STYLE_RELOADING = builder.addConfig("magazineStyleReloading", false);
+
+        builder.addComment("Gun IDs excluded from magazine-style reloading");
+        MAGAZINE_STYLE_RELOADING_EXCLUSIONS = builder.addConfig("magazineStyleReloadingExclusions",
+                new java.util.ArrayList<>(DEFAULT_MAGAZINE_STYLE_RELOADING_EXCLUSIONS));
+
+        builder.addComment("Do not broadcast death messages for kills caused by silenced gun projectiles");
+        SUPPRESSORS_HIDE_DEATH_MESSAGES = builder.addConfig("suppressorsHideDeathMessages", false);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -176,6 +206,29 @@ public final class TweaksConfig {
         builder.finishBuild();
         builder.finishBuild();
         builder.buildAndRegister(ModConfigType.SERVER);
+    }
+
+    public static boolean realisticInaccuracy() {
+        return REALISTIC_INACCURACY != null && REALISTIC_INACCURACY.get();
+    }
+
+    public static boolean tiltRework() {
+        return TILT_REWORK != null && TILT_REWORK.get();
+    }
+
+    public static boolean magazineStyleReloading() {
+        return MAGAZINE_STYLE_RELOADING != null && MAGAZINE_STYLE_RELOADING.get();
+    }
+
+    public static List<String> magazineStyleReloadingExclusions() {
+        List<String> exclusions = MAGAZINE_STYLE_RELOADING_EXCLUSIONS != null
+                ? MAGAZINE_STYLE_RELOADING_EXCLUSIONS.get() : null;
+        if (exclusions != null) return exclusions;
+        return DEFAULT_MAGAZINE_STYLE_RELOADING_EXCLUSIONS;
+    }
+
+    public static boolean suppressorsHideDeathMessages() {
+        return SUPPRESSORS_HIDE_DEATH_MESSAGES != null && SUPPRESSORS_HIDE_DEATH_MESSAGES.get();
     }
 
     public static boolean reloadInterruptsShooting() {
