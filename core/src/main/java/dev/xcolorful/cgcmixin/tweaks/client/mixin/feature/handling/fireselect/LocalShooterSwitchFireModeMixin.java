@@ -15,8 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @PureAiGenerated
 @Mixin(value = LocalShooterSwitchFireMode.class, remap = false)
 public abstract class LocalShooterSwitchFireModeMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "switchFireMode", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/api/entity/LocalShooterProperty;clientStateLock(Ljava/lang/String;)Z"))
     private boolean cgcmtweaks$switchFireMode$fireSelectInterruptsShooting(LocalShooterProperty property, String operation) {

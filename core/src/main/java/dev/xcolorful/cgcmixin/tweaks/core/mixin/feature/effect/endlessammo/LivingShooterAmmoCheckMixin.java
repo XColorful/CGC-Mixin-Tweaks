@@ -17,21 +17,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = LivingShooterAmmoCheck.class, remap = false)
 public abstract class LivingShooterAmmoCheckMixin {
     @Inject(method = "hasInfiniteAmmoFeed", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$hasInfiniteAmmoFeed$endlessAmmo(CallbackInfoReturnable<Boolean> cir) {
         if (cgcmtweaks$hasEndlessAmmo()) cir.setReturnValue(true);
     }
 
     @Inject(method = "bypassGunFireConsumption", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$bypassGunFireConsumption$endlessAmmo(CallbackInfoReturnable<Boolean> cir) {
         if (cgcmtweaks$hasEndlessAmmo()) cir.setReturnValue(true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean cgcmtweaks$hasEndlessAmmo() {
         MobEffect effect = ModStatusEffects.endlessAmmo();
         if (effect == null) return false;

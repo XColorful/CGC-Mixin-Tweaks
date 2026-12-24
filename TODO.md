@@ -34,9 +34,9 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F07 | [卸弹（Unload）](docs/todo/key-unload.md) | ⚠️ 待办 | 按键卸出弹匣 / 枪膛子弹（部分可接入） |
-| F08 | [降低灵敏度（Reduce Sensitivity）](docs/todo/key-reduce-sensitivity.md) | ⚠️ 待办 | 按住 / 切换降低鼠标灵敏度，可选瞄准时禁用 |
-| F09 | [倾斜枪械（Tilt Gun）](docs/todo/key-tilt-gun.md) | ⚠️ 待办 | 按键倾斜枪械，可选取消冲刺与降低灵敏度（部分可接入） |
+| F07 | [卸弹（Unload）](docs/todo/key-unload.md) | ✅ 已完成 | 配置 `keyActions.unload.enabled` / `unloadRoundInChamber`（默认开启），新增卸弹按键（默认未绑定），客户端 C2S 请求 + 服务端复用 CGC `IGun#unloadAmmo` 退弹并处理膛内弹（无卸弹动画/音效） |
+| F08 | [降低灵敏度（Reduce Sensitivity）](docs/todo/key-reduce-sensitivity.md) | ✅ 已完成 | 配置 `keyActions.reduceSensitivity.*`（`HOLD`/`TOGGLE`、倍率、瞄准时禁用），在 `Entity#turn` 上叠加鼠标灵敏度缩放并读取同步瞄准进度 |
+| F09 | [倾斜枪械（Tilt Gun）](docs/todo/key-tilt-gun.md) | ✅ 已完成 | 配置 `keyActions.tiltGun.*`（`HOLD`/`TOGGLE`、取消冲刺、降低灵敏度），映射到 CGC Lua 上下文 `shouldTilting()`（`shouldSlide()` 委托）；无服务端倾斜状态同步 |
 
 ## 模组兼容
 
@@ -46,7 +46,7 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F11 | [FirstAid 兼容](docs/todo/compat-firstaid.md) | ❌ 阻塞 | 按身体部位伤害 / 护甲与枪械伤害联动 |
 | F12 | [Legendary Survival Overhaul 兼容](docs/todo/compat-lso.md) | ❌ 阻塞 | 水分、体温等生存状态与枪械操作联动 |
 | F13 | [Apothic Attributes 兼容](docs/todo/compat-apothic-attributes.md) | ❌ 阻塞 | 将枪械属性接入 Apothic Attributes |
-| F14 | [Cuffed 兼容](docs/todo/compat-cuffed.md) | ⚠️ 待办 | 被铐住时禁用枪械（需配合 Disarm 实现） |
+| F14 | [Cuffed 兼容](docs/todo/compat-cuffed.md) | ✅ 已完成 | 配置 `general.compatibility.cuffedCompat`（默认开启），反射可选调用 Cuffed API 并入 `DisarmManager.getStatus` 禁枪判定；未安装或版本不符时降级熔断 |
 | F15 | [Valkyrien Skies 兼容](docs/todo/compat-valkyrien-skies.md) | ❌ 阻塞 | 载具世界内射线 / 物理坐标处理 |
 | F16 | [Sable / Create Aeronautics 兼容](docs/todo/compat-sable.md) | ❌ 阻塞 | 子世界射线、爆炸与物理兼容 |
 | F17 | [Immersive Vehicles (MTS) 兼容](docs/todo/compat-mts.md) | ❌ 阻塞 | 枪击载具部件时的伤害修正 |
@@ -58,9 +58,9 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
 | F20 | [第三人称持枪渲染修复](docs/todo/fix-third-person-gun-rendering.md) | ❌ 阻塞 | 第三人称枪械 / 手臂渲染纠正 |
-| F21 | [配件兼容性检查修复](docs/todo/fix-attachment-compatibility-check.md) | ⚠️ 待办 | 修复配件槽兼容性判定（部分可接入） |
-| F22 | [禁用子弹剔除（Disable Bullet Culling）](docs/todo/fix-disable-bullet-culling.md) | ⚠️ 待办 | 避免子弹因视锥剔除消失（部分可接入，CGC 侧已有处理需核对） |
-| F23 | [枪械工作台界面崩溃修复](docs/todo/fix-gun-smith-table-crash.md) | ⚠️ 待办 | 修复 GunSmithTable 界面崩溃（部分可接入，CGC 界面实现不同） |
+| F21 | [配件兼容性检查修复](docs/todo/fix-attachment-compatibility-check.md) | ✅ CGC 已内置 | CGC `canInstallAttachment` 已同时校验槽位类型与安装关系；提示框可用枪械列表 / 工作台筛选 / JEI 在 CGC 中均无实现 |
+| F22 | [禁用子弹剔除（Disable Bullet Culling）](docs/todo/fix-disable-bullet-culling.md) | ✅ 已完成 | 配置 `general.fixes.disableBulletCulling`（默认开启），混入 `GunProjectileRenderer#shouldRender` 跳过视锥剔除 |
+| F23 | [枪械工作台界面崩溃修复](docs/todo/fix-gun-smith-table-crash.md) | ❌ 不适用 | CGC 工作台界面已拆出（`GunSmithTableScreen` 为空占位），不存在 `selectedRecipeList` / `mouseScrolled` 崩溃路径 |
 | F24 | [射击动画抖动修复](docs/todo/fix-jittery-shooting-animation.md) | ❌ 阻塞 | 修复第一人称射击动画抖动（依赖 PlayerAnimator） |
 | F25 | [爬行冷却修复（遗留）](docs/todo/legacy-crawl-cooldown-fix.md) | ❌ 不适用 | 上游 V3 已无对应配置与代码 |
 
@@ -68,8 +68,8 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F26 | [动态配件槽（Dynamic Attachment Slots）](docs/todo/misc-dynamic-attachment-slots.md) | ⚠️ 待办 | 按槽位类型动态开放 / 隐藏配件槽 |
-| F27 | [RPS 显示（RPM → RPS）](docs/todo/misc-rps.md) | ⚠️ 待办 | 射速以 RPS 显示替代 RPM |
+| F26 | [动态配件槽（Dynamic Attachment Slots）](docs/todo/misc-dynamic-attachment-slots.md) | ✅ 已完成 | 配置 `general.miscellaneous.dynamicAttachmentSlots`（默认关闭），改装界面隐藏枪械未允许类别的配件槽按钮，保留槽位坐标占位以对齐背包配件列表 |
+| F27 | [RPS 显示（RPM → RPS）](docs/todo/misc-rps.md) | ❌ 阻塞 | CGC `core1.20.1` 未实现枪械基础信息 / 属性面板（`GunBaseInfoPart` 为空扩展挂点、`RpmModifier` 仅参与数值修正），无射速显示数值与 `%rpm` 文本可替换；不新增配置与代码 |
 | F28 | [始终按手持物品过滤（遗留）](docs/todo/legacy-always-filter-by-item-in-hand.md) | ❌ 不适用 | 旧版工作台过滤项；上游 V3 已移除，CGC 已有 `AUTO_SELECT_GUN_SMITH_TABLE_FILTER` |
 | F29 | [调试日志开关](docs/todo/debug-logging.md) | ❌ 阻塞 | 旧版数据包各管理器的调试日志开关，依附缺失的数据包系统 |
 
@@ -110,16 +110,16 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F48 | [声音系统：混为单声道（Mix to Mono）](docs/todo/audio-mix-to-mono.md) | ⚠️ 待办 | 将立体声枪声混为单声道（部分可接入） |
-| F49 | [广播第一人称枪声](docs/todo/audio-broadcast-first-person-gun-sounds.md) | ⚠️ 待办 | 向其他玩家广播第一人称视角枪声 |
-| F50 | [强制第一人称射击音](docs/todo/audio-force-first-person-shooting-sound.md) | ⚠️ 待办 | 统一使用第一人称射击音效（部分可接入） |
-| F51 | [强制默认命中与击杀音效](docs/todo/audio-force-default-hit-and-kill-sounds.md) | ⚠️ 待办 | 命中 / 击杀音效强制使用默认音效（部分可接入） |
-| F52 | [抑制命中 / 爆头 / 击杀音效](docs/todo/audio-suppress-hit-sounds.md) | ⚠️ 待办 | 分别关闭三类反馈音效（部分可接入） |
-| F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | ⚠️ 待办 | 换弹期间退出 ADS |
-| F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | ⚠️ 待办 | 拉栓期间退出 ADS |
+| F48 | [声音系统：混为单声道（Mix to Mono）](docs/todo/audio-mix-to-mono.md) | ✅ 已完成 | 配置 `audioAndVisuals.system.mixToMono`（默认开启），混入 `SoundBufferLibrary` 将 CGC 枪包资源声音的立体声 PCM 左右声道平均混为单声道 |
+| F49 | [广播第一人称枪声](docs/todo/audio-broadcast-first-person-gun-sounds.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.broadcastFirstPersonGunSounds`（默认关闭），复用 CGC 网络通道注册 C2S/S2C 声音消息向附近玩家广播本地第一人称动作音效 |
+| F50 | [强制第一人称射击音](docs/todo/audio-force-first-person-shooting-sound.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.forceFirstPersonShootingSound`（默认关闭），远程枪声消息将 3P 射击音映射为 1P 射击音 |
+| F51 | [强制默认命中与击杀音效](docs/todo/audio-force-default-hit-and-kill-sounds.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.forceDefaultHitAndKillSounds`（默认关闭），命中/爆头/击杀改用默认 `tacz:head_hit`/`tacz:flesh_hit`/`tacz:kill` |
+| F52 | [抑制命中 / 爆头 / 击杀音效](docs/todo/audio-suppress-hit-sounds.md) | ✅ 已完成 | 配置 `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`（默认关闭），分别跳过对应反馈音效 |
+| F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | ✅ 已完成 | 换弹期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
+| F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | ✅ 已完成 | 拉栓期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
 | F55 | [爬行时倾斜枪械](docs/todo/visual-tilt-on-crawl.md) | ❌ 阻塞 | 爬行状态触发枪械倾斜 |
-| F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | ⚠️ 待办 | 平滑爬行视角 / 动画过渡（部分可接入） |
-| F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | ⚠️ 待办 | 操作中断时取消检视动画 |
+| F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | ✅ 已完成 | 配置 `audioAndVisuals.visuals.smootherCrawlAnimation`（默认开启），复用原版 `PlayerRenderer#setupRotations` 按 `swimAmount` 平滑游泳 / 趴下姿态过渡的位移（作用于所有玩家，含 CGC Prone 与原版游泳） |
+| F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | ✅ 已完成 | 3 秒内再次按检视键取消检视动画（配置 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
 | F58 | [隐藏命中标记](docs/todo/visual-hide-hit-markers.md) | ⚠️ 待办 | 隐藏准星命中标记（部分可接入） |
 
 ## Balancing

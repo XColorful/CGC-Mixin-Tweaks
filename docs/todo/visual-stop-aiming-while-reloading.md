@@ -2,7 +2,7 @@
 
 - **分类**：Audio and Visuals / Visuals
 - **配置项**：`audioAndVisuals.visuals.stopAimingWhileReloading`（默认 `false`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认 `false`；混入客户端 `LocalShooterAim` 在换弹期间阻止瞄准并退出瞄准，换弹结束前 500ms 提前恢复；CGC 无 `isForceAimExitOnReload` 字段，无需覆盖枪械数据）
 - **CGC 接入结论**：可接入
 
 ## 功能说明

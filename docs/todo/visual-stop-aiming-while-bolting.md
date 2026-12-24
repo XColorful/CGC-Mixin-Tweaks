@@ -2,7 +2,7 @@
 
 - **分类**：Audio and Visuals / Visuals
 - **配置项**：`audioAndVisuals.visuals.stopAimingWhileBolting`（默认 `false`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认 `false`；混入客户端 `LocalShooterAim` 在本地/同步拉栓状态期间阻止瞄准并退出瞄准）
 - **CGC 接入结论**：可接入
 
 ## 功能说明

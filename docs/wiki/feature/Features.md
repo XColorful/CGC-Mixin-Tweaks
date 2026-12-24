@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.7
+> wiki 版本：`0.0.0`.13
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -12,11 +12,26 @@
 | F04 | 缴械效果（Disarm） | 注册状态效果 `cgcmtweaks:disarm`。持有期间服务端与客户端均禁止瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸；该效果为标记效果，不能通过牛奶等常规方式清除 |
 | F05 | 无尽弹药效果（Endless Ammo） | 注册状态效果 `cgcmtweaks:endless_ammo`。持有期间射击不消耗弹药（含枪管与弹匣），换弹不消耗备弹并补满弹匣 |
 | F06 | 指令 `/cgcmtweaks refill_ammo` | 权限等级 2，补满目标玩家背包内全部枪械的弹匣与枪管子弹，支持 `[targets]` 多目标选择 |
+| F07 | 卸弹（Unload） | 新增“卸弹”按键（默认未绑定，位于控制设置的 CGC 射手分类），按下后卸出主手枪械弹匣弹药，并可选择是否一并处理膛内子弹（配置 `keyActions.unload.enabled` / `keyActions.unload.unloadRoundInChamber`，默认均开启；CGC 无卸弹动画/音效，虚拟备弹/燃料/背包直读供弹按 CGC 既有语义处理） |
+| F08 | 降低灵敏度（Reduce Sensitivity） | 新增“降低灵敏度”按键（默认未绑定），主手持枪时按倍率缩放鼠标灵敏度，支持按住/切换与瞄准时随进度恢复（配置 `keyActions.reduceSensitivity.type` / `sensitivityMultiplier` / `disableWhileAiming`；倾斜枪械按键也可同时触发） |
+| F09 | 倾斜枪械（Tilt Gun） | 新增“倾斜枪械”按键（默认未绑定），接入 CGC Lua 上下文 `shouldTilting()` / `shouldSlide()` 倾斜判定；可取消并阻止冲刺与联动降低灵敏度（配置 `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`）；仅客户端视觉，不同步服务端 |
+| F14 | Cuffed 兼容 | 安装 Cuffed 且被束缚禁用物品时，通过反射调用其 API 并入缴械禁枪判定（配置 `general.compatibility.cuffedCompat`，默认开启；未安装或版本不符时安全降级，首次失败记录日志后熔断） |
 | F32 | 换弹打断射击 | 允许在射击期间或射击冷却期间开始换弹（配置项 `gameplay.handling.reloadInterruptsShooting`，默认开启） |
 | F33 | 切换开火模式打断射击 | 允许在射击期间切换开火模式（配置项 `gameplay.handling.fireSelectInterruptsShooting`，默认开启） |
 | F35 | 水下禁用枪械 | 眼部浸入水中时禁止射击（配置项 `gameplay.handling.disableUnderwater`，默认关闭） |
 | F36 | 划船时禁用枪械 | 乘船前进、转向或后退划桨时禁用射击、换弹、瞄准等枪械操作（配置项 `gameplay.handling.disableWhileRowing`，默认关闭） |
 | F38 | 冒险模式禁用改装 | 冒险模式下禁止打开改装界面与进行配件改装（配置项 `gameplay.handling.disableRefitOnAdventure`，默认关闭） |
+| F53 | 换弹时停止瞄准 | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
+| F54 | 拉栓时停止瞄准 | 拉栓期间退出并禁止瞄准，拉栓结束后恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
+| F57 | 取消检视 | 检视开始后 3 秒内再次按检视键可立即取消检视动画、恢复准星并停止检视音效；不处理 `inspect_retreat` 的自定义 Lua 脚本可能不会退出检视状态机（配置项 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
+| F48 | 声音混为单声道 | 将 CGC 枪包资源声音（`cgc_sounds/`、`tacz_sounds/`）的 8/16-bit 立体声解码后左右声道平均混为单声道（配置 `audioAndVisuals.system.mixToMono`，默认开启；修改后需重启或 F3+T 重载音频） |
+| F49 | 广播第一人称枪声 | 将本地玩家播放的第一人称动作/动画/切枪/配件/空击等资源声音按声音距离广播给附近其他玩家；射击枪声仍由 CGC 远程枪声广播，不重复广播；需客户端与服务端均安装本模组（配置 `audioAndVisuals.audio.broadcastFirstPersonGunSounds`，默认关闭） |
+| F50 | 强制第一人称射击音 | 其他玩家听到的射击音效改用枪械第一人称射击音（`shoot` / `silence`），而非第三人称射击音；枪械需配置对应第一人称音效（配置 `audioAndVisuals.audio.forceFirstPersonShootingSound`，默认关闭） |
+| F51 | 强制默认命中与击杀音效 | 命中、爆头、击杀时强制播放默认音效 `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill`，不使用枪械自定义反馈音；默认音效资源需由枪包提供（配置 `audioAndVisuals.audio.forceDefaultHitAndKillSounds`，默认关闭） |
+| F52 | 抑制命中 / 爆头 / 击杀音效 | 可分别关闭爆头、命中、击杀反馈音效，不影响命中/击杀标记（准星反馈）与其他音效；同时开启 F51 时抑制优先（配置 `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`，默认均关闭） |
+| F26 | 动态配件槽 | 改装界面只显示当前枪械允许类别的配件槽位按钮，隐藏不允许类别的槽位并保留坐标占位以对齐背包配件列表（配置 `general.miscellaneous.dynamicAttachmentSlots`，默认关闭） |
+| F56 | 更平滑的爬行动画 | 按 `swimAmount` 平滑玩家游泳 / 趴下姿态过渡中的模型位移植；作用于所有玩家（含 CGC Prone 与原版游泳），关闭后恢复原版行为（配置 `audioAndVisuals.visuals.smootherCrawlAnimation`，默认开启） |
+| F22 | 禁用子弹剔除 | 关闭子弹实体的视锥体剔除，避免曳光弹/弹丸在视野边缘或快速移动时消失（配置项 `general.fixes.disableBulletCulling`，默认开启） |
 
 ## 配置
 
@@ -29,6 +44,28 @@
 | `gameplay.handling.disableUnderwater` | `false` | 眼部浸入水中时禁止射击 |
 | `gameplay.handling.disableWhileRowing` | `false` | 乘船前进、转向或后退划桨时禁止枪械操作 |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | 冒险模式下禁止枪械改装 |
+| `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复 |
+| `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | 拉栓期间退出并禁止瞄准，拉栓结束后恢复 |
+| `audioAndVisuals.visuals.cancelInspection` | `true` | 检视开始后 3 秒内再次按检视键取消检视动画 |
+| `audioAndVisuals.visuals.smootherCrawlAnimation` | `true` | 平滑玩家游泳 / 趴下姿态过渡中的模型位移植（含 CGC Prone 与原版游泳） |
+| `audioAndVisuals.system.mixToMono` | `true` | 将 CGC 枪包资源声音混为单声道 |
+| `audioAndVisuals.audio.broadcastFirstPersonGunSounds` | `false` | 向附近玩家广播本地第一人称枪械资源声音（不含射击枪声） |
+| `audioAndVisuals.audio.forceFirstPersonShootingSound` | `false` | 远程射击使用第一人称射击音 |
+| `audioAndVisuals.audio.forceDefaultHitAndKillSounds` | `false` | 命中/爆头/击杀强制播放默认音效 `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` |
+| `audioAndVisuals.audio.suppressHeadshotSounds` | `false` | 抑制爆头反馈音效 |
+| `audioAndVisuals.audio.suppressHitSounds` | `false` | 抑制命中反馈音效 |
+| `audioAndVisuals.audio.suppressKillSounds` | `false` | 抑制击杀反馈音效 |
+| `general.fixes.disableBulletCulling` | `true` | 关闭子弹实体的视锥体剔除，始终渲染子弹 |
+| `general.miscellaneous.dynamicAttachmentSlots` | `false` | 在改装界面隐藏当前枪械不允许类别的配件槽位按钮 |
+| `keyActions.unload.enabled` | `true` | 允许使用卸弹键卸下主手枪械弹药 |
+| `keyActions.unload.unloadRoundInChamber` | `true` | 卸弹时一并清空膛内子弹（可返还供弹类型会尝试返还） |
+| `keyActions.reduceSensitivity.type` | `HOLD` | 降低灵敏度键触发方式（`HOLD` 按住 / `TOGGLE` 切换） |
+| `keyActions.reduceSensitivity.sensitivityMultiplier` | `0.5` | 降低灵敏度时的鼠标灵敏度倍率（0.0–1.0） |
+| `keyActions.reduceSensitivity.disableWhileAiming` | `false` | 瞄准时随瞄准进度线性恢复灵敏度 |
+| `keyActions.tiltGun.type` | `HOLD` | 倾斜枪械键触发方式（`HOLD` 按住 / `TOGGLE` 切换） |
+| `keyActions.tiltGun.cancelSprint` | `true` | 倾斜枪械时取消并阻止冲刺 |
+| `keyActions.tiltGun.reduceSensitivity` | `true` | 倾斜枪械时同时降低灵敏度 |
+| `general.compatibility.cuffedCompat` | `true` | 被 Cuffed 束缚且禁用物品时禁止枪械操作（未安装/版本不符自动降级） |
 
 ## 状态效果
 
@@ -38,7 +75,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.7
+> wiki version: `0.0.0`.13
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -49,11 +86,26 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F04 | Disarm effect | Registers status effect `cgcmtweaks:disarm`. While active, both server and client block aiming/zooming, bolting, going prone, melee, reloading, switching fire mode, shooting, inspecting, refitting and attachment install/removal; it is a flag effect and cannot be removed by milk or other regular means |
 | F05 | Endless Ammo effect | Registers status effect `cgcmtweaks:endless_ammo`. While active, shooting does not consume ammo (barrel or magazine), and reloading does not consume reserve ammo and refills the magazine |
 | F06 | `/cgcmtweaks refill_ammo` command | Permission level 2; refills magazine and barrel ammo for all guns in target players' inventories, supports `[targets]` selection |
+| F07 | Unload | Adds an Unload key (unbound by default, in the CGC Shooter category in Controls) that unloads the held gun's magazine and optionally handles the round in the chamber (config `keyActions.unload.enabled` / `keyActions.unload.unloadRoundInChamber`, both enabled by default; CGC has no unload animation/sound, and dummy/fuel/inventory-feed guns follow CGC's existing semantics) |
+| F08 | Reduce Sensitivity | Adds a Reduce Sensitivity key (unbound by default) that scales mouse sensitivity while holding a gun, with hold/toggle modes and progressive restore while aiming (config `keyActions.reduceSensitivity.type` / `sensitivityMultiplier` / `disableWhileAiming`; the Tilt Gun key can also trigger it) |
+| F09 | Tilt Gun | Adds a Tilt Gun key (unbound by default) mapped into CGC Lua context `shouldTilting()` / `shouldSlide()`; optionally cancels/blocks sprinting and triggers sensitivity reduction (config `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`); client-side visuals only, not synced to the server |
+| F14 | Cuffed compatibility | When Cuffed is installed and restrained item use is disabled, reflectively calls its API and merges the check into the Disarm gun-blocking gate (config `general.compatibility.cuffedCompat`, enabled by default; safely degrades when absent or incompatible, logging once and tripping a circuit breaker) |
 | F32 | Reload interrupts shooting | Allows starting a reload while shooting or during the shoot cooldown (config `gameplay.handling.reloadInterruptsShooting`, enabled by default) |
 | F33 | Fire select interrupts shooting | Allows switching fire mode while shooting (config `gameplay.handling.fireSelectInterruptsShooting`, enabled by default) |
 | F35 | Disable guns underwater | Disables shooting while the shooter's eyes are underwater (config `gameplay.handling.disableUnderwater`, disabled by default) |
 | F36 | Disable guns while rowing | Disables shooting, reloading, aiming and other gun handling while paddling a boat forward, turning or backward (config `gameplay.handling.disableWhileRowing`, disabled by default) |
 | F38 | Disable refit on Adventure | Blocks opening the refit screen and refitting attachments in Adventure mode (config `gameplay.handling.disableRefitOnAdventure`, disabled by default) |
+| F53 | Stop aiming while reloading | Exits and blocks aiming while reloading; aiming can be restored 500ms before reload ends (config `audioAndVisuals.visuals.stopAimingWhileReloading`, disabled by default) |
+| F54 | Stop aiming while bolting | Exits and blocks aiming while bolting and restores aiming after bolting ends (config `audioAndVisuals.visuals.stopAimingWhileBolting`, disabled by default) |
+| F57 | Cancel inspection | Pressing the inspect key again within 3 seconds after starting an inspection immediately cancels the inspect animation, restores the crosshair and stops the inspect sound; custom Lua scripts that do not handle `inspect_retreat` may not exit the inspect state machine (config `audioAndVisuals.visuals.cancelInspection`, enabled by default) |
+| F48 | Mix gun sounds to mono | Decodes 8/16-bit stereo CGC gunpack resource sounds (`cgc_sounds/`, `tacz_sounds/`) and averages left/right channels into mono (config `audioAndVisuals.system.mixToMono`, enabled by default; restart or press F3+T to reload audio after changing) |
+| F49 | Broadcast first-person gun sounds | Broadcasts resource sounds played locally by the local player (handling/animation/weapon switch/attachments/dry fire etc.) to nearby players within sound distance; shooting sounds are still broadcast by CGC's remote gunshot and are not duplicated; requires the mod on both client and server (config `audioAndVisuals.audio.broadcastFirstPersonGunSounds`, disabled by default) |
+| F50 | Force first-person shooting sound | Uses the gun's first-person shooting sound (`shoot` / `silence`) instead of the third-person shooting sound for other players; the gun must define a first-person shooting sound (config `audioAndVisuals.audio.forceFirstPersonShootingSound`, disabled by default) |
+| F51 | Force default hit and kill sounds | Forces default sounds `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` on hit, headshot and kill instead of the gun's custom feedback sounds; the default sound resources must be provided by a gunpack (config `audioAndVisuals.audio.forceDefaultHitAndKillSounds`, disabled by default) |
+| F52 | Suppress hit/headshot/kill sounds | Allows separately disabling headshot, hit and kill feedback sounds without affecting hit/kill markers (crosshair feedback) or other sounds; suppression takes precedence over F51 (config `audioAndVisuals.audio.suppressHeadshotSounds` / `suppressHitSounds` / `suppressKillSounds`, all disabled by default) |
+| F26 | Dynamic attachment slots | The refit screen only shows attachment category slot buttons allowed by the held gun, hiding disallowed categories while keeping their grid positions so the inventory attachment list stays aligned (config `general.miscellaneous.dynamicAttachmentSlots`, disabled by default) |
+| F56 | Smoother crawl animation | Smooths the model translation during swim/prone pose transitions using `swimAmount`; applies to all players (CGC Prone and vanilla swimming) and restores vanilla behavior when disabled (config `audioAndVisuals.visuals.smootherCrawlAnimation`, enabled by default) |
+| F22 | Disable bullet culling | Disables frustum culling for bullet entities so tracers/projectiles do not disappear near screen edges or when moving fast (config `general.fixes.disableBulletCulling`, enabled by default) |
 
 ## Configuration
 
@@ -66,6 +118,28 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `gameplay.handling.disableUnderwater` | `false` | Disable shooting while the shooter's eyes are underwater |
 | `gameplay.handling.disableWhileRowing` | `false` | Disable gun handling while paddling a boat forward, turning or backward |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | Disable gun refitting in Adventure mode |
+| `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | Exit and block aiming while reloading; restore aiming 500ms before reload ends |
+| `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | Exit and block aiming while bolting; restore aiming after bolting ends |
+| `audioAndVisuals.visuals.cancelInspection` | `true` | Press the inspect key again within 3 seconds after starting an inspection to cancel the inspect animation |
+| `audioAndVisuals.visuals.smootherCrawlAnimation` | `true` | Smooth the model translation during swim/prone pose transitions (CGC Prone and vanilla swimming) |
+| `audioAndVisuals.system.mixToMono` | `true` | Mix CGC gunpack resource sounds to mono |
+| `audioAndVisuals.audio.broadcastFirstPersonGunSounds` | `false` | Broadcast local first-person gun resource sounds to nearby players (excluding shooting sounds) |
+| `audioAndVisuals.audio.forceFirstPersonShootingSound` | `false` | Use first-person shooting sound for remote gunshots |
+| `audioAndVisuals.audio.forceDefaultHitAndKillSounds` | `false` | Force default `tacz:flesh_hit` / `tacz:head_hit` / `tacz:kill` sounds on hit/headshot/kill |
+| `audioAndVisuals.audio.suppressHeadshotSounds` | `false` | Suppress headshot feedback sound |
+| `audioAndVisuals.audio.suppressHitSounds` | `false` | Suppress hit feedback sound |
+| `audioAndVisuals.audio.suppressKillSounds` | `false` | Suppress kill feedback sound |
+| `general.fixes.disableBulletCulling` | `true` | Disable frustum culling of bullet entities so bullets are always rendered |
+| `general.miscellaneous.dynamicAttachmentSlots` | `false` | Hide attachment category slot buttons not allowed by the held gun in the refit screen |
+| `keyActions.unload.enabled` | `true` | Allow unloading the held gun with the unload key |
+| `keyActions.unload.unloadRoundInChamber` | `true` | Also clear the round in the chamber when unloading (refundable feed types attempt to return it) |
+| `keyActions.reduceSensitivity.type` | `HOLD` | Trigger mode of the reduce sensitivity key (`HOLD` / `TOGGLE`) |
+| `keyActions.reduceSensitivity.sensitivityMultiplier` | `0.5` | Mouse sensitivity multiplier while reducing sensitivity (0.0–1.0) |
+| `keyActions.reduceSensitivity.disableWhileAiming` | `false` | Restore sensitivity progressively along with aiming progress |
+| `keyActions.tiltGun.type` | `HOLD` | Trigger mode of the tilt gun key (`HOLD` / `TOGGLE`) |
+| `keyActions.tiltGun.cancelSprint` | `true` | Cancel and block sprinting while tilting the gun |
+| `keyActions.tiltGun.reduceSensitivity` | `true` | Also reduce sensitivity while tilting the gun |
+| `general.compatibility.cuffedCompat` | `true` | Block gun handling while restrained by Cuffed and item use is disabled (degrades automatically when absent/incompatible) |
 
 ## Status effects
 

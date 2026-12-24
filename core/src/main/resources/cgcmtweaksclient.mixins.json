@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmtweaks.refmap.json",
   "client": [
+    "accessor.AnimControllerAccessor",
     "accessor.LocalShooterAspectAccessor",
     "accessor.LocalShooterPropertyAccessor",
     "feature.disarm.LocalShooterAimMixin",
@@ -13,9 +14,21 @@
     "feature.disarm.LocalShooterReloadMixin",
     "feature.disarm.LocalShooterSwitchFireModeMixin",
     "feature.disarm.LocalShooterZoomMixin",
+    "feature.audio.broadcast.SoundPlayManagerMixin",
+    "feature.audio.forcefirstperson.S2CMessageResourceSoundMixin",
+    "feature.audio.hitandkill.LocalHitHandlerMixin",
+    "feature.audio.mono.SoundBufferLibraryMixin",
+    "feature.fixes.disablebulletculling.GunProjectileRendererMixin",
     "feature.handling.fireselect.LocalShooterSwitchFireModeMixin",
     "feature.handling.refit.LocalShooterRefitAdventureMixin",
-    "feature.handling.reload.LocalShooterReloadMixin"
+    "feature.handling.reload.LocalShooterReloadMixin",
+    "feature.keyactions.reducesensitivity.EntityTurnSensitivityMixin",
+    "feature.keyactions.tiltgun.GunAnimStateContextMixin",
+    "feature.keyactions.tiltgun.LocalPlayerTiltGunMixin",
+    "feature.misc.dynamicattachmentslots.GunRefitScreenMixin",
+    "feature.visual.inspect.LocalShooterInspectMixin",
+    "feature.visual.smoothercrawlanimation.PlayerRendererMixin",
+    "feature.visual.stopaiming.LocalShooterAimMixin"
   ],
   "injectors": {
     "defaultRequire": 1

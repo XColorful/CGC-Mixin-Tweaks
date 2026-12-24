@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @PureAiGenerated
 @Mixin(value = LocalShooterRefit.class, remap = false)
 public abstract class LocalShooterRefitAdventureMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_shouldForceDisableRefit", at = @At("HEAD"), cancellable = true)
     private static void cgcmtweaks$_shouldForceDisableRefit$disableRefitOnAdventure(LocalPlayer localShooter, CallbackInfoReturnable<Boolean> cir) {
         if (!TweaksConfig.disableRefitOnAdventure()) return;

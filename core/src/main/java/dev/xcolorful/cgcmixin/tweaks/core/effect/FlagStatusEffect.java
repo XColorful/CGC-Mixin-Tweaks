@@ -21,21 +21,15 @@ public class FlagStatusEffect extends MobEffect {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isDurationEffectTick(int duration, int amplifier) {
         return false;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public List<ItemStack> getCurativeItems() {
         return Collections.emptyList();
     }

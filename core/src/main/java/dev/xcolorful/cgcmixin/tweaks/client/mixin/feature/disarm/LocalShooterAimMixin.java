@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterAim.class, remap = false)
 public abstract class LocalShooterAimMixin {
     @Inject(method = "aim", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$aim$disarm(boolean isAiming, CallbackInfo ci) {
         LocalPlayer player = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooter();
         if (DisarmManager.shouldDisarm(player)) ci.cancel();

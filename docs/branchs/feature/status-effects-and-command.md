@@ -14,7 +14,7 @@
 
 | Commit | 功能 | 新增内容 |
 |:--|:--|:--|
-| `6efb7b4` | F04 缴械效果（Disarm） | 注册 `cgcmtweaks:disarm` 状态效果（`FlagStatusEffect`，不可被常规方式清除）；`DisarmManager` 判断持有状态效果；混入 CGC 双端射手操作入口（瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸）与 `shoot`/`prone`/`refit` 的禁用状态判定；状态效果注册走 `forge-compat` 的 `ForgeStatusEffects`（`DeferredRegister`），核心层通过 `ModStatusEffects` 解耦访问 |
+| `6efb7b4` | F04 缴械效果（Disarm） | 注册 `cgcmtweaks:disarm` 状态效果（`FlagStatusEffect`，不可被常规方式清除）；`DisarmManager` 判断持有状态效果；混入 CGC 双端射手操作入口（瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸）与 `shoot`/`prone`/`refit` 的禁用状态判定；状态效果注册当前定义在 core `ModStatusEffects` 中复用 CGC `IRegistrarFactory`（原 `forge-compat` 的 `ForgeStatusEffects` 已在 `feature/visual-handling` 的 `38db899` review 修复中移除） |
 | `8e34743` | F05 无尽弹药效果（Endless Ammo） | 注册 `cgcmtweaks:endless_ammo` 状态效果；混入 `LivingShooterAmmoCheck` 的 `hasInfiniteAmmoFeed` 与 `bypassGunFireConsumption`，持有者射击不消耗弹药、换弹不消耗备弹 |
 | `c301f8a` | F06 指令 `/cgcmtweaks refill_ammo` | 新增 `RefillAmmoCommand`，权限等级 2，支持 `[<targets>]`，补满背包内枪械弹匣（`getMagAmmoLimit`）与枪管子弹；在 `forge-compat` 监听 `RegisterCommandsEvent` 注册；补充中英文语言条目 |
 | `9735abd` | 文档 | 更新 `docs/todo/README.md` 中的迁移状态说明 |

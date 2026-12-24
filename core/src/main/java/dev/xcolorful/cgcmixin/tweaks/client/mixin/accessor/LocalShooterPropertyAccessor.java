@@ -12,8 +12,6 @@ import javax.annotation.Nullable;
 @PureAiGenerated
 @Mixin(value = LocalShooterProperty.class, remap = false)
 public interface LocalShooterPropertyAccessor {
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("clientMainState")
     @Nullable String cgcmtweaks$getClientMainState();
 }

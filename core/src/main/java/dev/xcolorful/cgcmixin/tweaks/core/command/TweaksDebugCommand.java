@@ -24,8 +24,6 @@ public final class TweaksDebugCommand {
     private TweaksDebugCommand() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LiteralArgumentBuilder<CommandSourceStack> build() {
         return Commands.literal("debug")
                 .requires(source -> source.hasPermission(2))
@@ -45,8 +43,6 @@ public final class TweaksDebugCommand {
                         .executes(TweaksDebugCommand::clearEffects));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int status(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         ServerPlayer player = source.getPlayerOrException();
@@ -62,8 +58,6 @@ public final class TweaksDebugCommand {
         return 1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int applyEffect(CommandContext<CommandSourceStack> context,
                                    @Nullable MobEffect effect, String name, int seconds)
             throws CommandSyntaxException {
@@ -81,8 +75,6 @@ public final class TweaksDebugCommand {
         return 1;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clearEffects(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         ServerPlayer player = source.getPlayerOrException();

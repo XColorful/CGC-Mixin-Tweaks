@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @PureAiGenerated
 @Mixin(value = LocalShooterReload.class, remap = false)
 public abstract class LocalShooterReloadMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "reload", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/api/entity/LocalShooterProperty;clientStateLock(Ljava/lang/String;)Z"))
     private boolean cgcmtweaks$reload$reloadInterruptsShooting$stateLock(LocalShooterProperty property, String operation) {
@@ -28,8 +26,6 @@ public abstract class LocalShooterReloadMixin {
         return property.clientStateLock(operation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "reload", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD,
             target = "Ldev/xcolorful/customgun/client/api/entity/LocalShooterProperty;clientShootTimestamp:J"))
     private long cgcmtweaks$reload$reloadInterruptsShooting$shootTimestamp(LocalShooterProperty property) {

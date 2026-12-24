@@ -14,8 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @PureAiGenerated
 @Mixin(value = LivingShooterShoot.class, remap = false)
 public abstract class LivingShooterShootMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "isIllegalShootState", at = @At("HEAD"), cancellable = true)
     private static void cgcmtweaks$isIllegalShootState$disableUnderwater(LivingEntity livingShooter, CallbackInfoReturnable<Boolean> cir) {
         if (TweaksConfig.disableUnderwater() && livingShooter.isUnderWater()) {
