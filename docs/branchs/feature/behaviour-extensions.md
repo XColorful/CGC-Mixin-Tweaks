@@ -6,7 +6,7 @@
 - **基线分支**：`core1.20.1`（基线提交 `d2253ca`）
 - **当前分支**：`feature/behaviour-extensions`
 - **开发状态**：已完成 Gameplay Behaviour 中 F43–F45 与 Crawl 中 F46（代码与文档已构建，待游戏内手动测试）
-- **PR / 推送进度**：仅本地提交，未推送远端、未创建 PR
+- **PR / 推送进度**：已推送 origin/feature/behaviour-extensions、PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/5
 
 ## 处理记录
 
