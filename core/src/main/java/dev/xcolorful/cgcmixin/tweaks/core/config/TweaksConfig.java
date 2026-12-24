@@ -7,7 +7,9 @@ import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
 import dev.xcolorful.customgun.core.api.config.ModConfigType;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 本模组配置定义，复用 CGC 的配置构建器接口，由 core 模组初始化阶段注册（Forge 会把 SERVER 配置同步到客户端）
@@ -17,6 +19,7 @@ import java.util.List;
 public final class TweaksConfig {
     private static final List<String> DEFAULT_MAGAZINE_STYLE_RELOADING_EXCLUSIONS =
             List.of("tacz:m870", "tacz:db_short", "tacz:db_long");
+    private static final Map<String, BalancingModifierConfig> BALANCING_MODIFIERS = new HashMap<>();
     public static IModConfigSpec<Boolean> REALISTIC_INACCURACY;
     public static IModConfigSpec<Boolean> TILT_REWORK;
     public static IModConfigSpec<Boolean> MAGAZINE_STYLE_RELOADING;
@@ -44,6 +47,7 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> SUPPRESS_KILL_SOUNDS;
     public static IModConfigSpec<Boolean> DYNAMIC_ATTACHMENT_SLOTS;
     public static IModConfigSpec<Boolean> SMOOTHER_CRAWL_ANIMATION;
+    public static IModConfigSpec<Boolean> HIDE_HIT_MARKERS;
     public static IModConfigSpec<Boolean> UNLOAD_ENABLED;
     public static IModConfigSpec<Boolean> UNLOAD_ROUND_IN_CHAMBER;
     public static IModConfigSpec<KeyActionType> REDUCE_SENSITIVITY_TYPE;
@@ -160,6 +164,9 @@ public final class TweaksConfig {
         builder.addComment("Smooth the translation transition when entering or leaving swimming/prone poses");
         SMOOTHER_CRAWL_ANIMATION = builder.addConfig("smootherCrawlAnimation", true);
 
+        builder.addComment("Hide hit and kill markers");
+        HIDE_HIT_MARKERS = builder.addConfig("hideHitMarkers", false);
+
         builder.finishBuild();
         builder.finishBuild();
 
@@ -224,6 +231,26 @@ public final class TweaksConfig {
 
         builder.finishBuild();
         builder.finishBuild();
+
+        builder.startBuild("balancing");
+        BALANCING_MODIFIERS.clear();
+        for (String key : BalancingModifierConfig.KEYS) {
+            builder.startBuild(key);
+
+            builder.addComment("Addend for the global " + key + " modifier");
+            IModConfigSpec<Double> addend = builder.addConfig("addend", 0.0);
+
+            builder.addComment("Multiplier for the global " + key + " modifier");
+            IModConfigSpec<Double> multiplier = builder.addConfig("multiplier", 1.0);
+
+            builder.addComment("Lua function for the global " + key + " modifier (x: modified value, r: raw value, y: result)");
+            IModConfigSpec<String> function = builder.addConfig("function", "");
+
+            builder.finishBuild();
+            BALANCING_MODIFIERS.put(key, new BalancingModifierConfig(addend, multiplier, function));
+        }
+        builder.finishBuild();
+
         builder.buildAndRegister(ModConfigType.SERVER);
     }
 
@@ -336,6 +363,14 @@ public final class TweaksConfig {
 
     public static boolean smootherCrawlAnimation() {
         return SMOOTHER_CRAWL_ANIMATION != null && SMOOTHER_CRAWL_ANIMATION.get();
+    }
+
+    public static boolean hideHitMarkers() {
+        return HIDE_HIT_MARKERS != null && HIDE_HIT_MARKERS.get();
+    }
+
+    public static BalancingModifierConfig balancingModifier(String key) {
+        return BALANCING_MODIFIERS.get(key);
     }
 
     public static boolean unloadEnabled() {

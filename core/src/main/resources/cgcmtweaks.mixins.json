@@ -6,6 +6,11 @@
   "mixins": [
     "accessor.LivingShooterAspectAccessor",
     "accessor.NetworkHandlerAccessor",
+    "feature.balancing.DefaultGunActionCapacityMixin",
+    "feature.balancing.GunProjectileBalancingMixin",
+    "feature.balancing.ProjectileExplosionBalancingMixin",
+    "feature.balancing.ProjectileHitBalancingMixin",
+    "feature.balancing.TempExplodeBalancingMixin",
     "feature.behaviour.bulletprotection.ProtectionEnchantmentMixin",
     "feature.behaviour.endermen.EndermanEvadeBulletsMixin",
     "feature.behaviour.inaccuracy.DefaultGunFireInaccuracyMixin",
