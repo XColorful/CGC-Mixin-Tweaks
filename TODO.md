@@ -58,9 +58,9 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
 | F20 | [第三人称持枪渲染修复](docs/todo/fix-third-person-gun-rendering.md) | ❌ 阻塞 | 第三人称枪械 / 手臂渲染纠正 |
-| F21 | [配件兼容性检查修复](docs/todo/fix-attachment-compatibility-check.md) | ⚠️ 待办 | 修复配件槽兼容性判定（部分可接入） |
-| F22 | [禁用子弹剔除（Disable Bullet Culling）](docs/todo/fix-disable-bullet-culling.md) | ⚠️ 待办 | 避免子弹因视锥剔除消失（部分可接入，CGC 侧已有处理需核对） |
-| F23 | [枪械工作台界面崩溃修复](docs/todo/fix-gun-smith-table-crash.md) | ⚠️ 待办 | 修复 GunSmithTable 界面崩溃（部分可接入，CGC 界面实现不同） |
+| F21 | [配件兼容性检查修复](docs/todo/fix-attachment-compatibility-check.md) | ✅ CGC 已内置 | CGC `canInstallAttachment` 已同时校验槽位类型与安装关系；提示框可用枪械列表 / 工作台筛选 / JEI 在 CGC 中均无实现 |
+| F22 | [禁用子弹剔除（Disable Bullet Culling）](docs/todo/fix-disable-bullet-culling.md) | ✅ 已完成 | 配置 `general.fixes.disableBulletCulling`（默认开启），混入 `GunProjectileRenderer#shouldRender` 跳过视锥剔除 |
+| F23 | [枪械工作台界面崩溃修复](docs/todo/fix-gun-smith-table-crash.md) | ❌ 不适用 | CGC 工作台界面已拆出（`GunSmithTableScreen` 为空占位），不存在 `selectedRecipeList` / `mouseScrolled` 崩溃路径 |
 | F24 | [射击动画抖动修复](docs/todo/fix-jittery-shooting-animation.md) | ❌ 阻塞 | 修复第一人称射击动画抖动（依赖 PlayerAnimator） |
 | F25 | [爬行冷却修复（遗留）](docs/todo/legacy-crawl-cooldown-fix.md) | ❌ 不适用 | 上游 V3 已无对应配置与代码 |
 

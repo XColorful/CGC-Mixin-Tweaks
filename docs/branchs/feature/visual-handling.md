@@ -5,7 +5,7 @@
 
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/visual-handling`
-- **开发状态**：已实现 F53（换弹时停止瞄准）、F54（拉栓时停止瞄准）、F57（取消检视）；F57 已根据首轮测试失败修复待重测；F58（隐藏命中标记）按文档说明未调研、未实现
+- **开发状态**：已实现 F53（换弹时停止瞄准）、F54（拉栓时停止瞄准）、F57（取消检视）；F57 已根据首轮测试失败修复待重测；已处理修复类 F21（CGC 已内置，无需迁移）、F22（禁用子弹剔除，已实现）、F23（不适用）；F58（隐藏命中标记）按文档说明未调研、未实现
 - **PR / 推送进度**：未推送、未创建 PR
 
 ## 处理记录
@@ -18,6 +18,14 @@
 | `1e476d8 feat: stop aiming while bolting (F54)` | F54 拉栓时停止瞄准 | 新增 `audioAndVisuals.visuals.stopAimingWhileBolting`（默认 `false`）；同一 `LocalShooterAimMixin` 合并本地 `isBolting` 与同步 `cgc$getSynIsBolting()` 判定 |
 | `e8a67a5 feat: cancel inspection on second inspect key press (F57)` | F57 取消检视 | 新增 `audioAndVisuals.visuals.cancelInspection`（默认 `true`）；新增客户端 `LocalShooterInspectMixin`，注入 `LocalShooterInspect#_doInspect`，记录上次检视的 `level().getGameTime()`，3 秒（60 tick）内再次检视时停止主音轨声音、触发状态机 `inspect_retreat` 并取消本次检视 |
 | `7f79cc2 fix: stop inspect animation directly when cancelling inspection (F57)` | F57 修复 | 根因：部分脚本（如 `cbrg` 默认脚本）的 `inspect.exit` 不停止主动画，只在动画自然播完时由 `inspect.update` 触发 `inspect_retreat`，外部触发退出后主动画继续播放，导致首次再按看似无反应、下一次按键重播。修复：取消时除触发 `inspect_retreat` 外，新增 `AnimControllerAccessor`（读取 `AnimController#currentRunners`）主动移除仍在播放/过渡到 `inspect*` 动画的轨道并清除准星隐藏标记；仅在窗口内且检视动画仍在播放时按取消处理，动画自然结束或超出窗口时按开始新检视处理 |
+| `9fdbe4b feat: disable bullet frustum culling (F22)` | F22 禁用子弹剔除 | 核对 CGC `GunProjectileRenderer#shouldRender`（L73-85）已跳过渲染距离限制但仍执行 `frustum.isVisible`（L84）；在 `TweaksConfig` 新增 `general.fixes.disableBulletCulling`（默认 `true`），新增客户端 `GunProjectileRendererMixin` 在 `shouldRender` 的 `HEAD` 注入，开启时直接返回 `true`；Mixin 登记到 `cgcmtweaksclient.mixins.json` |
+| 本轮文档提交 | F21 / F22 / F23 文档与状态核对 | F21 核对结论为 CGC 已内置（`GunDataAccessor#canInstallAttachment` 已校验槽位类型；提示框可用枪械列表/工作台筛选/JEI 在 CGC 无实现），不新增代码与配置；F23 核对结论为不适用（`GunSmithTableScreen` 与 `GunSmithTableMenu` 均为空占位，工作台已拆到单独模组，无 `selectedRecipeList`/`mouseScrolled`）；更新 `TODO.md`、`docs/todo/fix-*.md`、`TESTING.md`、Wiki |
+
+## F21 / F22 / F23 核对与处理记录
+
+- **F21 配件兼容性检查修复**：CGC `core/api/item/gun/GunDataAccessor.java` 的 `canInstallAttachment`（L475-489）先按 `GunData#getAllowAttachmentTypes` 校验槽位类型（`isAttachmentEnabled` L464-473），再查 `ResourceApi.hasAttachmentInstallability`（L488）；实际 UI 调用方 `GunRefitScreen.java`（L139、L263）已使用完整校验。TaCZ Tweaks 修复覆盖的提示框“可用枪械”列表（`ClientAttachmentTooltip.View#installableGunItems` 未使用，`AttachmentGuideTipPart` L17-44 全为空实现）、工作台“按手持物品过滤”（`GunSmithTableScreen` 为空占位）与 JEI 查询条目（CGC 无 JEI 集成）均不存在。结论：`✅ CGC 已内置`，不新增代码与 `general.fixes.attachmentCompatibilityCheckFix` 配置项，无需游戏内测试。
+- **F22 禁用子弹剔除**：实现见上表 commit `9fdbe4b`；配置 `general.fixes.disableBulletCulling`（默认 `true`），关闭后保持 CGC 原视锥剔除行为。待游戏内测试（见 `TESTING.md`）。
+- **F23 枪械工作台界面崩溃修复**：CGC `client/gui/screen/GunSmithTableScreen.java`（L1-8）与 `core/gui/GunSmithTableMenu.java`（L1-8）均为 `@Deprecated(forRemoval = true)` 空类，注释说明“Block相关内容拆到单独的模组”；全仓库无 `selectedRecipeList` / `mouseScrolled`，不存在 NPE 崩溃路径。结论：`❌ 不适用`，不新增 Mixin 与配置项，无需游戏内测试。
 
 ## 配置接入
 
@@ -26,6 +34,7 @@
 - `audioAndVisuals.visuals.stopAimingWhileReloading`（默认 `false`）
 - `audioAndVisuals.visuals.stopAimingWhileBolting`（默认 `false`）
 - `audioAndVisuals.visuals.cancelInspection`（默认 `true`）
+- `general.fixes.disableBulletCulling`（默认 `true`，F22）
 
 ## 待测试项与测试状态
 
@@ -35,10 +44,12 @@
 - [x] 用户游戏内首轮测试：F53、F54 已通过（见根目录 `TESTING.md` 勾选）
 - [x] F57 首轮测试失败（3 秒内再按一次无反应，按第二次会重新检视）；已按上述根因修复，未做运行时验证
 - [ ] F57 修复后待游戏内重测（未做运行时验证）
+- [x] `./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 编译与重混淆通过（JDK 17，F22 `9fdbe4b`）
+- [ ] F22 禁用子弹剔除待游戏内测试（未做运行时验证）
 
 ### 待游戏内测试
 
-待测试项已写入根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`，当前仅剩 F57 三项待重测/待测（F53、F54 已在首轮测试通过，条目仍保留在根清单中等待用户确认归档）。
+待测试项已写入根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`，当前剩 F57 三项待重测/待测与 F22 两项待测（F53、F54 已在首轮测试通过，条目仍保留在根清单中等待用户确认归档）；F21、F23 无运行时可见行为，无测试项。
 
 ## 已知限制 / 未完成项
 
@@ -49,6 +60,8 @@
 - **F57 兼容性**：取消检视先触发枪械 Lua 状态机识别 `inspect_retreat`（默认 TaCZ 与 CBR 默认脚本均处理该输入），随后由 `LocalShooterInspectMixin` 直接移除仍在运行/过渡到 `inspect*` 动画的轨道并清除准星隐藏标记，因此即使脚本的 `inspect.exit` 不调用 `stopAnimation`（如 `cbrg` 默认脚本）也会立即回到闲置姿态；CGC 的 `LuaGunAnimationLib` 未导出该常量（由脚本自行定义）。自定义 Lua 脚本若不处理 `inspect_retreat`，动画与准星仍会取消，但脚本状态机可能未退出检视态，属于已知限制。
 - **F57 时间窗口**：与上游一致使用 3 秒（60 tick）窗口；若检视动画已自然结束或超过 3 秒按下，则按开始新检视处理，重新计时；取消成功后重新计时。
 - **F58 隐藏命中标记**：`docs/todo/visual-hide-hit-markers.md` 明确尚未调研，本分支未实现。
+- **F22 性能代价**：与上游一致，开启后所有子弹实体不再做视锥剔除，同屏/离屏大量子弹时可能有额外渲染开销；可通过 `general.fixes.disableBulletCulling=false` 关闭。
+- **F21 / F23**：未新增配置项与代码；F21 依赖 CGC 已内置的 `canInstallAttachment` 槽位校验，F23 因 CGC 工作台界面已拆出而不适用。若后续 CGC 或其拆分出的工作台模组重新提供可用枪械列表 / 工作台过滤 / JEI 条目，需重新评估 F21。
 
 ## 后续更新要求
 
@@ -58,3 +71,4 @@
 
 - 2026-12-24：初始化分支；实现 F53、F54、F57（客户端 `LocalShooterAimMixin` 与 `LocalShooterInspectMixin`，配置位于 `audioAndVisuals.visuals.*`）；更新 TODO、测试清单、功能文档与 Wiki。
 - 2026-12-24：F57 首轮测试失败修复（`7f79cc2`）：取消时主动停止检视动画并恢复准星，兼容 `inspect.exit` 不停止主动画的脚本；更新 TESTING、分支记录、TODO 与 Wiki。
+- 2026-12-24：处理修复类 F21/F22/F23：F22 实现（`9fdbe4b`，`general.fixes.disableBulletCulling` + `GunProjectileRendererMixin`）；F21 核对为 CGC 已内置、F23 核对为不适用，均不新增代码；更新 TODO、todo 文档、TESTING、分支记录与 Wiki。
