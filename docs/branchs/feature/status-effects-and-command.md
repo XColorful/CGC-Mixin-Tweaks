@@ -6,7 +6,7 @@
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/status-effects-and-command`
 - **开发状态**：代码已完成；2026-12-24 完成首轮游戏内手动测试，已通过项已归档，剩余 2 项待测试
-- **PR / 推送进度**：未推送，未创建 PR
+- **PR / 推送进度**：已推送；PR：https://github.com/XColorful/CGC-Mixin-Tweaks/pull/1（待审查）
 
 ## 处理记录
 
