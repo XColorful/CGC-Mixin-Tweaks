@@ -27,6 +27,8 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> SUPPRESS_HEADSHOT_SOUNDS;
     public static IModConfigSpec<Boolean> SUPPRESS_HIT_SOUNDS;
     public static IModConfigSpec<Boolean> SUPPRESS_KILL_SOUNDS;
+    public static IModConfigSpec<Boolean> DYNAMIC_ATTACHMENT_SLOTS;
+    public static IModConfigSpec<Boolean> SMOOTHER_CRAWL_ANIMATION;
 
     private TweaksConfig() {
     }
@@ -96,6 +98,9 @@ public final class TweaksConfig {
         builder.addComment("Allow cancelling the inspect animation by pressing the inspect key again within 3 seconds");
         CANCEL_INSPECTION = builder.addConfig("cancelInspection", true);
 
+        builder.addComment("Smooth the translation transition when entering or leaving swimming/prone poses");
+        SMOOTHER_CRAWL_ANIMATION = builder.addConfig("smootherCrawlAnimation", true);
+
         builder.finishBuild();
         builder.finishBuild();
 
@@ -104,6 +109,13 @@ public final class TweaksConfig {
 
         builder.addComment("Disable frustum culling of bullet entities so bullets are always rendered");
         DISABLE_BULLET_CULLING = builder.addConfig("disableBulletCulling", true);
+
+        builder.finishBuild();
+
+        builder.startBuild("miscellaneous");
+
+        builder.addComment("Hide attachment category slots that are not allowed by the held gun in the refit screen");
+        DYNAMIC_ATTACHMENT_SLOTS = builder.addConfig("dynamicAttachmentSlots", false);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -203,5 +215,17 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean suppressKillSounds() {
         return SUPPRESS_KILL_SOUNDS != null && SUPPRESS_KILL_SOUNDS.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean dynamicAttachmentSlots() {
+        return DYNAMIC_ATTACHMENT_SLOTS != null && DYNAMIC_ATTACHMENT_SLOTS.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean smootherCrawlAnimation() {
+        return SMOOTHER_CRAWL_ANIMATION != null && SMOOTHER_CRAWL_ANIMATION.get();
     }
 }
