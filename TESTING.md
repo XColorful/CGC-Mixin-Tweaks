@@ -23,6 +23,13 @@
 - [ ] 开启配置后，射击后立即按切换开火模式键可在射击状态锁期间切换开火模式，客户端表现与服务端状态一致
 - [ ] 关闭配置后，射击状态锁期间切换开火模式仍被阻止，行为与 CGC 原版一致
 
+### F35 水下禁用枪械
+
+配置项：`gameplay.handling.disableUnderwater`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
+
+- [ ] 开启配置后，玩家眼部浸入水中（`Entity#isUnderWater`）时无法射击，客户端与服务端均拒绝
+- [ ] 离开水面后可正常射击；关闭配置后水下射击行为与 CGC 原版一致
+
 ## 堆积测试
 
 ### 来源：`feature/status-effects-and-command`

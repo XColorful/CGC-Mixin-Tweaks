@@ -13,6 +13,7 @@ import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
 public final class TweaksConfig {
     public static IModConfigSpec<Boolean> RELOAD_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
+    public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
 
     private TweaksConfig() {
     }
@@ -29,6 +30,9 @@ public final class TweaksConfig {
         builder.addComment("Allow switching fire mode while shooting");
         FIRE_SELECT_INTERRUPTS_SHOOTING = builder.addConfig("fireSelectInterruptsShooting", true);
 
+        builder.addComment("Disable shooting while the shooter is underwater");
+        DISABLE_UNDERWATER = builder.addConfig("disableUnderwater", false);
+
         builder.finishBuild();
         builder.finishBuild();
     }
@@ -43,5 +47,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean fireSelectInterruptsShooting() {
         return FIRE_SELECT_INTERRUPTS_SHOOTING != null && FIRE_SELECT_INTERRUPTS_SHOOTING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean disableUnderwater() {
+        return DISABLE_UNDERWATER != null && DISABLE_UNDERWATER.get();
     }
 }

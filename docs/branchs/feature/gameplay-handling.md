@@ -16,6 +16,7 @@
 |:--|:--|:--|
 | `feat: handle reload interrupting shooting` | F32 换弹打断射击 | 引入 `TweaksConfig`（复用 CGC `IModConfigSpecBuilder`，`forge-compat` 的 `ForgeTweaksConfig` 注册 SERVER 配置）与 `gameplay.handling.reloadInterruptsShooting`（默认 `true`）；混入 CGC 双端换弹入口，开启时放行射击状态锁/射击冷却与最近射击冷却 |
 | `feat: handle fire select interrupting shooting` | F33 切换开火模式打断射击 | 新增 `gameplay.handling.fireSelectInterruptsShooting`（默认 `true`）；混入 CGC 客户端 `LocalShooterSwitchFireMode#switchFireMode`，开启时放行 `LocalShooterShoot#shoot` 的射击状态锁；服务端切换开火模式原本不受射击状态门控 |
+| `feat: handle disable guns underwater` | F35 水下禁用枪械 | 新增 `gameplay.handling.disableUnderwater`（默认 `false`）；混入 `LivingShooterShoot#isIllegalShootState`，开启时 `isUnderWater()` 的射手在双端射击入口被禁止射击 |
 
 ## 待测试项与测试状态
 
@@ -26,11 +27,12 @@
 
 ### 待游戏内测试
 
-见根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`（当前包含 F32 换弹打断射击、F33 切换开火模式打断射击）。
+见根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`（当前包含 F32 换弹打断射击、F33 切换开火模式打断射击、F35 水下禁用枪械）。
 
 ## 已知限制 / 未完成项
 
 - 配置系统目前仅通过 `TweaksConfig` 提供本分支所需的 `gameplay.handling.*` 开关，完整配置系统（YACL / JSON / 迁移）仍属 F01 待办。
+- F35 只禁止射击，未禁止换弹、瞄准等其他枪械操作（与 `docs/todo/handling-disable-underwater.md` 上游行为一致）。
 - 尚未进行游戏内运行时测试。
 
 ## 后续更新要求
@@ -42,3 +44,4 @@
 - 2026-12-24：初始化分支；拆分根目录 `TESTING.md` 为 `当前测试` 与 `堆积测试`，同步更新 `ai-generation-convention` skill。
 - 2026-12-24：实现 F32 换弹打断射击（`reloadInterruptsShooting`）与基础配置注册。
 - 2026-12-24：实现 F33 切换开火模式打断射击（`fireSelectInterruptsShooting`）。
+- 2026-12-24：实现 F35 水下禁用枪械（`disableUnderwater`，仅禁止射击）。
