@@ -115,11 +115,11 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F50 | [强制第一人称射击音](docs/todo/audio-force-first-person-shooting-sound.md) | ⚠️ 待办 | 统一使用第一人称射击音效（部分可接入） |
 | F51 | [强制默认命中与击杀音效](docs/todo/audio-force-default-hit-and-kill-sounds.md) | ⚠️ 待办 | 命中 / 击杀音效强制使用默认音效（部分可接入） |
 | F52 | [抑制命中 / 爆头 / 击杀音效](docs/todo/audio-suppress-hit-sounds.md) | ⚠️ 待办 | 分别关闭三类反馈音效（部分可接入） |
-| F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | ⚠️ 待办 | 换弹期间退出 ADS |
-| F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | ⚠️ 待办 | 拉栓期间退出 ADS |
+| F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | ✅ 已完成 | 换弹期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
+| F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | ✅ 已完成 | 拉栓期间退出 ADS（配置 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
 | F55 | [爬行时倾斜枪械](docs/todo/visual-tilt-on-crawl.md) | ❌ 阻塞 | 爬行状态触发枪械倾斜 |
 | F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | ⚠️ 待办 | 平滑爬行视角 / 动画过渡（部分可接入） |
-| F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | ⚠️ 待办 | 操作中断时取消检视动画 |
+| F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | ✅ 已完成 | 3 秒内再次按检视键取消检视动画（配置 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
 | F58 | [隐藏命中标记](docs/todo/visual-hide-hit-markers.md) | ⚠️ 待办 | 隐藏准星命中标记（部分可接入） |
 
 ## Balancing

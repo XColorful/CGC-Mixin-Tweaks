@@ -2,7 +2,7 @@
 
 - **分类**：Audio and Visuals / Visuals
 - **配置项**：`audioAndVisuals.visuals.cancelInspection`（默认 `true`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `audioAndVisuals.visuals.cancelInspection`，默认 `true`；混入客户端 `LocalShooterInspect#_doInspect`，3 秒内再次按检视键时停止主音轨声音、触发动画状态机 `inspect_retreat` 并拦截新检视；自定义 Lua 脚本若不处理 `inspect_retreat` 则仅能拦截输入与停止音效）
 - **CGC 接入结论**：可接入
 
 ## 功能说明

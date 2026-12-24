@@ -7,12 +7,33 @@
 
 ## 当前测试
 
-> 当前分支：`core1.20.1`（最新归档记录：[docs/branchs/feature/gameplay-handling.md](docs/branchs/feature/gameplay-handling.md)）。
-> 2026-12-24：F32、F33、F35、F36（含后退划桨）与 F38 的手动测试已全部通过并归档到分支记录；当前暂无待测试项。
+> 当前分支：`feature/visual-handling`（分支记录：[docs/branchs/feature/visual-handling.md](docs/branchs/feature/visual-handling.md)）。
+> 2026-12-24：F53、F54、F57 已实现并完成编译/重混淆，待游戏内手动测试。
 
-## 当前测试
+配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
 
-暂无。
+### F53 换弹时停止瞄准
+
+配置项：`audioAndVisuals.visuals.stopAimingWhileReloading`（默认 `false`）。
+
+- [ ] 开启配置后，在瞄准状态下开始换弹（或换弹期间尝试瞄准）：换弹期间退出瞄准且无法进入瞄准，客户端与服务端瞄准状态一致
+- [ ] 换弹结束前约 500ms（收尾阶段）或换弹完成后可重新进入瞄准；按住瞄准模式下换弹结束后保持按住可自动恢复瞄准，切换瞄准模式下再次按瞄准键可恢复
+- [ ] 关闭配置后，换弹期间瞄准行为与 CGC 原版一致
+
+### F54 拉栓时停止瞄准
+
+配置项：`audioAndVisuals.visuals.stopAimingWhileBolting`（默认 `false`）。
+
+- [ ] 开启配置后，使用栓动枪在瞄准状态下射击触发拉栓：拉栓期间退出瞄准且无法进入瞄准，客户端与服务端瞄准状态一致
+- [ ] 拉栓结束后可重新进入瞄准；关闭配置后拉栓期间瞄准行为与 CGC 原版一致
+
+### F57 取消检视
+
+配置项：`audioAndVisuals.visuals.cancelInspection`（默认 `true`）。
+
+- [ ] 开启配置后，按检视键开始检视，3 秒内再次按检视键：检视动画取消并回到闲置状态、准星恢复、检视音效停止，不会重新播放检视动画
+- [ ] 超过 3 秒窗口后再次按检视键会重新开始检视动画；关闭配置后再次按检视键的行为与 CGC 原版一致
+- [ ] 使用默认 TaCZ Lua 脚本的枪械可正常取消检视；使用自定义 Lua 脚本且未处理 `inspect_retreat` 时仅确认输入不会叠加/重播检视（动画不退回属已知限制）
 
 ## 堆积测试
 

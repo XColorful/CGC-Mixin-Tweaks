@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.7
+> wiki 版本：`0.0.0`.8
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -17,6 +17,9 @@
 | F35 | 水下禁用枪械 | 眼部浸入水中时禁止射击（配置项 `gameplay.handling.disableUnderwater`，默认关闭） |
 | F36 | 划船时禁用枪械 | 乘船前进、转向或后退划桨时禁用射击、换弹、瞄准等枪械操作（配置项 `gameplay.handling.disableWhileRowing`，默认关闭） |
 | F38 | 冒险模式禁用改装 | 冒险模式下禁止打开改装界面与进行配件改装（配置项 `gameplay.handling.disableRefitOnAdventure`，默认关闭） |
+| F53 | 换弹时停止瞄准 | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
+| F54 | 拉栓时停止瞄准 | 拉栓期间退出并禁止瞄准，拉栓结束后恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
+| F57 | 取消检视 | 检视开始后 3 秒内再次按检视键可取消检视动画并停止检视音效；对使用自定义 Lua 状态机脚本且不处理 `inspect_retreat` 的枪械可能不生效（配置项 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
 
 ## 配置
 
@@ -29,6 +32,9 @@
 | `gameplay.handling.disableUnderwater` | `false` | 眼部浸入水中时禁止射击 |
 | `gameplay.handling.disableWhileRowing` | `false` | 乘船前进、转向或后退划桨时禁止枪械操作 |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | 冒险模式下禁止枪械改装 |
+| `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复 |
+| `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | 拉栓期间退出并禁止瞄准，拉栓结束后恢复 |
+| `audioAndVisuals.visuals.cancelInspection` | `true` | 检视开始后 3 秒内再次按检视键取消检视动画 |
 
 ## 状态效果
 
@@ -54,6 +60,9 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F35 | Disable guns underwater | Disables shooting while the shooter's eyes are underwater (config `gameplay.handling.disableUnderwater`, disabled by default) |
 | F36 | Disable guns while rowing | Disables shooting, reloading, aiming and other gun handling while paddling a boat forward, turning or backward (config `gameplay.handling.disableWhileRowing`, disabled by default) |
 | F38 | Disable refit on Adventure | Blocks opening the refit screen and refitting attachments in Adventure mode (config `gameplay.handling.disableRefitOnAdventure`, disabled by default) |
+| F53 | Stop aiming while reloading | Exits and blocks aiming while reloading; aiming can be restored 500ms before reload ends (config `audioAndVisuals.visuals.stopAimingWhileReloading`, disabled by default) |
+| F54 | Stop aiming while bolting | Exits and blocks aiming while bolting and restores aiming after bolting ends (config `audioAndVisuals.visuals.stopAimingWhileBolting`, disabled by default) |
+| F57 | Cancel inspection | Pressing the inspect key again within 3 seconds after starting an inspection cancels the inspect animation and stops the inspect sound; may not take effect for guns whose custom Lua state machine scripts do not handle `inspect_retreat` (config `audioAndVisuals.visuals.cancelInspection`, enabled by default) |
 
 ## Configuration
 
@@ -66,6 +75,9 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `gameplay.handling.disableUnderwater` | `false` | Disable shooting while the shooter's eyes are underwater |
 | `gameplay.handling.disableWhileRowing` | `false` | Disable gun handling while paddling a boat forward, turning or backward |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | Disable gun refitting in Adventure mode |
+| `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | Exit and block aiming while reloading; restore aiming 500ms before reload ends |
+| `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | Exit and block aiming while bolting; restore aiming after bolting ends |
+| `audioAndVisuals.visuals.cancelInspection` | `true` | Press the inspect key again within 3 seconds after starting an inspection to cancel the inspect animation |
 
 ## Status effects
 
