@@ -14,6 +14,7 @@
     "feature.disarm.LocalShooterReloadMixin",
     "feature.disarm.LocalShooterSwitchFireModeMixin",
     "feature.disarm.LocalShooterZoomMixin",
+    "feature.fixes.disablebulletculling.GunProjectileRendererMixin",
     "feature.handling.fireselect.LocalShooterSwitchFireModeMixin",
     "feature.handling.refit.LocalShooterRefitAdventureMixin",
     "feature.handling.reload.LocalShooterReloadMixin",

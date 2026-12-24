@@ -19,6 +19,7 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_RELOADING;
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_BOLTING;
     public static IModConfigSpec<Boolean> CANCEL_INSPECTION;
+    public static IModConfigSpec<Boolean> DISABLE_BULLET_CULLING;
 
     private TweaksConfig() {
     }
@@ -58,6 +59,15 @@ public final class TweaksConfig {
 
         builder.addComment("Allow cancelling the inspect animation by pressing the inspect key again within 3 seconds");
         CANCEL_INSPECTION = builder.addConfig("cancelInspection", true);
+
+        builder.finishBuild();
+        builder.finishBuild();
+
+        builder.startBuild("general");
+        builder.startBuild("fixes");
+
+        builder.addComment("Disable frustum culling of bullet entities so bullets are always rendered");
+        DISABLE_BULLET_CULLING = builder.addConfig("disableBulletCulling", true);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -109,5 +119,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean cancelInspection() {
         return CANCEL_INSPECTION != null && CANCEL_INSPECTION.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean disableBulletCulling() {
+        return DISABLE_BULLET_CULLING != null && DISABLE_BULLET_CULLING.get();
     }
 }
