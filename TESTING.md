@@ -8,7 +8,7 @@
 ## 当前测试
 
 > 当前分支：`feature/visual-handling`（分支记录：[docs/branchs/feature/visual-handling.md](docs/branchs/feature/visual-handling.md)）。
-> 2026-12-24：F53、F54、F57 前两项与 F22 已通过并归档到分支记录；本轮新增音频功能 F48–F52（配置/代码已构建，待游戏内手动测试）。F21（CGC 已内置）、F23（不适用）、F27（阻塞，CGC 无射速显示，无运行时可见行为）无测试项；本轮新增 F26 动态配件槽与 F56 更平滑的爬行动画（配置/代码已构建，待游戏内手动测试）。
+> 2026-12-24：F53、F54、F57 前两项与 F22 已通过并归档到分支记录；本轮新增音频功能 F48–F52（配置/代码已构建，待游戏内手动测试）。F21（CGC 已内置）、F23（不适用）、F27（阻塞，CGC 无射速显示，无运行时可见行为）无测试项；本轮新增 F26 动态配件槽与 F56 更平滑的爬行动画（配置/代码已构建，待游戏内手动测试）。本轮另新增按键动作 F07–F09 与 Cuffed 兼容 F14（配置/代码已构建，待游戏内手动测试；F14 未安装 Cuffed 时无运行时可见行为）。
 
 配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
 
@@ -79,6 +79,50 @@
 - [ ] 对比关闭配置：趴下 / 起身的位移植恢复 CGC 原版瞬移 / 跳变行为
 - [ ] 默认开启配置：原版游泳（入水游泳 / 上岸）第三人称过渡同样平滑（本功能作用于所有玩家 `PlayerRenderer` 的游泳姿态过渡，包含非枪械游泳；关闭配置后恢复原版）
 - [ ] 多人 / 旁观视角观察其他玩家趴下 / 起身与游泳：过渡平滑，无模型位置或朝向异常
+
+### F07 卸弹（Unload）
+
+配置项（均默认 `true`）：`keyActions.unload.enabled`、`keyActions.unload.unloadRoundInChamber`。
+需先在控制设置（分类“自定义枪械永续: 射手”）为“卸弹”绑定按键；默认不绑定。
+
+- [ ] 手持装填了弹匣与膛内弹的枪械，在空闲状态按卸弹键：弹匣子弹按 CGC 既有流向退到背包，背包放不下时掉落到世界；枪管子弹被清空（`unloadRoundInChamber=true`），服务端日志出现 `[cgcmtweaks-debug] Unloaded gun for ...`（CGC 无卸弹动画/音效，属已知限制）
+- [ ] 将 `unloadRoundInChamber` 改为 `false` 并重启/重进世界后重复卸弹：弹匣子弹仍被卸出，枪管子弹保留不变
+- [ ] 将 `enabled` 改为 `false` 后按卸弹键：不触发卸弹；恢复 `true` 后生效
+- [ ] 换弹、瞄准、拉栓、近战前摇、冲刺或持有 `cgcmtweaks:disarm` 效果（含 Cuffed 束缚禁用物品时）按卸弹键：不触发卸弹；解除状态后可正常卸弹
+- [ ] （已知限制核对）使用虚拟备弹、燃料供弹或背包直读供弹的枪械：不崩溃；燃料/背包直读不返还子弹，虚拟备弹沿用 CGC `retrieveAmmoFromGun` 行为（弹匣不自动清零）
+
+### F08 降低灵敏度（Reduce Sensitivity）
+
+配置项：`keyActions.reduceSensitivity.type`（`HOLD`/`TOGGLE`，默认 `HOLD`）、`sensitivityMultiplier`（0.0–1.0，默认 `0.5`）、`disableWhileAiming`（默认 `false`）。
+需先在控制设置（分类“自定义枪械永续: 射手”）为“降低灵敏度”绑定按键；默认不绑定。
+
+- [ ] 主手持枪并按住降低灵敏度键（`HOLD`）：鼠标视角移动明显按 `0.5` 倍变慢；松开后恢复正常；主手非枪械时按键不改变灵敏度
+- [ ] 将 `type` 改为 `TOGGLE` 并重启/重进世界后按一次降低灵敏度键：保持降低灵敏度；再按一次恢复；打开背包/暂停界面后返回仍保持之前切换状态
+- [ ] 将 `sensitivityMultiplier` 改为 `0.2`：降低效果随之变化；改为 `1.0` 时恢复原灵敏度
+- [ ] 将 `disableWhileAiming` 改为 `true` 并按住降低灵敏度键：开始瞄准过程中灵敏度逐步恢复到正常值（瞄准进度满时接近正常），退出瞄准后重新降低
+- [ ] 与 CGC 原有开镜缩放同时使用（默认 `HOLD`）：开镜时灵敏度缩放与降低灵敏度叠加正常，无视角跳动/反转或趴姿俯仰限制失效
+
+### F09 倾斜枪械（Tilt Gun）
+
+配置项：`keyActions.tiltGun.type`（`HOLD`/`TOGGLE`，默认 `HOLD`）、`cancelSprint`（默认 `true`）、`reduceSensitivity`（默认 `true`）。
+需先在控制设置（分类“自定义枪械永续: 射手”）为“倾斜枪械”绑定按键；默认不绑定。
+
+- [ ] 使用 `enable_tilting` 为 `true` 且 Lua 动画脚本读取 `shouldTilting()` / `shouldSlide()` 的枪械，站立并按住倾斜键：枪械进入倾斜姿态；松开恢复（`HOLD`）；蹲伏原有倾斜行为保持不变
+- [ ] 将 `type` 改为 `TOGGLE` 后按一次倾斜键保持倾斜，再按一次恢复
+- [ ] `cancelSprint=true`：斜向移动/前进冲刺时按住倾斜键，立即取消冲刺，并在按住期间无法重新开始冲刺；设为 `false` 后冲刺时按倾斜键不进入倾斜（上游语义），停止冲刺后可正常倾斜；同时验证 `LocalPlayer` 无法开始冲刺
+- [ ] `reduceSensitivity=true`（默认）并绑定/按住倾斜键：倾斜同时鼠标灵敏度按 F08 倍率降低；将其设为 `false` 后倾斜不再降低灵敏度
+- [ ] 将 CGC 客户端配置 `DisableGunTilting` 设为 `true`（默认）：蹲伏不再倾斜，但站立按倾斜键仍可倾斜（倾斜键为独立主动触发来源）；再验证 `enable_tilting=false` 的枪械无论蹲伏或按键均不倾斜
+- [ ] 对照测试：CGC 无服务端倾斜状态同步（仅客户端视觉/动画），不影响服务端射击、命中与移动判定
+
+### F14 Cuffed 兼容
+
+配置项：`general.compatibility.cuffedCompat`（默认 `true`）。
+
+- 未安装 Cuffed 时无运行时可见行为，无测试项；仅确认正常启动与持枪操作不崩溃、日志无 Cuffed 相关异常。
+- 已安装 Cuffed 时：
+  - [ ] 被 Cuffed 束缚且 `restraintsDisabledItemUse()` 为 `true` 时，尝试瞄准/缩放、射击、换弹、拉栓、近战、趴下、切换开火模式、检视、改装与 F07 卸弹：均被禁止（与持有 `cgcmtweaks:disarm` 效果一致）
+  - [ ] 将 `general.compatibility.cuffedCompat` 改为 `false` 并重启/重进世界：同样的 Cuffed 束缚状态不再阻止枪械操作
+  - [ ] 未安装 Cuffed 或使用不匹配版本时：不崩溃；版本/API 不符时日志最多出现一次 `[cgcmtweaks-debug] Cuffed compatibility disabled: ...` 并自动降级（不刷屏）
 
 ## 堆积测试
 

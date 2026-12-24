@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.12
+> wiki 版本：`0.0.0`.13
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -12,6 +12,10 @@
 | F04 | 缴械效果（Disarm） | 注册状态效果 `cgcmtweaks:disarm`。持有期间服务端与客户端均禁止瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸；该效果为标记效果，不能通过牛奶等常规方式清除 |
 | F05 | 无尽弹药效果（Endless Ammo） | 注册状态效果 `cgcmtweaks:endless_ammo`。持有期间射击不消耗弹药（含枪管与弹匣），换弹不消耗备弹并补满弹匣 |
 | F06 | 指令 `/cgcmtweaks refill_ammo` | 权限等级 2，补满目标玩家背包内全部枪械的弹匣与枪管子弹，支持 `[targets]` 多目标选择 |
+| F07 | 卸弹（Unload） | 新增“卸弹”按键（默认未绑定，位于控制设置的 CGC 射手分类），按下后卸出主手枪械弹匣弹药，并可选择是否一并处理膛内子弹（配置 `keyActions.unload.enabled` / `keyActions.unload.unloadRoundInChamber`，默认均开启；CGC 无卸弹动画/音效，虚拟备弹/燃料/背包直读供弹按 CGC 既有语义处理） |
+| F08 | 降低灵敏度（Reduce Sensitivity） | 新增“降低灵敏度”按键（默认未绑定），主手持枪时按倍率缩放鼠标灵敏度，支持按住/切换与瞄准时随进度恢复（配置 `keyActions.reduceSensitivity.type` / `sensitivityMultiplier` / `disableWhileAiming`；倾斜枪械按键也可同时触发） |
+| F09 | 倾斜枪械（Tilt Gun） | 新增“倾斜枪械”按键（默认未绑定），接入 CGC Lua 上下文 `shouldTilting()` / `shouldSlide()` 倾斜判定；可取消并阻止冲刺与联动降低灵敏度（配置 `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`）；仅客户端视觉，不同步服务端 |
+| F14 | Cuffed 兼容 | 安装 Cuffed 且被束缚禁用物品时，通过反射调用其 API 并入缴械禁枪判定（配置 `general.compatibility.cuffedCompat`，默认开启；未安装或版本不符时安全降级，首次失败记录日志后熔断） |
 | F32 | 换弹打断射击 | 允许在射击期间或射击冷却期间开始换弹（配置项 `gameplay.handling.reloadInterruptsShooting`，默认开启） |
 | F33 | 切换开火模式打断射击 | 允许在射击期间切换开火模式（配置项 `gameplay.handling.fireSelectInterruptsShooting`，默认开启） |
 | F35 | 水下禁用枪械 | 眼部浸入水中时禁止射击（配置项 `gameplay.handling.disableUnderwater`，默认关闭） |
@@ -53,6 +57,15 @@
 | `audioAndVisuals.audio.suppressKillSounds` | `false` | 抑制击杀反馈音效 |
 | `general.fixes.disableBulletCulling` | `true` | 关闭子弹实体的视锥体剔除，始终渲染子弹 |
 | `general.miscellaneous.dynamicAttachmentSlots` | `false` | 在改装界面隐藏当前枪械不允许类别的配件槽位按钮 |
+| `keyActions.unload.enabled` | `true` | 允许使用卸弹键卸下主手枪械弹药 |
+| `keyActions.unload.unloadRoundInChamber` | `true` | 卸弹时一并清空膛内子弹（可返还供弹类型会尝试返还） |
+| `keyActions.reduceSensitivity.type` | `HOLD` | 降低灵敏度键触发方式（`HOLD` 按住 / `TOGGLE` 切换） |
+| `keyActions.reduceSensitivity.sensitivityMultiplier` | `0.5` | 降低灵敏度时的鼠标灵敏度倍率（0.0–1.0） |
+| `keyActions.reduceSensitivity.disableWhileAiming` | `false` | 瞄准时随瞄准进度线性恢复灵敏度 |
+| `keyActions.tiltGun.type` | `HOLD` | 倾斜枪械键触发方式（`HOLD` 按住 / `TOGGLE` 切换） |
+| `keyActions.tiltGun.cancelSprint` | `true` | 倾斜枪械时取消并阻止冲刺 |
+| `keyActions.tiltGun.reduceSensitivity` | `true` | 倾斜枪械时同时降低灵敏度 |
+| `general.compatibility.cuffedCompat` | `true` | 被 Cuffed 束缚且禁用物品时禁止枪械操作（未安装/版本不符自动降级） |
 
 ## 状态效果
 
@@ -62,7 +75,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.12
+> wiki version: `0.0.0`.13
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -73,6 +86,10 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F04 | Disarm effect | Registers status effect `cgcmtweaks:disarm`. While active, both server and client block aiming/zooming, bolting, going prone, melee, reloading, switching fire mode, shooting, inspecting, refitting and attachment install/removal; it is a flag effect and cannot be removed by milk or other regular means |
 | F05 | Endless Ammo effect | Registers status effect `cgcmtweaks:endless_ammo`. While active, shooting does not consume ammo (barrel or magazine), and reloading does not consume reserve ammo and refills the magazine |
 | F06 | `/cgcmtweaks refill_ammo` command | Permission level 2; refills magazine and barrel ammo for all guns in target players' inventories, supports `[targets]` selection |
+| F07 | Unload | Adds an Unload key (unbound by default, in the CGC Shooter category in Controls) that unloads the held gun's magazine and optionally handles the round in the chamber (config `keyActions.unload.enabled` / `keyActions.unload.unloadRoundInChamber`, both enabled by default; CGC has no unload animation/sound, and dummy/fuel/inventory-feed guns follow CGC's existing semantics) |
+| F08 | Reduce Sensitivity | Adds a Reduce Sensitivity key (unbound by default) that scales mouse sensitivity while holding a gun, with hold/toggle modes and progressive restore while aiming (config `keyActions.reduceSensitivity.type` / `sensitivityMultiplier` / `disableWhileAiming`; the Tilt Gun key can also trigger it) |
+| F09 | Tilt Gun | Adds a Tilt Gun key (unbound by default) mapped into CGC Lua context `shouldTilting()` / `shouldSlide()`; optionally cancels/blocks sprinting and triggers sensitivity reduction (config `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`); client-side visuals only, not synced to the server |
+| F14 | Cuffed compatibility | When Cuffed is installed and restrained item use is disabled, reflectively calls its API and merges the check into the Disarm gun-blocking gate (config `general.compatibility.cuffedCompat`, enabled by default; safely degrades when absent or incompatible, logging once and tripping a circuit breaker) |
 | F32 | Reload interrupts shooting | Allows starting a reload while shooting or during the shoot cooldown (config `gameplay.handling.reloadInterruptsShooting`, enabled by default) |
 | F33 | Fire select interrupts shooting | Allows switching fire mode while shooting (config `gameplay.handling.fireSelectInterruptsShooting`, enabled by default) |
 | F35 | Disable guns underwater | Disables shooting while the shooter's eyes are underwater (config `gameplay.handling.disableUnderwater`, disabled by default) |
@@ -114,6 +131,15 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `audioAndVisuals.audio.suppressKillSounds` | `false` | Suppress kill feedback sound |
 | `general.fixes.disableBulletCulling` | `true` | Disable frustum culling of bullet entities so bullets are always rendered |
 | `general.miscellaneous.dynamicAttachmentSlots` | `false` | Hide attachment category slot buttons not allowed by the held gun in the refit screen |
+| `keyActions.unload.enabled` | `true` | Allow unloading the held gun with the unload key |
+| `keyActions.unload.unloadRoundInChamber` | `true` | Also clear the round in the chamber when unloading (refundable feed types attempt to return it) |
+| `keyActions.reduceSensitivity.type` | `HOLD` | Trigger mode of the reduce sensitivity key (`HOLD` / `TOGGLE`) |
+| `keyActions.reduceSensitivity.sensitivityMultiplier` | `0.5` | Mouse sensitivity multiplier while reducing sensitivity (0.0–1.0) |
+| `keyActions.reduceSensitivity.disableWhileAiming` | `false` | Restore sensitivity progressively along with aiming progress |
+| `keyActions.tiltGun.type` | `HOLD` | Trigger mode of the tilt gun key (`HOLD` / `TOGGLE`) |
+| `keyActions.tiltGun.cancelSprint` | `true` | Cancel and block sprinting while tilting the gun |
+| `keyActions.tiltGun.reduceSensitivity` | `true` | Also reduce sensitivity while tilting the gun |
+| `general.compatibility.cuffedCompat` | `true` | Block gun handling while restrained by Cuffed and item use is disabled (degrades automatically when absent/incompatible) |
 
 ## Status effects
 

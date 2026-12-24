@@ -5,7 +5,7 @@
 
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/visual-handling`
-- **开发状态**：已实现 F53（换弹时停止瞄准）、F54（拉栓时停止瞄准）、F57（取消检视，修复待重测）；已处理修复类 F21（CGC 已内置，无需迁移）、F22（禁用子弹剔除，已验证通过并归档）、F23（不适用）；已实现音频类 F48–F52（混为单声道、广播第一人称枪声、强制第一人称射击音、强制默认命中/击杀音效、抑制命中/爆头/击杀音效，均待游戏内测试）；已实现杂项 F26（动态配件槽）与视觉 F56（更平滑的爬行动画，均待游戏内测试）；F27（RPS 显示）核对为阻塞（CGC `core1.20.1` 无枪械基础信息 / 属性面板与 RPM 显示文本，不新增配置与代码）；F58（隐藏命中标记）按文档说明未调研、未实现
+- **开发状态**：已实现 F53（换弹时停止瞄准）、F54（拉栓时停止瞄准）、F57（取消检视，修复待重测）；已处理修复类 F21（CGC 已内置，无需迁移）、F22（禁用子弹剔除，已验证通过并归档）、F23（不适用）；已实现音频类 F48–F52（混为单声道、广播第一人称枪声、强制第一人称射击音、强制默认命中/击杀音效、抑制命中/爆头/击杀音效，均待游戏内测试）；已实现杂项 F26（动态配件槽）与视觉 F56（更平滑的爬行动画，均待游戏内测试）；F27（RPS 显示）核对为阻塞（CGC `core1.20.1` 无枪械基础信息 / 属性面板与 RPM 显示文本，不新增配置与代码）；已实现按键动作 F07（卸弹）、F08（降低灵敏度）、F09（倾斜枪械）与兼容 F14（Cuffed 可选兼容，已并入 Disarm 门控），均待游戏内测试；F58（隐藏命中标记）按文档说明未调研、未实现
 - **PR / 推送进度**：未推送、未创建 PR
 
 ## 处理记录
@@ -24,6 +24,7 @@
 | 本轮文档提交 | F21 / F22 / F23 文档与状态核对 | F21 核对结论为 CGC 已内置（`GunDataAccessor#canInstallAttachment` 已校验槽位类型；提示框可用枪械列表/工作台筛选/JEI 在 CGC 无实现），不新增代码与配置；F23 核对结论为不适用（`GunSmithTableScreen` 与 `GunSmithTableMenu` 均为空占位，工作台已拆到单独模组，无 `selectedRecipeList`/`mouseScrolled`）；更新 `TODO.md`、`docs/todo/fix-*.md`、`TESTING.md`、Wiki |
 | `696cac2 feat: dynamic attachment slots and smoother crawl animation (F26, F56)` | F26 动态配件槽、F56 更平滑的爬行动画 | F26：`TweaksConfig` 新增 `general.miscellaneous.dynamicAttachmentSlots`（默认 `false`），新增客户端 `GunRefitScreenMixin` 在 `_addAttachmentCategoryButtons` 返回后移除 `isCategoryEnabled=false` 的 `AttachmentCategorySlot` 按钮并登记 Mixin 配置，保留原有槽位坐标占位；F56：新增 `audioAndVisuals.visuals.smootherCrawlAnimation`（默认 `true`），新增客户端 `PlayerRendererMixin` 复用原版 `setupRotations` 平滑逻辑（`isVisuallySwimming` 恒真 + `swimAmount` 插值 Y/Z 位移）并登记 Mixin 配置 |
 | 本轮文档提交 | F26 / F27 / F56 文档、测试清单与 Wiki | 更新 `TODO.md`、`docs/todo/misc-dynamic-attachment-slots.md`、`docs/todo/misc-rps.md`、`docs/todo/visual-smoother-crawl-animation.md`、`TESTING.md`（新增 F26 / F56 测试项并注明 F27 无运行时可见行为）、本分支记录与 Wiki |
+| `56d0273 feat: key actions and Cuffed compatibility (F07, F08, F09, F14)` | F07 卸弹、F08 降低灵敏度、F09 倾斜枪械、F14 Cuffed 兼容 | F07：`TweaksConfig` 新增 `keyActions.unload.enabled` / `unloadRoundInChamber`（默认 `true`），新增 `TweaksInputKey` / `TweaksKey` / `TweaksKeyRegistry` 与 `UnloadKey`，`TweaksNetwork` 新增 C2S 消息 ID 66（`C2SMessageShooterUnload`），服务端 `UnloadManager` 复用 `IGun#unloadAmmo` 并处理膛内弹；F08：`keyActions.reduceSensitivity.type` / `sensitivityMultiplier` / `disableWhileAiming`，新增 `ReduceSensitivityKey`、`ReduceSensitivityManager` 与 `EntityTurnSensitivityMixin` 在 `Entity#turn` 叠加倍率并读取同步瞄准进度；F09：`keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`，新增 `TiltGunKey`、`GunAnimStateContextMixin`（覆盖 `shouldTilting()`，`shouldSlide()` 自动委托）与 `LocalPlayerTiltGunMixin`；F14：`general.compatibility.cuffedCompat`，新增反射可选 `CuffedManager` 并接入 `DisarmManager.getStatus`；按键经 `ForgeClientKeyMappings` 在 Forge `RegisterKeyMappingsEvent` 注册，默认不绑定；新增客户端 Mixin 已登记 refmap；未新增第三方依赖/美术/音频资源 |
 
 ## F21 / F22 / F23 核对与处理记录
 
@@ -48,6 +49,15 @@
 - **F27 RPS 显示**：核对结论为阻塞，不新增代码与配置。CGC `core1.20.1` 的枪械提示框基础信息组件 `GunBaseInfoPart` 为空实现（扩展挂点），其余提示框组件不含枪械属性面板，改装界面也无 TaCZ 的 `GunPropertyDiagrams` / `getPropertyDiagramsData`；全仓库无 RPM 显示数值、速率条与 `%rpm` 语言键，`RpmModifier` 仅参与射击数值修正。因此无可替换的射速显示目标，不新增无生效点的 `general.miscellaneous.rps` 配置；待 CGC 实现基础信息 / 属性面板后再评估。
 - **F56 更平滑的爬行动画**：实现见上表 commit `696cac2`。复用原版 `PlayerRenderer#setupRotations` 的平滑逻辑（强制过渡分支内 `isVisuallySwimming` 为真，按 `swimAmount` 插值 Y/Z 位移并扣除 Y 的 -0.4 偏移），配置 `audioAndVisuals.visuals.smootherCrawlAnimation`（默认 `true`）。CGC Prone 使用 `Pose.SWIMMING`，原版游泳同姿态，因此该功能同时平滑 CGC Prone 与原版游泳（含非枪械游泳），未按枪械限定（与上游一致，且退出趴下时姿态已切换、远程玩家无法区分 Prone 与游泳）；关闭配置恢复原版。待游戏内测试（见 `TESTING.md`）。
 
+## F07 / F08 / F09 / F14 核对与处理记录
+
+均已完成核对并实现，代码提交 `56d0273`；四份 `docs/todo/` 文档已记录结论与限制：
+
+- **F07 卸弹（Unload）**：CGC `IGun#unloadAmmo` 仅通过 `_DefaultGunInventory.retrieveAmmoFromGun` 退弹匣（背包优先、放不下掉落世界），不处理枪管子弹；没有 TaCZ 的 `LocalPlayerUnload` / `LivingEntityUnload` 按键动作与动画/音效流程。实现配置 `keyActions.unload.enabled` / `unloadRoundInChamber`（默认 `true`），新增卸弹键（默认未绑定）、C2S 请求消息（复用 `TweaksNetwork` 的 CGC 通道，ID 66）与服务端 `UnloadManager`：校验配置、主手持枪、Disarm 门控、冲刺与射手/同步冷却状态，调用 `unloadAmmo` 退弹匣；`unloadRoundInChamber=true` 时清零枪管，若供弹可返还且非虚拟备弹则将膛内弹并入弹匣再次走 `unloadAmmo` 返还，否则不返还；`false` 时保留膛内弹。限制：无卸弹动画/音效；虚拟备弹按 CGC 语义不退还且弹匣不自动清零。待游戏内测试。
+- **F08 降低灵敏度（Reduce Sensitivity）**：CGC 的 `MouseHandlerMixin#cgc$adjustSensitivity` 使用 MixinExtras `@WrapOperation` 包 `LocalPlayer.turn`，本项目不新增 MixinExtras 编译依赖，改在 vanilla `Entity#turn` 上以标准 `@ModifyVariable` 对 `LocalPlayer` 的 yaw/pitch 叠加倍率，保留 CGC 原有缩放/趴姿夹取逻辑。配置 `keyActions.reduceSensitivity.type`（`HOLD`/`TOGGLE`，默认 `HOLD`）、`sensitivityMultiplier`（0.0–1.0，默认 0.5）、`disableWhileAiming`（默认 `false`）；`ReduceSensitivityManager` 按同步瞄准进度线性恢复倍率，且 `keyActions.tiltGun.reduceSensitivity` 开启时复用 `TiltGunKey.isActive`；仅在主手持枪时生效。待游戏内测试。
+- **F09 倾斜枪械（Tilt Gun）**：CGC 无独立 `shouldSlide` 状态机与 `SyncedSlide`，倾斜由工作上下文接口 `IClientGunScriptBackCompat#shouldTilting()` 判定（`shouldSlide()` 弃用别名委托之）。通过 `GunAnimStateContextMixin` 向 `GunAnimStateContext` 添加 public `shouldTilting()`：蹲伏倾斜遵循 CGC `DisableGunTilting`，倾斜键作为独立主动触发来源且仍要求 `GunData.enableTilting`；`cancelSprint=false` 且冲刺时按键不触倾斜（对齐上游）。`LocalPlayerTiltGunMixin` + 客户端 tick 实现取消/阻止冲刺；F08 联动降低灵敏度。配置 `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`，按键默认未绑定。限制：CGC 无服务端倾斜/滑铲状态语义，不同步服务端（F47 阻塞）；自定义脚本不读取谓词则无效果。待游戏内测试。
+- **F14 Cuffed 兼容**：不引入 Cuffed 编译期/运行期依赖，`CuffedManager` 通过 `isModLoaded("cuffed")` 检测并用反射调用 `com.lazrproductions.cuffed.api.CuffedAPI$Capabilities#getRestrainableCapability(Player)`（静态方法或 Kotlin `INSTANCE` 字段）与能力对象 `restraintsDisabledItemUse()`；首次失败记录一次 `[cgcmtweaks-debug] Cuffed compatibility disabled: ...` 并熔断降级。`DisarmManager.getStatus` 最前在配置 `general.compatibility.cuffedCompat`（默认 `true`）开启且实体为 `Player` 时检查，返回 `DisarmStatus(true, false)`，因此既有全部 Disarm 门控与 F07 卸弹均实际包含该禁用判断。限制：依赖 Cuffed API 结构名，版本不符按熔断降级；未安装 Cuffed 时无运行时可见行为。待安装 Cuffed 时游戏内测试。
+
 ## 配置接入
 
 复用 CGC `IModConfigSpecBuilder`（`core/config/TweaksConfig`）与 `ForgeTweaksConfig` 的 SERVER 配置注册。验证 `ForgeModConfigSpecBuilder` 的 `startBuild` / `finishBuild` 对应 `ForgeConfigSpec.Builder#push` / `pop`，可正常注册嵌套路径：
@@ -65,6 +75,15 @@
 - `audioAndVisuals.audio.suppressHeadshotSounds`（默认 `false`，F52）
 - `audioAndVisuals.audio.suppressHitSounds`（默认 `false`，F52）
 - `audioAndVisuals.audio.suppressKillSounds`（默认 `false`，F52）
+- `keyActions.unload.enabled`（默认 `true`，F07）
+- `keyActions.unload.unloadRoundInChamber`（默认 `true`，F07）
+- `keyActions.reduceSensitivity.type`（`HOLD`/`TOGGLE`，默认 `HOLD`，F08）
+- `keyActions.reduceSensitivity.sensitivityMultiplier`（0.0–1.0，默认 `0.5`，F08）
+- `keyActions.reduceSensitivity.disableWhileAiming`（默认 `false`，F08）
+- `keyActions.tiltGun.type`（`HOLD`/`TOGGLE`，默认 `HOLD`，F09）
+- `keyActions.tiltGun.cancelSprint`（默认 `true`，F09）
+- `keyActions.tiltGun.reduceSensitivity`（默认 `true`，F09）
+- `general.compatibility.cuffedCompat`（默认 `true`，F14）
 
 ## 待测试项与测试状态
 
@@ -78,8 +97,10 @@
 - [x] F22 禁用子弹剔除游戏内测试通过（已归档）
 - [x] `./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 编译与重混淆通过（JDK 17，F48–F52 `de10211`；core 无平台 import，未新增美术/音频资源）
 - [x] `./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 编译与重混淆通过（JDK 17，F26/F56 `696cac2`；core 无平台 import，未新增美术/音频资源，新增 Mixin 已登记且 refmap 已生成原版方法映射）
+- [x] `./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 编译与重混淆通过（JDK 17，F07/F08/F09/F14 `56d0273`；core 无平台 import，未新增美术/音频资源/第三方依赖，新增 Mixin 已登记且 refmap 已生成 `Entity#turn` 与 `LocalPlayer#canStartSprinting` 原版映射）
 - [ ] F48–F52 待游戏内测试（未做运行时验证）
 - [ ] F26、F56 待游戏内测试（未做运行时验证）
+- [ ] F07、F08、F09、F14 待游戏内测试（未做运行时验证；F14 未安装 Cuffed 时无运行时可见行为）
 
 ### 已通过归档（来自根 `TESTING.md`）
 
@@ -91,7 +112,7 @@
 
 ### 待游戏内测试
 
-待测试项已写入根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`：F57 第三项待测，本轮新增 F48–F52 待测项（F49、F50 需至少 2 名玩家且双方均安装本模组；F48 修改配置后需重启或 F3+T 重载音频），以及 F26、F56 待测项（F27 无运行时可见行为，无测试项）。
+待测试项已写入根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`：F57 第三项待测，F48–F52 待测项（F49、F50 需至少 2 名玩家且双方均安装本模组；F48 修改配置后需重启或 F3+T 重载音频），F26、F56 待测项（F27 无运行时可见行为，无测试项），以及本轮新增 F07–F09 与 F14 待测项（F07/F08/F09 按键默认未绑定，需先在控制设置的 CGC 射手分类中绑定；F14 未安装 Cuffed 时无运行时可见行为，安装 Cuffed 后验证束缚禁枪与熔断降级）。
 
 ## 已知限制 / 未完成项
 
@@ -112,6 +133,10 @@
 - **F26 布局与范围**：只在改装界面隐藏不允许类别的槽位按钮，原有槽位坐标占位保留（隐藏处留空），以保持与 `_addInventoryAttachmentButtons` 的 `ordinal` 对齐；未重排按钮、未修改背包配件列表与配件兼容判定。`AttachmentCategory.NONE` 仍由 CGC 自身跳过；若枪械全部类别均不允许，则不会显示任何类别槽位按钮。
 - **F27 阻塞**：CGC `core1.20.1` 未实现枪械基础信息 / 属性面板与 RPM 显示数值、速率条、`%rpm` 提示文本，未新增 `general.miscellaneous.rps` 配置与代码；若后续 CGC 实现 `GunBaseInfoPart` / 属性面板，需要按展示层结构和单位换算再迁移。
 - **F56 作用范围**：作用于所有 `PlayerRenderer#setupRotations` 的游泳 / 趴下姿态过渡（CGC Prone 与原版游泳均受影响，含非枪械游泳），不是仅限持枪或 Prone；关闭 `audioAndVisuals.visuals.smootherCrawlAnimation` 后恢复原版。仅平滑位移植，不改变旋转、瞄准姿态与判定逻辑。
+- **F07 限制**：CGC 无卸弹按键动作类与卸弹动画/音效，本实现按下后立即请求并退弹，无动画与音效；虚拟备弹按 CGC `retrieveAmmoFromGun` 语义不退还且弹匣不自动清零；燃料/背包直读供弹不返还子弹；需要客户端与服务端均安装本模组；按键默认未绑定。
+- **F08 限制**：通过 `Entity#turn` 的 `@ModifyVariable` 叠加在 CGC `MouseHandlerMixin` 之后（不改写 CGC MixinExtras 代码）；仅在主手持枪时生效；按键默认未绑定；配置位于服务端配置，修改后需重启/重进世界。
+- **F09 限制**：CGC 无服务端倾斜/滑铲状态语义与同步消息，倾斜按键仅影响客户端 Lua 上下文与动画视觉（不参与服务端判定）；`DisableGunTilting=true` 仅禁用蹲伏倾斜，倾斜键仍可主动触发（仍受 `GunData.enableTilting` 限制）；`cancelSprint=false` 且冲刺时按键不触倾斜（对齐上游）；自定义脚本不读取 `shouldTilting()`/`shouldSlide()` 则无倾斜动画；按键默认未绑定。
+- **F14 限制**：Cuffed 兼容通过反射访问 `com.lazrproductions.cuffed.api.CuffedAPI$Capabilities#getRestrainableCapability` 与 `restraintsDisabledItemUse()`，不新增编译依赖；Cuffed 未安装时无运行时可见行为；类/方法不符或调用异常时首次记录 `[cgcmtweaks-debug] Cuffed compatibility disabled: ...` 并永久熔断降级，不会重试或崩溃。
 
 ## 后续更新要求
 
@@ -124,3 +149,4 @@
 - 2026-12-24：处理修复类 F21/F22/F23：F22 实现（`9fdbe4b`，`general.fixes.disableBulletCulling` + `GunProjectileRendererMixin`）；F21 核对为 CGC 已内置、F23 核对为不适用，均不新增代码；更新 TODO、todo 文档、TESTING、分支记录与 Wiki。
 - 2026-12-24：实现音频类 F48–F52（`de10211`）：F48 单声道混音、F49 第一人称声音广播（复用 CGC 网络通道，消息 ID 64/65）、F50 强制 1P 射击音、F51 强制默认命中/击杀音、F52 抑制反馈音；归档用户已通过的 F53/F54/F57 前两项/F22 测试项到本记录，新增 F48–F52 待测项；更新 TODO、五份 `docs/todo/audio-*.md`、分支记录与 Wiki（`0.0.0`.11）。未做运行时验证。
 - 2026-12-24：实现 F26 动态配件槽与 F56 更平滑的爬行动画（`696cac2`）：F26 新增 `general.miscellaneous.dynamicAttachmentSlots` 与 `GunRefitScreenMixin`（移除不允许类别的 `AttachmentCategorySlot` 并保留槽位占位）；F56 新增 `audioAndVisuals.visuals.smootherCrawlAnimation` 与 `PlayerRendererMixin`（复用原版 `setupRotations` 按 `swimAmount` 平滑游泳 / 趴下位移植，作用于所有玩家）；F27 核对为阻塞（CGC 无枪械基础信息 / 属性面板与 RPM 显示文本，不新增配置与代码）；更新 TODO、三份 `docs/todo/misc-*.md` / `visual-smoother-crawl-animation.md`、`TESTING.md`（新增 F26 / F56 待测项，注明 F27 无运行时可见行为）、分支记录与 Wiki（`0.0.0`.12）。未做运行时验证。
+- 2026-12-24：实现按键动作 F07–F09 与 Cuffed 兼容 F14（`56d0273`）：F07 新增 `keyActions.unload.*`、卸弹键、C2S 消息 ID 66 与服务端 `UnloadManager`（复用 `unloadAmmo` 并处理膛内弹，无动画/音效）；F08 新增 `keyActions.reduceSensitivity.*`、`ReduceSensitivityKey`、`ReduceSensitivityManager` 与 `EntityTurnSensitivityMixin`（`Entity#turn` 叠加倍率，读取同步瞄准进度）；F09 新增 `keyActions.tiltGun.*`、`TiltGunKey`、`GunAnimStateContextMixin` 与 `LocalPlayerTiltGunMixin`（映射 `shouldTilting()` / `shouldSlide()`，取消冲刺与降低灵敏度）；F14 新增 `general.compatibility.cuffedCompat`、反射 `CuffedManager` 并接入 `DisarmManager.getStatus`；按键经 Forge `RegisterKeyMappingsEvent` 注册且默认未绑定；更新 TODO、四份 `docs/todo/key-*.md` / `compat-cuffed.md`、`effect-disarm.md`、`TESTING.md`（新增 F07–F09/F14 待测项并注明 F14 未安装 Cuffed 无运行时可见行为）、分支记录与 Wiki（`0.0.0`.13）。未做运行时验证。

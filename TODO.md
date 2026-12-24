@@ -34,9 +34,9 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F07 | [卸弹（Unload）](docs/todo/key-unload.md) | ⚠️ 待办 | 按键卸出弹匣 / 枪膛子弹（部分可接入） |
-| F08 | [降低灵敏度（Reduce Sensitivity）](docs/todo/key-reduce-sensitivity.md) | ⚠️ 待办 | 按住 / 切换降低鼠标灵敏度，可选瞄准时禁用 |
-| F09 | [倾斜枪械（Tilt Gun）](docs/todo/key-tilt-gun.md) | ⚠️ 待办 | 按键倾斜枪械，可选取消冲刺与降低灵敏度（部分可接入） |
+| F07 | [卸弹（Unload）](docs/todo/key-unload.md) | ✅ 已完成 | 配置 `keyActions.unload.enabled` / `unloadRoundInChamber`（默认开启），新增卸弹按键（默认未绑定），客户端 C2S 请求 + 服务端复用 CGC `IGun#unloadAmmo` 退弹并处理膛内弹（无卸弹动画/音效） |
+| F08 | [降低灵敏度（Reduce Sensitivity）](docs/todo/key-reduce-sensitivity.md) | ✅ 已完成 | 配置 `keyActions.reduceSensitivity.*`（`HOLD`/`TOGGLE`、倍率、瞄准时禁用），在 `Entity#turn` 上叠加鼠标灵敏度缩放并读取同步瞄准进度 |
+| F09 | [倾斜枪械（Tilt Gun）](docs/todo/key-tilt-gun.md) | ✅ 已完成 | 配置 `keyActions.tiltGun.*`（`HOLD`/`TOGGLE`、取消冲刺、降低灵敏度），映射到 CGC Lua 上下文 `shouldTilting()`（`shouldSlide()` 委托）；无服务端倾斜状态同步 |
 
 ## 模组兼容
 
@@ -46,7 +46,7 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F11 | [FirstAid 兼容](docs/todo/compat-firstaid.md) | ❌ 阻塞 | 按身体部位伤害 / 护甲与枪械伤害联动 |
 | F12 | [Legendary Survival Overhaul 兼容](docs/todo/compat-lso.md) | ❌ 阻塞 | 水分、体温等生存状态与枪械操作联动 |
 | F13 | [Apothic Attributes 兼容](docs/todo/compat-apothic-attributes.md) | ❌ 阻塞 | 将枪械属性接入 Apothic Attributes |
-| F14 | [Cuffed 兼容](docs/todo/compat-cuffed.md) | ⚠️ 待办 | 被铐住时禁用枪械（需配合 Disarm 实现） |
+| F14 | [Cuffed 兼容](docs/todo/compat-cuffed.md) | ✅ 已完成 | 配置 `general.compatibility.cuffedCompat`（默认开启），反射可选调用 Cuffed API 并入 `DisarmManager.getStatus` 禁枪判定；未安装或版本不符时降级熔断 |
 | F15 | [Valkyrien Skies 兼容](docs/todo/compat-valkyrien-skies.md) | ❌ 阻塞 | 载具世界内射线 / 物理坐标处理 |
 | F16 | [Sable / Create Aeronautics 兼容](docs/todo/compat-sable.md) | ❌ 阻塞 | 子世界射线、爆炸与物理兼容 |
 | F17 | [Immersive Vehicles (MTS) 兼容](docs/todo/compat-mts.md) | ❌ 阻塞 | 枪击载具部件时的伤害修正 |
