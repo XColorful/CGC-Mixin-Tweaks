@@ -22,8 +22,6 @@ public final class TiltGunKey extends TweaksKey {
         private static final TiltGunKey INSTANCE = new TiltGunKey();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static TiltGunKey get() {
         return Holder.INSTANCE;
     }
@@ -32,15 +30,11 @@ public final class TiltGunKey extends TweaksKey {
         super(TweaksInputKey.TILT_GUN);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected boolean isToggleMode() {
         return TweaksConfig.tiltGunType().isToggle();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected void tick(LocalPlayer player) {
         if (!TweaksConfig.tiltGunCancelSprint()) return;
@@ -49,8 +43,6 @@ public final class TiltGunKey extends TweaksKey {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isActive(@Nullable LocalPlayer player) {
         if (player == null || !this.isKeyActive()) return false;
         ItemStack gunItem = player.getMainHandItem();

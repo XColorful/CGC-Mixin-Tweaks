@@ -21,8 +21,6 @@ import java.util.function.Consumer;
 public record S2CMessageBroadcastSound(int entityId, ResourceLocation soundLocation, float volume, float pitch, int distance)
         implements IMessage<S2CMessageBroadcastSound> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.entityId);
@@ -32,8 +30,6 @@ public record S2CMessageBroadcastSound(int entityId, ResourceLocation soundLocat
         buffer.writeInt(this.distance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageBroadcastSound decode(FriendlyByteBuf buffer) {
         int entityId = buffer.readVarInt();
         ResourceLocation soundLocation = NetworkUtils.readResourceLocation(buffer);
@@ -43,8 +39,6 @@ public record S2CMessageBroadcastSound(int entityId, ResourceLocation soundLocat
         return new S2CMessageBroadcastSound(entityId, soundLocation, volume, pitch, distance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() != MessageDirection.SERVER_TO_CLIENT) return;

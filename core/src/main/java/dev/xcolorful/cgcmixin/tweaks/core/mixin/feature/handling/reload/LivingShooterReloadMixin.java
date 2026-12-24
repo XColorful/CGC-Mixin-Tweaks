@@ -15,8 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @PureAiGenerated
 @Mixin(value = LivingShooterReload.class, remap = false)
 public abstract class LivingShooterReloadMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "reload", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/core/entity/shooter/LivingShooterShoot;getShootCooldown()J"))
     private long cgcmtweaks$reload$reloadInterruptsShooting$shootCooldown(LivingShooterShoot shoot) {
@@ -24,8 +22,6 @@ public abstract class LivingShooterReloadMixin {
         return shoot.getShootCooldown();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "reload", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD,
             target = "Ldev/xcolorful/customgun/core/api/entity/ShooterProperty;lastShootTimestamp:J"))
     private long cgcmtweaks$reload$reloadInterruptsShooting$lastShootTimestamp(ShooterProperty shooterProperty) {

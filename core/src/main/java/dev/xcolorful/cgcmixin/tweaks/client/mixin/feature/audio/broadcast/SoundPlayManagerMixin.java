@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @PureAiGenerated
 @Mixin(value = SoundPlayManager.class, remap = false)
 public abstract class SoundPlayManagerMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "playClientSound", at = @At("RETURN"))
     private void cgcmtweaks$playClientSound$broadcastFirstPersonGunSound(
             ResourceLocation soundLocation, float volume, float pitch,
@@ -43,8 +41,6 @@ public abstract class SoundPlayManagerMixin {
         cgcmtweaks$broadcast(soundLocation, volume, pitch, soundDistance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "playShootSound", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/sound/SoundPlayManager;playClientSound(Lnet/minecraft/resources/ResourceLocation;FFLnet/minecraft/world/entity/Entity;ZFZIZ)Ldev/xcolorful/customgun/client/sound/ResourceSoundInstance;"))
     private ResourceSoundInstance cgcmtweaks$playShootSound$broadcastDryFire(
@@ -72,8 +68,6 @@ public abstract class SoundPlayManagerMixin {
         return instance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void cgcmtweaks$broadcast(ResourceLocation soundLocation, float volume, float pitch, float soundDistance) {
         int distance = (int) soundDistance;
         if (distance <= 0) return;

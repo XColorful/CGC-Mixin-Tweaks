@@ -12,8 +12,6 @@ public enum KeyActionType {
     HOLD,
     TOGGLE;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isToggle() {
         return this == TOGGLE;
     }

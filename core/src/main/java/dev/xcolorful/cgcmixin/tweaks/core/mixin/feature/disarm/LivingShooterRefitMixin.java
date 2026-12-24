@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = LivingShooterRefit.class, remap = false)
 public abstract class LivingShooterRefitMixin {
     @Inject(method = "isIllegalRefitState", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private static void cgcmtweaks$isIllegalRefitState$disarm(LivingEntity livingShooter, CallbackInfoReturnable<Boolean> cir) {
         if (DisarmManager.shouldDisarm(livingShooter)) cir.setReturnValue(true);
     }

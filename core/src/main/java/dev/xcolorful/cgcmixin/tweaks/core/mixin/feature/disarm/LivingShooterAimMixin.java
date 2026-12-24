@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LivingShooterAim.class, remap = false)
 public abstract class LivingShooterAimMixin {
     @Inject(method = "aim", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$aim$disarm(boolean isAiming, CallbackInfo ci) {
         if (DisarmManager.shouldDisarm(((LivingShooterAspectAccessor) this).cgcmtweaks$getLivingShooter())) ci.cancel();
     }

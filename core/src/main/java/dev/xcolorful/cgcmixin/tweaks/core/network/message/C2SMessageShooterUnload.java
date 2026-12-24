@@ -20,20 +20,14 @@ import java.util.function.Consumer;
 @NeedHumanReview
 @PureAiGenerated
 public record C2SMessageShooterUnload() implements IMessage<C2SMessageShooterUnload> {
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageShooterUnload decode(FriendlyByteBuf buffer) {
         return new C2SMessageShooterUnload();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() != MessageDirection.CLIENT_TO_SERVER) return;

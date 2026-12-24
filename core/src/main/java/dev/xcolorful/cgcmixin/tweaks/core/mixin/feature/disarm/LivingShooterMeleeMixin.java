@@ -16,14 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LivingShooterMelee.class, remap = false)
 public abstract class LivingShooterMeleeMixin {
     @Inject(method = "prepareMelee", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$prepareMelee$disarm(CallbackInfo ci) {
         if (DisarmManager.shouldDisarm(((LivingShooterAspectAccessor) this).cgcmtweaks$getLivingShooter())) ci.cancel();
     }
     @Inject(method = "scheduleTickMelee", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$scheduleTickMelee$disarm(CallbackInfo ci) {
         if (DisarmManager.shouldDisarm(((LivingShooterAspectAccessor) this).cgcmtweaks$getLivingShooter())) ci.cancel();
     }

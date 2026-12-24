@@ -18,8 +18,6 @@ public final class GunSoundMonoMixer {
     private GunSoundMonoMixer() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldConvertPath(ResourceLocation soundPath) {
         if (soundPath == null) return false;
         String path = soundPath.getPath();
@@ -27,8 +25,6 @@ public final class GunSoundMonoMixer {
                 || path.startsWith(AssetsFolderName.MOD_SOUNDS_OLD1 + "/");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldMixToMono(AudioFormat format) {
         if (format == null) return false;
         if (format.getChannels() != 2) return false;
@@ -36,8 +32,6 @@ public final class GunSoundMonoMixer {
         return sampleSizeInBits == 16 || sampleSizeInBits == 8;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AudioFormat monoFormat(AudioFormat stereoFormat) {
         int channels = stereoFormat.getChannels();
         return new AudioFormat(
@@ -55,8 +49,6 @@ public final class GunSoundMonoMixer {
     /**
      * 左右声道求平均，不修改传入的源缓冲
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static ByteBuffer mixToMono(ByteBuffer stereoData, AudioFormat format) {
         ByteBuffer source = stereoData.duplicate();
         source.order(format.isBigEndian() ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN);

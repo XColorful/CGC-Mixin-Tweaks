@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @PureAiGenerated
 @Mixin(value = LivingShooterRefit.class, remap = false)
 public abstract class LivingShooterRefitAdventureMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "isIllegalRefitState", at = @At("HEAD"), cancellable = true)
     private static void cgcmtweaks$isIllegalRefitState$disableRefitOnAdventure(LivingEntity livingShooter, CallbackInfoReturnable<Boolean> cir) {
         if (TweaksConfig.disableRefitOnAdventure()

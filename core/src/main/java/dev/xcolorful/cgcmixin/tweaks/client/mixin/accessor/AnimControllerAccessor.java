@@ -13,8 +13,6 @@ import java.util.ArrayList;
 @PureAiGenerated
 @Mixin(value = AnimController.class, remap = false)
 public interface AnimControllerAccessor {
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("currentRunners")
     ArrayList<ObjectAnimationRunner> cgcmtweaks$getCurrentRunners();
 }

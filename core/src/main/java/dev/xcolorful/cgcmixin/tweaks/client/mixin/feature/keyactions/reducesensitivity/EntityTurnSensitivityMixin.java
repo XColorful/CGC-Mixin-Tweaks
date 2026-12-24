@@ -16,16 +16,12 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @PureAiGenerated
 @Mixin(Entity.class)
 public abstract class EntityTurnSensitivityMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyVariable(method = "turn", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private double cgcmtweaks$turn$yawReducedSensitivity(double yaw) {
         if (!((Object) this instanceof LocalPlayer player)) return yaw;
         return yaw * ReduceSensitivityManager.getSensitivityMultiplier(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyVariable(method = "turn", at = @At("HEAD"), argsOnly = true, ordinal = 1)
     private double cgcmtweaks$turn$pitchReducedSensitivity(double pitch) {
         if (!((Object) this instanceof LocalPlayer player)) return pitch;

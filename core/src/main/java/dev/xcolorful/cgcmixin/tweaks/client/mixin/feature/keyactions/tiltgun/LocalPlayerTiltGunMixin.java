@@ -17,8 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @PureAiGenerated
 @Mixin(LocalPlayer.class)
 public abstract class LocalPlayerTiltGunMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "canStartSprinting", at = @At("RETURN"), cancellable = true)
     private void cgcmtweaks$canStartSprinting$tiltGun(CallbackInfoReturnable<Boolean> cir) {
         if (!TweaksConfig.tiltGunCancelSprint()) return;

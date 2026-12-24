@@ -16,15 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterBolt.class, remap = false)
 public abstract class LocalShooterBoltMixin {
     @Inject(method = "bolt", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$bolt$disarm(CallbackInfo ci) {
         LocalPlayer player = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooter();
         if (DisarmManager.shouldDisarm(player)) ci.cancel();
     }
     @Inject(method = "tickAutoBolt", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$tickAutoBolt$disarm(CallbackInfo ci) {
         LocalPlayer player = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooter();
         if (DisarmManager.shouldDisarm(player)) ci.cancel();

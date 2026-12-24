@@ -11,8 +11,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @PureAiGenerated
 @Mixin(value = NetworkHandler.class, remap = false)
 public interface NetworkHandlerAccessor {
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("adapter")
     INetworkAdapter cgcmtweaks$getAdapter();
 }

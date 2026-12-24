@@ -13,8 +13,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @PureAiGenerated
 @Mixin(value = _S2CMessageResourceSound.class, remap = false)
 public abstract class S2CMessageResourceSoundMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "playSound", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/api/sound/gun/GunSoundType;fromString(Ljava/lang/String;)Ldev/xcolorful/customgun/client/api/sound/gun/GunSoundType;"))
     private static GunSoundType cgcmtweaks$playSound$forceFirstPersonShootingSound(String soundName) {

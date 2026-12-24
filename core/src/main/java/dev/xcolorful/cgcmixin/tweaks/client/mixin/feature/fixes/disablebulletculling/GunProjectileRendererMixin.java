@@ -15,8 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @PureAiGenerated
 @Mixin(value = GunProjectileRenderer.class, remap = false)
 public abstract class GunProjectileRendererMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
     private void cgcmtweaks$shouldRender$disableBulletCulling(GunProjectile gunProjectile,
                                                               Frustum frustum,

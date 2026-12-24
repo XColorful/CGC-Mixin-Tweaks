@@ -24,8 +24,6 @@ import java.util.function.Consumer;
 public record C2SMessageBroadcastSound(ResourceLocation soundLocation, float volume, float pitch, int distance)
         implements IMessage<C2SMessageBroadcastSound> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         NetworkUtils.writeResourceLocation(buffer, this.soundLocation);
@@ -34,8 +32,6 @@ public record C2SMessageBroadcastSound(ResourceLocation soundLocation, float vol
         buffer.writeInt(this.distance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageBroadcastSound decode(FriendlyByteBuf buffer) {
         ResourceLocation soundLocation = NetworkUtils.readResourceLocation(buffer);
         float volume = buffer.readFloat();
@@ -44,8 +40,6 @@ public record C2SMessageBroadcastSound(ResourceLocation soundLocation, float vol
         return new C2SMessageBroadcastSound(soundLocation, volume, pitch, distance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() != MessageDirection.CLIENT_TO_SERVER) return;

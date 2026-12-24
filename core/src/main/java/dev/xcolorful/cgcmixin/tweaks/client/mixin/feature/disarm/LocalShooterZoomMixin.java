@@ -16,15 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LocalShooterZoom.class, remap = false)
 public abstract class LocalShooterZoomMixin {
     @Inject(method = "zoom", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$zoom$disarm(int offset, boolean cycle, CallbackInfo ci) {
         LocalPlayer player = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooter();
         if (DisarmManager.shouldDisarm(player)) ci.cancel();
     }
     @Inject(method = "zeroing", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$zeroing$disarm(int offset, CallbackInfo ci) {
         LocalPlayer player = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooter();
         if (DisarmManager.shouldDisarm(player)) ci.cancel();

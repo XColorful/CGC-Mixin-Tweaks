@@ -23,8 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LocalShooterAimMixin {
     private static final long CGC_MT_RELOAD_EARLY_RESTORE_MS = 500L;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyVariable(method = "aim", at = @At("HEAD"), argsOnly = true)
     private boolean cgcmtweaks$aim$stopAimingWhileAction(boolean isAiming) {
         if (isAiming && this.cgcmtweaks$isActionBlockingAim()) {
@@ -33,8 +31,6 @@ public abstract class LocalShooterAimMixin {
         return isAiming;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tickAimingProgress", at = @At("HEAD"))
     private void cgcmtweaks$tickAimingProgress$stopAimingWhileAction(CallbackInfo ci) {
         if (!this.cgcmtweaks$isActionBlockingAim()) return;
@@ -44,8 +40,6 @@ public abstract class LocalShooterAimMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyVariable(method = "_aimProgressCalculate", at = @At("HEAD"), argsOnly = true)
     private boolean cgcmtweaks$_aimProgressCalculate$stopAimingWhileAction(boolean isAiming) {
         if (isAiming && this.cgcmtweaks$isActionBlockingAim()) {
@@ -54,15 +48,11 @@ public abstract class LocalShooterAimMixin {
         return isAiming;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean cgcmtweaks$isActionBlockingAim() {
         return (TweaksConfig.stopAimingWhileReloading() && this.cgcmtweaks$isReloadingBlockingAim())
                 || (TweaksConfig.stopAimingWhileBolting() && this.cgcmtweaks$isBoltingBlockingAim());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean cgcmtweaks$isBoltingBlockingAim() {
         LocalShooterProperty property = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooterProperty();
         if (property.isBolting) return true;
@@ -70,8 +60,6 @@ public abstract class LocalShooterAimMixin {
         return ILivingShooterGetter.cgc$fromLivingEntity(player).cgc$getSynIsBolting();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean cgcmtweaks$isReloadingBlockingAim() {
         LocalPlayer player = ((LocalShooterAspectAccessor) this).cgcmtweaks$getLocalShooter();
         ReloadState reloadState = ILivingShooterGetter.cgc$fromLivingEntity(player).cgc$getSynReloadState();

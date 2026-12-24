@@ -14,8 +14,6 @@ public final class SoundBroadcastGuard {
     private SoundBroadcastGuard() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void runSuppressed(Runnable action) {
         enter();
         try {
@@ -25,22 +23,16 @@ public final class SoundBroadcastGuard {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void enter() {
         DEPTH.set(DEPTH.get() + 1);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void exit() {
         int depth = DEPTH.get() - 1;
         if (depth <= 0) DEPTH.remove();
         else DEPTH.set(depth);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSuppressed() {
         return DEPTH.get() > 0;
     }

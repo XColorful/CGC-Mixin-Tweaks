@@ -16,8 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LivingShooterSwitchFireMode.class, remap = false)
 public abstract class LivingShooterSwitchFireModeMixin {
     @Inject(method = "switchFireMode", at = @At("HEAD"), cancellable = true)
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$switchFireMode$disarm(CallbackInfo ci) {
         if (DisarmManager.shouldDisarm(((LivingShooterAspectAccessor) this).cgcmtweaks$getLivingShooter())) ci.cancel();
     }

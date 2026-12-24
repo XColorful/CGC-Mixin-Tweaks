@@ -38,8 +38,6 @@ public abstract class LocalShooterInspectMixin {
     @Unique
     private long cgcmtweaks$lastInspectGameTime = -1L;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_doInspect", at = @At("HEAD"), cancellable = true)
     private void cgcmtweaks$_doInspect$cancelInspection(IGun iGun, ItemStack gunItem, CallbackInfo ci) {
         if (!TweaksConfig.cancelInspection()) return;
@@ -71,8 +69,6 @@ public abstract class LocalShooterInspectMixin {
         ci.cancel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private static boolean cgcmtweaks$isInspectAnimationInactive(LuaAnimStateMachine<GunAnimStateContext> animStateMachine) {
         boolean foundInspectRunner = false;
@@ -92,8 +88,6 @@ public abstract class LocalShooterInspectMixin {
         return foundInspectRunner;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private static void cgcmtweaks$stopInspectAnimations(LuaAnimStateMachine<GunAnimStateContext> animStateMachine) {
         AnimController animController = animStateMachine.getAnimationController();
@@ -107,8 +101,6 @@ public abstract class LocalShooterInspectMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private static boolean cgcmtweaks$isInspectAnimation(ObjectAnimationRunner runner) {
         return runner != null && runner.getAnimation().name.startsWith(CGC_MT_INSPECT_ANIMATION_PREFIX);

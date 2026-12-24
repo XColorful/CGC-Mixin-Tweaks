@@ -33,8 +33,6 @@ public final class CuffedManager {
     private CuffedManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isItemUseDisabled(Player player) {
         if (player == null) return false;
         if (!initialize()) return false;
@@ -54,8 +52,6 @@ public final class CuffedManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean initialize() {
         if (initialized) return available;
         synchronized (CuffedManager.class) {
@@ -91,8 +87,6 @@ public final class CuffedManager {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void fail(Throwable throwable) {
         if (failed) return;
         // 仅首次失败时记录，之后熔断为不可用，避免每 tick 刷屏

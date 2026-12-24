@@ -19,8 +19,6 @@ public final class ReduceSensitivityManager {
     private ReduceSensitivityManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getSensitivityMultiplier(LocalPlayer player) {
         boolean reduceActive = ReduceSensitivityKey.get().isKeyActive();
         boolean tiltActive = TweaksConfig.tiltGunReduceSensitivity() && TiltGunKey.get().isActive(player);

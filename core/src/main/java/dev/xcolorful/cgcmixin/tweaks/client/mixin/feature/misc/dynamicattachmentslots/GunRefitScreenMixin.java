@@ -25,8 +25,6 @@ public abstract class GunRefitScreenMixin extends NoBackgroundScreen {
         super(Component.empty());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_addAttachmentCategoryButtons", at = @At("RETURN"))
     private void cgcmtweaks$_addAttachmentCategoryButtons$dynamicAttachmentSlots(
             LocalPlayer localPlayer, IGun iGun, ItemStack gunItem, CallbackInfo ci) {

@@ -38,8 +38,6 @@ public abstract class SoundBufferLibraryMixin {
     @Final
     private Map<ResourceLocation, CompletableFuture<SoundBuffer>> cache;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getCompleteBuffer", at = @At("HEAD"), cancellable = true)
     private void cgcmtweaks$getCompleteBuffer$mixToMono(ResourceLocation id,
                                                         CallbackInfoReturnable<CompletableFuture<SoundBuffer>> cir) {

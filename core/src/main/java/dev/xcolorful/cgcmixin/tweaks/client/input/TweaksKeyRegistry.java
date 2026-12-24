@@ -27,8 +27,6 @@ public final class TweaksKeyRegistry {
     private TweaksKeyRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerKeyMappings(Consumer<KeyMapping> register) {
         register.accept(UnloadKey.get().getKeyMapping().get());
         register.accept(ReduceSensitivityKey.get().getKeyMapping().get());
@@ -37,18 +35,12 @@ public final class TweaksKeyRegistry {
         registered = CustomGun.getEventRegister().register(TICKER, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static final class TweaksKeyTicker implements IEventHandler {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public String getEventHandlerName() {
             return "cgcmtweaks:TweaksKeyTicker";
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void handleEvent(EventType eventType, IEvent event) {
             if (eventType != EventType.CLIENT_TICK_EVENT) {

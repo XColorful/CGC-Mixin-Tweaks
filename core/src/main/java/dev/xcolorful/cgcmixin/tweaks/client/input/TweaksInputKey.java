@@ -35,43 +35,31 @@ public enum TweaksInputKey implements ICustomInputKey {
         this.categoryLang = Component.translatable(this.registryLocation.getPath());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTagName() {
         return this.tagName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getCategoryName() {
         return this.categoryName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getRegistryName() {
         return this.registryName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ResourceLocation getRegistryLocation() {
         return this.registryLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getCategoryLang() {
         return this.categoryLang;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ICustomInputKey fromString(String name) {
         if (name == null) return null;
         for (TweaksInputKey key : values()) {

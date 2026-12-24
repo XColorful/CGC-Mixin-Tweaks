@@ -14,8 +14,6 @@ import net.minecraft.world.entity.vehicle.Boat;
 @NeedHumanReview
 @PureAiGenerated
 public final class DisarmManager {
-    @NeedHumanReview
-    @PureAiGenerated
     public static DisarmStatus getStatus(LivingEntity entity) {
         if (isCuffedRestrained(entity)) return new DisarmStatus(true, false);
         MobEffect disarm = ModStatusEffects.disarm();
@@ -24,22 +22,16 @@ public final class DisarmManager {
         return new DisarmStatus(false, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isCuffedRestrained(LivingEntity entity) {
         if (!TweaksConfig.cuffedCompat()) return false;
         if (!(entity instanceof Player player)) return false;
         return CuffedManager.isItemUseDisabled(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldDisarm(LivingEntity entity) {
         return getStatus(entity).disarmed();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isDisableWhileRowing(LivingEntity entity) {
         if (!TweaksConfig.disableWhileRowing()) return false;
         Entity controlledVehicle = entity.getControlledVehicle();

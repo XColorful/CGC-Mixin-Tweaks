@@ -30,8 +30,6 @@ public abstract class LocalHitHandlerMixin {
     private static final ResourceLocation CGC_MT_DEFAULT_KILL_SOUND =
             CustomGun.getMcRegistry().createResourceLocation("tacz:kill");
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "onProjectileHitEntityFinish", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/resource/instance/assets/GunDisplayInstance;getGunSound(Ldev/xcolorful/customgun/client/api/sound/gun/GunSoundType;)Lnet/minecraft/resources/ResourceLocation;"))
     private static ResourceLocation cgcmtweaks$hitSound$applyConfig(GunDisplayInstance gunDisplayInstance, GunSoundType gunSoundType) {
@@ -44,8 +42,6 @@ public abstract class LocalHitHandlerMixin {
         return gunDisplayInstance.getGunSound(gunSoundType);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "onProjectileKillEntity", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/resource/instance/assets/GunDisplayInstance;getGunSound(Ldev/xcolorful/customgun/client/api/sound/gun/GunSoundType;)Lnet/minecraft/resources/ResourceLocation;"))
     private static ResourceLocation cgcmtweaks$killSound$applyConfig(GunDisplayInstance gunDisplayInstance, GunSoundType gunSoundType) {
@@ -54,8 +50,6 @@ public abstract class LocalHitHandlerMixin {
         return gunDisplayInstance.getGunSound(gunSoundType);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "onProjectileHitEntityFinish", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/sound/SoundPlayManager;playGunSound(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/entity/LivingEntity;)V"))
     private static void cgcmtweaks$hitSound$suppressBroadcast(SoundPlayManager soundPlayManager,
@@ -65,8 +59,6 @@ public abstract class LocalHitHandlerMixin {
         SoundBroadcastGuard.runSuppressed(() -> soundPlayManager.playGunSound(soundLocation, localPlayer));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "onProjectileKillEntity", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/client/sound/SoundPlayManager;playGunSound(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/entity/LivingEntity;)V"))
     private static void cgcmtweaks$killSound$suppressBroadcast(SoundPlayManager soundPlayManager,

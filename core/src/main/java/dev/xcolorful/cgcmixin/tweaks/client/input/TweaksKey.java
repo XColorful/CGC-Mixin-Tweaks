@@ -31,8 +31,6 @@ public abstract class TweaksKey extends InputKey {
         super(key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected IKeyMapping createKeyMapping(IKeyMapping.Creator creator) {
         // 默认不绑定任何按键，由玩家在控制设置中自行配置以避免默认键冲突
@@ -44,55 +42,37 @@ public abstract class TweaksKey extends InputKey {
                 ClientInputCategory.SHOOTER);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getManagerName() {
         return MANAGER_NAME_PREFIX + this.getClass().getSimpleName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean registerEventHandler() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean unregisterEventHandler() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected abstract boolean isToggleMode();
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isKeyActive() {
         if (this.isToggleMode()) return this.toggled;
         return this.keyMapping.get().isDown();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected void onPress() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected void onRelease() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected void tick(LocalPlayer player) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void onClientTick(boolean gameplayFocused, @Nullable LocalPlayer player) {
         // 切换模式在离开世界或配置改回按住模式时复位；打开界面等失焦状态保留当前开关
         if (!this.isToggleMode() || player == null) {
@@ -102,22 +82,16 @@ public abstract class TweaksKey extends InputKey {
         this.tick(player);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onKeyInput(IInputKeyManager inputKeyManager, IInputKeyEvent event) {
         this.cgcmtweaks$handleInputAction(event.getAction());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onMouseInput(IInputKeyManager inputKeyManager, IMouseButtonEvent event) {
         this.cgcmtweaks$handleInputAction(event.getAction());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void cgcmtweaks$handleInputAction(int action) {
         InputAction inputAction;
         try {

@@ -13,8 +13,6 @@ import net.minecraft.world.entity.LivingEntity;
 @NeedHumanReview
 @PureAiGenerated
 public class _S2CMessageBroadcastSound {
-    @NeedHumanReview
-    @PureAiGenerated
     public static void playSound(S2CMessageBroadcastSound message) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;

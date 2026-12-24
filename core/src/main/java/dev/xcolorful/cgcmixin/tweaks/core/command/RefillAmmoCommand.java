@@ -20,8 +20,6 @@ import java.util.List;
 @NeedHumanReview
 @PureAiGenerated
 public final class RefillAmmoCommand {
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("cgcmtweaks")
                 .then(Commands.literal("refill_ammo")
@@ -32,8 +30,6 @@ public final class RefillAmmoCommand {
                 .then(TweaksDebugCommand.build()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int execute(Collection<ServerPlayer> players, CommandSourceStack source) {
         for (ServerPlayer player : players) {
             for (ItemStack stack : player.getInventory().items) {

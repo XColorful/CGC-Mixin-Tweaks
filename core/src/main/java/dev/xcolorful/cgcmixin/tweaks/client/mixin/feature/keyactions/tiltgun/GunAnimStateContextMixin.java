@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.Mixin;
 @PureAiGenerated
 @Mixin(value = GunAnimStateContext.class, remap = false)
 public abstract class GunAnimStateContextMixin {
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean shouldTilting() {
         GunAnimStateContext context = (GunAnimStateContext) (Object) this;
         // CGC 的 DisableGunTilting 仅作用于蹲伏倾斜；倾斜键是独立的主动触发来源

@@ -27,8 +27,6 @@ public final class UnloadManager {
     private UnloadManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canUnload(@Nullable Player player, @Nullable ItemStack gunItem) {
         if (!TweaksConfig.unloadEnabled()) return false;
         if (player == null || !player.isAlive() || player.isSpectator()) return false;
@@ -61,8 +59,6 @@ public final class UnloadManager {
         return hasMagazineAmmo || hasChamberAmmo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void unload(Player player, IGun iGun, ItemStack gunItem) {
         int magazineBefore = iGun.getMagAmmoCount(gunItem);
         int chamberBefore = iGun.getBarrelAmmoCount(gunItem);
@@ -95,8 +91,6 @@ public final class UnloadManager {
                 chamberBefore, iGun.getBarrelAmmoCount(gunItem));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean canRetrieveAmmo(IGun iGun, ItemStack gunItem) {
         @Nullable GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(iGun.getGunLocation(gunItem));
         if (gunIndexInstance == null) return false;

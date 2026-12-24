@@ -14,8 +14,6 @@ public final class ReduceSensitivityKey extends TweaksKey {
         private static final ReduceSensitivityKey INSTANCE = new ReduceSensitivityKey();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ReduceSensitivityKey get() {
         return Holder.INSTANCE;
     }
@@ -24,8 +22,6 @@ public final class ReduceSensitivityKey extends TweaksKey {
         super(TweaksInputKey.REDUCE_SENSITIVITY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected boolean isToggleMode() {
         return TweaksConfig.reduceSensitivityType().isToggle();

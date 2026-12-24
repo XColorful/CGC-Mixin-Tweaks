@@ -21,8 +21,6 @@ public abstract class PlayerRendererMixin {
     @Unique
     private float cgcmtweaks$swimAmount;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/AbstractClientPlayer;isVisuallySwimming()Z"))
     private boolean cgcmtweaks$setupRotations$alwaysSwimTranslate(AbstractClientPlayer player) {
@@ -31,8 +29,6 @@ public abstract class PlayerRendererMixin {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;lerp(FFF)F"))
     private float cgcmtweaks$setupRotations$captureSwimAmount(float delta, float start, float end) {
@@ -41,8 +37,6 @@ public abstract class PlayerRendererMixin {
         return Mth.lerp(delta, start, end);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ModifyArgs(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
             at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
     private void cgcmtweaks$setupRotations$smoothSwimTranslate(Args args) {

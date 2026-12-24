@@ -21,8 +21,6 @@ public final class UnloadKey extends TweaksKey {
         private static final UnloadKey INSTANCE = new UnloadKey();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static UnloadKey get() {
         return Holder.INSTANCE;
     }
@@ -31,15 +29,11 @@ public final class UnloadKey extends TweaksKey {
         super(TweaksInputKey.UNLOAD);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected boolean isToggleMode() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected void onPress() {
         LocalPlayer player = Minecraft.getInstance().player;

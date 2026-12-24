@@ -26,8 +26,6 @@ public final class TweaksNetwork {
     private TweaksNetwork() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         NetworkHandler networkHandler = NetworkHandler.get();
         if (networkHandler == null) {
