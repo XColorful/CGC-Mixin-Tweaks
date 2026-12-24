@@ -5,8 +5,8 @@
 
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/gameplay-handling`
-- **开发状态**：已完成 Gameplay Handling 中当前可接入项（F32、F33、F35、F36、F38）；F32、F33、F35、F36（前进/转向与停止拨桨）、F38 已通过游戏内手动测试；F36 后退划桨待复测；F34、F37 暂缓
-- **PR / 推送进度**：已推送 `origin/feature/gameplay-handling`；PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/2（待审查）
+- **开发状态**：已完成 Gameplay Handling 中当前可接入项（F32、F33、F35、F36、F38）；全部已通过游戏内手动测试（含 F36 后退划桨）；F34、F37 暂缓
+- **PR / 推送进度**：已合并（PR #2）
 
 ## 处理记录
 
@@ -49,6 +49,7 @@
 - [x] 开启配置后，乘坐船并拨桨（按住前进/转向键）时无法使用枪械操作（射击、换弹、瞄准、拉栓、近战、检视、改装等），双端表现一致
 - [x] 停止拨桨或仅乘船未拨桨时，枪械操作恢复可用
 - [x] 关闭配置后，划船时的枪械操作行为与 CGC 原版一致
+- [x] 开启配置后，乘坐船按住后退键（S，含后退同时转向）划船时同样无法使用枪械操作，双端表现一致（2026-12-24 新增后退判定后复测通过）
 
 #### F38 冒险模式禁用改装
 
@@ -58,9 +59,7 @@
 
 ### 待游戏内测试
 
-- [ ] F36 后退划桨（S，含后退同时转向）禁枪：`2026-12-24` 新增 `entity.zza < 0` 判定后尚未复测；见根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`。
-
-根目录 `## 堆积测试` 仍保留早期分支 `feature/status-effects-and-command` 的 F04、F06 待测试项。
+暂无。根目录 `## 堆积测试` 仍保留早期分支 `feature/status-effects-and-command` 的 F04、F06 待测试项。
 
 ## 已知限制 / 未完成项
 
@@ -70,7 +69,7 @@
 - F36 后退划桨判定读取 `LivingEntity#zza`：客户端由 `LocalPlayer#serverAiStep` 根据移动输入更新，服务端由 `ServerboundPlayerInputPacket` 写入 `ServerPlayer#zza`，需在双端实测确认后退禁枪与松键恢复。
 - F34 手动拉栓：暂缓。需新增 Bolt 按键与 `DISABLED`/`ENABLED`/`ENABLED_KEY_ONLY` 枚举配置，并联动改写射击、换弹、切枪、自动拉栓客户端状态机，改动面大且需要游戏内反复验证。
 - F37 趴下移动时禁用射击：暂缓。CGC 的 Prone 基于 `Pose.SWIMMING`/forced pose，服务端没有与上游 `input.getMoveVector()` 等价的移动输入数据，简单的客户端拦截会被服务端校验绕过，需新增同步机制。
-- 已完成功能已按上节完成游戏内手动测试；F36 后退划桨判定尚未复测。
+- 已完成功能全部完成游戏内手动测试，包括 F36 后退划桨判定。
 
 ## 后续更新要求
 
@@ -86,3 +85,4 @@
 - 2026-12-24：实现 F38 冒险模式禁用改装（`disableRefitOnAdventure`）；F34 手动拉栓与 F37 趴下移动禁用射击暂缓，原因见已知限制。
 - 2026-12-24：核对原版 `Boat#controlBoat` 确认 `getPaddleState` 不包含后退输入；F36 补充 `entity.zza < 0` 后退划桨判定，需复测后退划船禁枪（见 TESTING.md）。
 - 2026-12-24：归档用户已通过的游戏内测试项（F32、F33、F35、F36 前进/转向与停止拨桨、F38）到本分支记录，根目录 `TESTING.md` 仅保留 F36 后退划桨待复测项与堆积测试。
+- 2026-12-24：F36 后退划桨复测通过并归档；PR #2 已合并。

@@ -7,14 +7,12 @@
 
 ## 当前测试
 
-> 当前分支：`feature/gameplay-handling`（分支记录：[docs/branchs/feature/gameplay-handling.md](docs/branchs/feature/gameplay-handling.md)）。
-> 2026-12-24：F32、F33、F35、F36（前进/转向与停止拨桨）与 F38 的手动测试已通过并归档到分支记录；当前仅保留 F36 后退划桨待复测项。
+> 当前分支：`core1.20.1`（最新归档记录：[docs/branchs/feature/gameplay-handling.md](docs/branchs/feature/gameplay-handling.md)）。
+> 2026-12-24：F32、F33、F35、F36（含后退划桨）与 F38 的手动测试已全部通过并归档到分支记录；当前暂无待测试项。
 
-### F36 划船时禁用枪械
+## 当前测试
 
-配置项：`gameplay.handling.disableWhileRowing`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
-
-- [ ] 开启配置后，乘坐船按住后退键（S，含后退同时转向）划船时同样无法使用枪械操作，双端表现一致（2026-12-24 新增后退判定，需复测）
+暂无。
 
 ## 堆积测试
 
