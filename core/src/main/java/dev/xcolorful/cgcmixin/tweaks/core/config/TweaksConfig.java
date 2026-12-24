@@ -2,11 +2,13 @@ package dev.xcolorful.cgcmixin.tweaks.core.config;
 
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
+import dev.xcolorful.customgun.core.api.config.ModConfigType;
 
 /**
- * 本模组配置定义，复用 CGC 的配置构建器接口，由平台层在模组构造阶段注册
+ * 本模组配置定义，复用 CGC 的配置构建器接口，由 core 模组初始化阶段注册（Forge 会把 SERVER 配置同步到客户端）
  */
 @NeedHumanReview
 @PureAiGenerated
@@ -42,9 +44,8 @@ public final class TweaksConfig {
     private TweaksConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static void init(IModConfigSpecBuilder builder) {
+    public static void init() {
+        IModConfigSpecBuilder builder = CustomGun.getModConfigSpecBuilder();
         builder.startBuild("gameplay");
         builder.startBuild("handling");
 
@@ -174,169 +175,116 @@ public final class TweaksConfig {
 
         builder.finishBuild();
         builder.finishBuild();
+        builder.buildAndRegister(ModConfigType.SERVER);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean reloadInterruptsShooting() {
         return RELOAD_INTERRUPTS_SHOOTING != null && RELOAD_INTERRUPTS_SHOOTING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean fireSelectInterruptsShooting() {
         return FIRE_SELECT_INTERRUPTS_SHOOTING != null && FIRE_SELECT_INTERRUPTS_SHOOTING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean disableUnderwater() {
         return DISABLE_UNDERWATER != null && DISABLE_UNDERWATER.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean disableWhileRowing() {
         return DISABLE_WHILE_ROWING != null && DISABLE_WHILE_ROWING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean disableRefitOnAdventure() {
         return DISABLE_REFIT_ON_ADVENTURE != null && DISABLE_REFIT_ON_ADVENTURE.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean stopAimingWhileReloading() {
         return STOP_AIMING_WHILE_RELOADING != null && STOP_AIMING_WHILE_RELOADING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean stopAimingWhileBolting() {
         return STOP_AIMING_WHILE_BOLTING != null && STOP_AIMING_WHILE_BOLTING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean cancelInspection() {
         return CANCEL_INSPECTION != null && CANCEL_INSPECTION.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean disableBulletCulling() {
         return DISABLE_BULLET_CULLING != null && DISABLE_BULLET_CULLING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean mixToMono() {
         return MIX_TO_MONO != null && MIX_TO_MONO.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean broadcastFirstPersonGunSounds() {
         return BROADCAST_FIRST_PERSON_GUN_SOUNDS != null && BROADCAST_FIRST_PERSON_GUN_SOUNDS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean forceFirstPersonShootingSound() {
         return FORCE_FIRST_PERSON_SHOOTING_SOUND != null && FORCE_FIRST_PERSON_SHOOTING_SOUND.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean forceDefaultHitAndKillSounds() {
         return FORCE_DEFAULT_HIT_AND_KILL_SOUNDS != null && FORCE_DEFAULT_HIT_AND_KILL_SOUNDS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean suppressHeadshotSounds() {
         return SUPPRESS_HEADSHOT_SOUNDS != null && SUPPRESS_HEADSHOT_SOUNDS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean suppressHitSounds() {
         return SUPPRESS_HIT_SOUNDS != null && SUPPRESS_HIT_SOUNDS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean suppressKillSounds() {
         return SUPPRESS_KILL_SOUNDS != null && SUPPRESS_KILL_SOUNDS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean dynamicAttachmentSlots() {
         return DYNAMIC_ATTACHMENT_SLOTS != null && DYNAMIC_ATTACHMENT_SLOTS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean smootherCrawlAnimation() {
         return SMOOTHER_CRAWL_ANIMATION != null && SMOOTHER_CRAWL_ANIMATION.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unloadEnabled() {
         return UNLOAD_ENABLED != null && UNLOAD_ENABLED.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unloadRoundInChamber() {
         return UNLOAD_ROUND_IN_CHAMBER != null && UNLOAD_ROUND_IN_CHAMBER.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static KeyActionType reduceSensitivityType() {
         KeyActionType type = REDUCE_SENSITIVITY_TYPE != null ? REDUCE_SENSITIVITY_TYPE.get() : null;
         return type != null ? type : KeyActionType.HOLD;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double reduceSensitivityMultiplier() {
         double value = REDUCE_SENSITIVITY_MULTIPLIER != null ? REDUCE_SENSITIVITY_MULTIPLIER.get() : 0.5;
         return Math.max(0.0, Math.min(1.0, value));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean reduceSensitivityDisableWhileAiming() {
         return REDUCE_SENSITIVITY_DISABLE_WHILE_AIMING != null && REDUCE_SENSITIVITY_DISABLE_WHILE_AIMING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static KeyActionType tiltGunType() {
         KeyActionType type = TILT_GUN_TYPE != null ? TILT_GUN_TYPE.get() : null;
         return type != null ? type : KeyActionType.HOLD;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean tiltGunCancelSprint() {
         return TILT_GUN_CANCEL_SPRINT != null && TILT_GUN_CANCEL_SPRINT.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean tiltGunReduceSensitivity() {
         return TILT_GUN_REDUCE_SENSITIVITY != null && TILT_GUN_REDUCE_SENSITIVITY.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean cuffedCompat() {
         return CUFFED_COMPAT != null && CUFFED_COMPAT.get();
     }

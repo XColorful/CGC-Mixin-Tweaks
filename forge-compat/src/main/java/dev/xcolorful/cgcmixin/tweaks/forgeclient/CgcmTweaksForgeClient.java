@@ -10,7 +10,6 @@ public class CgcmTweaksForgeClient {
         if (initialized) return;
 
         CgcmTweaks.init();
-        ForgeClientKeyMappings.init();
         initialized = true;
     }
 }

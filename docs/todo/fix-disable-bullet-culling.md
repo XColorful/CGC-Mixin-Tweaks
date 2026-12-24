@@ -24,6 +24,6 @@
 
 - **CGC 现状**：`client/renderer/entity/GunProjectileRenderer.java` 的 `shouldRender`（L73-85）已跳过 `shouldRenderAtSqrDistance` 渲染距离限制并异常 AABB 兜底，但 L84 仍执行 `frustum.isVisible(aabb)`，即视锥体剔除仍存在，曳光弹/弹丸在靠近视野边缘或快速移动时仍可能被剔除。因此 F22 在 CGC 上仍适用。
 - **实现**：
-  - 配置：`TweaksConfig` 新增 `general.fixes.disableBulletCulling`（默认 `true`），复用 `ForgeTweaksConfig` 现有 SERVER 配置注册。
+  - 配置：`TweaksConfig` 新增 `general.fixes.disableBulletCulling`（默认 `true`），沿用 `TweaksConfig` 的 core SERVER 配置注册。
   - 客户端 Mixin：`client/mixin/feature/fixes/disablebulletculling/GunProjectileRendererMixin`，在 `GunProjectileRenderer#shouldRender` 的 `HEAD` 注入，配置开启时直接返回 `true`；已在 `core/src/main/resources/cgcmtweaksclient.mixins.json` 登记（不依赖 Forge API，未设置 `remap` 的代码类使用 `remap = false`）。
   - 关闭配置后完全保留 CGC 原行为（跳过距离限制 + 视锥体判断）。

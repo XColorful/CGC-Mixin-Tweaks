@@ -1,14 +1,19 @@
 package dev.xcolorful.cgcmixin.tweaks.core.registry;
 
+import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.tweaks.core.effect.FlagStatusEffect;
+import dev.xcolorful.customgun.CustomGun;
+import dev.xcolorful.customgun.core.api.init.registry.IRegistrar;
+import dev.xcolorful.customgun.core.api.init.registry.IRegistryObject;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Supplier;
-
 /**
- * 平台无关的状态效果访问入口，具体注册由各平台的 compat 模块通过 {@link #bind(Supplier, Supplier)} 完成
+ * 本模组状态效果定义，复用 CGC 的 IRegistrarFactory 注册，平台层在模组构造阶段调用 {@link #EFFECTS} 的 registerAll
  */
 @NeedHumanReview
 @PureAiGenerated
@@ -16,25 +21,21 @@ public final class ModStatusEffects {
     public static final String DISARM_ID = "disarm";
     public static final String ENDLESS_AMMO_ID = "endless_ammo";
 
-    private static Supplier<MobEffect> disarm;
-    private static Supplier<MobEffect> endlessAmmo;
+    public static final IRegistrar<MobEffect> EFFECTS =
+            CustomGun.getRegistrarFactory().create(CgcmTweaks.MOD_ID, BuiltInRegistries.MOB_EFFECT);
+    public static final IRegistryObject<FlagStatusEffect> DISARM = EFFECTS.register(DISARM_ID,
+            () -> new FlagStatusEffect(MobEffectCategory.HARMFUL, 0x4C46BF));
+    public static final IRegistryObject<FlagStatusEffect> ENDLESS_AMMO = EFFECTS.register(ENDLESS_AMMO_ID,
+            () -> new FlagStatusEffect(MobEffectCategory.BENEFICIAL, 0xC11B1B));
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static void bind(Supplier<MobEffect> disarmEffect, Supplier<MobEffect> endlessAmmoEffect) {
-        disarm = disarmEffect;
-        endlessAmmo = endlessAmmoEffect;
+    private ModStatusEffects() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable MobEffect disarm() {
-        return disarm == null ? null : disarm.get();
+        return DISARM.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable MobEffect endlessAmmo() {
-        return endlessAmmo == null ? null : endlessAmmo.get();
+        return ENDLESS_AMMO.get();
     }
 }

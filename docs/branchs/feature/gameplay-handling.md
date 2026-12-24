@@ -14,7 +14,7 @@
 
 | Commit | 功能 | 新增内容 |
 |:--|:--|:--|
-| `feat: handle reload interrupting shooting` | F32 换弹打断射击 | 引入 `TweaksConfig`（复用 CGC `IModConfigSpecBuilder`，`forge-compat` 的 `ForgeTweaksConfig` 注册 SERVER 配置）与 `gameplay.handling.reloadInterruptsShooting`（默认 `true`）；混入 CGC 双端换弹入口，开启时放行射击状态锁/射击冷却与最近射击冷却 |
+| `feat: handle reload interrupting shooting` | F32 换弹打断射击 | 引入 `TweaksConfig`（复用 CGC `IModConfigSpecBuilder`，由 core `TweaksConfig` 在 `CgcmTweaks.init()` 中注册 SERVER 配置；原 `forge-compat` 的 `ForgeTweaksConfig` 已在 `feature/visual-handling` 的 `38db899` review 修复中移除）与 `gameplay.handling.reloadInterruptsShooting`（默认 `true`）；混入 CGC 双端换弹入口，开启时放行射击状态锁/射击冷却与最近射击冷却 |
 | `feat: handle fire select interrupting shooting` | F33 切换开火模式打断射击 | 新增 `gameplay.handling.fireSelectInterruptsShooting`（默认 `true`）；混入 CGC 客户端 `LocalShooterSwitchFireMode#switchFireMode`，开启时放行 `LocalShooterShoot#shoot` 的射击状态锁；服务端切换开火模式原本不受射击状态门控 |
 | `feat: handle disable guns underwater` | F35 水下禁用枪械 | 新增 `gameplay.handling.disableUnderwater`（默认 `false`）；混入 `LivingShooterShoot#isIllegalShootState`，开启时 `isUnderWater()` 的射手在双端射击入口被禁止射击 |
 | `feat: handle disable guns while rowing` | F36 划船时禁用枪械 | 新增 `gameplay.handling.disableWhileRowing`（默认 `false`）；在 `DisarmManager` 中合并 `controlledVehicle` 为 `Boat` 且任一桨处于拨动状态或玩家后退输入（`zza < 0`）的判定，复用既有双端枪械操作门控（命中 F04 遗留的 `disableWhileRowing` 接入点） |
