@@ -38,6 +38,14 @@
 - [ ] 停止拨桨或仅乘船未拨桨时，枪械操作恢复可用
 - [ ] 关闭配置后，划船时的枪械操作行为与 CGC 原版一致
 
+### F38 冒险模式禁用改装
+
+配置项：`gameplay.handling.disableRefitOnAdventure`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
+
+- [ ] 开启配置后，冒险模式下按改装键无法打开改装界面
+- [ ] 开启配置后，冒险模式下服务端拒绝配件安装/卸载/激光颜色改装请求（无法绕过客户端）
+- [ ] 生存 / 创造模式下仍可正常改装；关闭配置后冒险模式行为与 CGC 原版一致
+
 ## 堆积测试
 
 ### 来源：`feature/status-effects-and-command`

@@ -15,6 +15,7 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
     public static IModConfigSpec<Boolean> DISABLE_WHILE_ROWING;
+    public static IModConfigSpec<Boolean> DISABLE_REFIT_ON_ADVENTURE;
 
     private TweaksConfig() {
     }
@@ -36,6 +37,9 @@ public final class TweaksConfig {
 
         builder.addComment("Disable gun handling while rowing a boat");
         DISABLE_WHILE_ROWING = builder.addConfig("disableWhileRowing", false);
+
+        builder.addComment("Disable gun refitting in Adventure mode");
+        DISABLE_REFIT_ON_ADVENTURE = builder.addConfig("disableRefitOnAdventure", false);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -63,5 +67,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean disableWhileRowing() {
         return DISABLE_WHILE_ROWING != null && DISABLE_WHILE_ROWING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean disableRefitOnAdventure() {
+        return DISABLE_REFIT_ON_ADVENTURE != null && DISABLE_REFIT_ON_ADVENTURE.get();
     }
 }

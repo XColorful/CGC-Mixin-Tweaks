@@ -3,7 +3,7 @@
 - **分类**：Gameplay / Handling
 - **配置项**：`gameplay.handling.manualBolting`（枚举：`DISABLED`/`ENABLED`/`ENABLED_KEY_ONLY`，默认 `DISABLED`）
 - **相关按键**：`tacztweaks.key.bolt`（Bolt 键，默认未绑定）
-- **迁移状态**：未开始
+- **迁移状态**：暂缓（本分支未实现：需要新增 Bolt 按键与枚举配置，并联动改写射击/换弹/切枪/自动拉栓客户端状态机，改动面与运行时验证成本高，非简单开关项）
 - **CGC 接入结论**：可接入
 
 ## 功能说明

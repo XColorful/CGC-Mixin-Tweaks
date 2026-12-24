@@ -5,7 +5,7 @@
 
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/gameplay-handling`
-- **开发状态**：进行中（待实现 Gameplay Handling 相关功能）
+- **开发状态**：已完成 Gameplay Handling 中当前可接入项（F32、F33、F35、F36、F38）；F34、F37 暂缓；待游戏内手动测试
 - **PR / 推送进度**：本地分支，未推送
 
 ## 处理记录
@@ -18,6 +18,7 @@
 | `feat: handle fire select interrupting shooting` | F33 切换开火模式打断射击 | 新增 `gameplay.handling.fireSelectInterruptsShooting`（默认 `true`）；混入 CGC 客户端 `LocalShooterSwitchFireMode#switchFireMode`，开启时放行 `LocalShooterShoot#shoot` 的射击状态锁；服务端切换开火模式原本不受射击状态门控 |
 | `feat: handle disable guns underwater` | F35 水下禁用枪械 | 新增 `gameplay.handling.disableUnderwater`（默认 `false`）；混入 `LivingShooterShoot#isIllegalShootState`，开启时 `isUnderWater()` 的射手在双端射击入口被禁止射击 |
 | `feat: handle disable guns while rowing` | F36 划船时禁用枪械 | 新增 `gameplay.handling.disableWhileRowing`（默认 `false`）；在 `DisarmManager` 中合并 `controlledVehicle` 为 `Boat` 且任一桨处于拨动状态的判定，复用既有双端枪械操作门控（命中 F04 遗留的 `disableWhileRowing` 接入点） |
+| `feat: handle disable refit on adventure` | F38 冒险模式禁用改装 | 新增 `gameplay.handling.disableRefitOnAdventure`（默认 `false`）；客户端混入 `LocalShooterRefit#_shouldForceDisableRefit`（`MultiPlayerGameMode#getPlayerMode`），服务端混入 `LivingShooterRefit#isIllegalRefitState`（`ServerPlayer#gameMode`），双端禁止冒险模式改装 |
 
 ## 待测试项与测试状态
 
@@ -28,13 +29,15 @@
 
 ### 待游戏内测试
 
-见根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`（当前包含 F32 换弹打断射击、F33 切换开火模式打断射击、F35 水下禁用枪械、F36 划船时禁用枪械）。
+见根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`（当前包含 F32 换弹打断射击、F33 切换开火模式打断射击、F35 水下禁用枪械、F36 划船时禁用枪械、F38 冒险模式禁用改装）。
 
 ## 已知限制 / 未完成项
 
 - 配置系统目前仅通过 `TweaksConfig` 提供本分支所需的 `gameplay.handling.*` 开关，完整配置系统（YACL / JSON / 迁移）仍属 F01 待办。
 - F35 只禁止射击，未禁止换弹、瞄准等其他枪械操作（与 `docs/todo/handling-disable-underwater.md` 上游行为一致）。
 - F36 的 `DisarmStatus.render` 目前无消费方；划船状态按不强制隐藏渲染返回 `render=false`。
+- F34 手动拉栓：暂缓。需新增 Bolt 按键与 `DISABLED`/`ENABLED`/`ENABLED_KEY_ONLY` 枚举配置，并联动改写射击、换弹、切枪、自动拉栓客户端状态机，改动面大且需要游戏内反复验证。
+- F37 趴下移动时禁用射击：暂缓。CGC 的 Prone 基于 `Pose.SWIMMING`/forced pose，服务端没有与上游 `input.getMoveVector()` 等价的移动输入数据，简单的客户端拦截会被服务端校验绕过，需新增同步机制。
 - 尚未进行游戏内运行时测试。
 
 ## 后续更新要求
@@ -48,3 +51,4 @@
 - 2026-12-24：实现 F33 切换开火模式打断射击（`fireSelectInterruptsShooting`）。
 - 2026-12-24：实现 F35 水下禁用枪械（`disableUnderwater`，仅禁止射击）。
 - 2026-12-24：实现 F36 划船时禁用枪械（`disableWhileRowing`，合并进 `DisarmManager`，`render=true` 的标记与 F04 保持一致，划船状态返回 `render=false`）。
+- 2026-12-24：实现 F38 冒险模式禁用改装（`disableRefitOnAdventure`）；F34 手动拉栓与 F37 趴下移动禁用射击暂缓，原因见已知限制。
