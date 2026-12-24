@@ -33,7 +33,9 @@ public final class DisarmManager {
         if (!TweaksConfig.disableWhileRowing()) return false;
         Entity controlledVehicle = entity.getControlledVehicle();
         if (!(controlledVehicle instanceof Boat boat)) return false;
-        return boat.getPaddleState(Boat.PADDLE_LEFT) || boat.getPaddleState(Boat.PADDLE_RIGHT);
+        if (boat.getPaddleState(Boat.PADDLE_LEFT) || boat.getPaddleState(Boat.PADDLE_RIGHT)) return true;
+        // 原版 controlBoat 只在前进/转向时设置 paddleState，后退输入不会反映在桨状态中
+        return entity.zza < 0.0F;
     }
 
     public record DisarmStatus(boolean disarmed, boolean render) {
