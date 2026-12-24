@@ -17,7 +17,8 @@ import org.jetbrains.annotations.Nullable;
 public enum TweaksInputKey implements ICustomInputKey {
     UNLOAD("unload"),
     REDUCE_SENSITIVITY("reduce_sensitivity"),
-    TILT_GUN("tilt_gun");
+    TILT_GUN("tilt_gun"),
+    BOLT("bolt");
 
     private static final String PREFIX = "key." + CgcmTweaks.MOD_ID + ".";
 

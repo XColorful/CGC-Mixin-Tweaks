@@ -32,6 +32,8 @@
     "feature.disarm.LivingShooterSwitchFireModeMixin",
     "feature.disarm.LivingShooterZoomMixin",
     "feature.effect.endlessammo.LivingShooterAmmoCheckMixin",
+    "feature.handling.movingprone.LivingShooterShootMixin",
+    "feature.handling.movingprone.ServerPlayerMovingProneStateMixin",
     "feature.handling.refit.LivingShooterRefitAdventureMixin",
     "feature.handling.reload.LivingShooterReloadMixin",
     "feature.handling.underwater.LivingShooterShootMixin"
