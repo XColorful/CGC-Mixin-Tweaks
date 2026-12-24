@@ -16,6 +16,7 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
     public static IModConfigSpec<Boolean> DISABLE_WHILE_ROWING;
     public static IModConfigSpec<Boolean> DISABLE_REFIT_ON_ADVENTURE;
+    public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_RELOADING;
 
     private TweaksConfig() {
     }
@@ -40,6 +41,15 @@ public final class TweaksConfig {
 
         builder.addComment("Disable gun refitting in Adventure mode");
         DISABLE_REFIT_ON_ADVENTURE = builder.addConfig("disableRefitOnAdventure", false);
+
+        builder.finishBuild();
+        builder.finishBuild();
+
+        builder.startBuild("audioAndVisuals");
+        builder.startBuild("visuals");
+
+        builder.addComment("Stop aiming while reloading and restore aiming near the end of reload");
+        STOP_AIMING_WHILE_RELOADING = builder.addConfig("stopAimingWhileReloading", false);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -73,5 +83,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean disableRefitOnAdventure() {
         return DISABLE_REFIT_ON_ADVENTURE != null && DISABLE_REFIT_ON_ADVENTURE.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean stopAimingWhileReloading() {
+        return STOP_AIMING_WHILE_RELOADING != null && STOP_AIMING_WHILE_RELOADING.get();
     }
 }

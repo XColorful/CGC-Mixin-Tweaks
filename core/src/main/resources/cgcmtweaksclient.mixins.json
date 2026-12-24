@@ -15,7 +15,8 @@
     "feature.disarm.LocalShooterZoomMixin",
     "feature.handling.fireselect.LocalShooterSwitchFireModeMixin",
     "feature.handling.refit.LocalShooterRefitAdventureMixin",
-    "feature.handling.reload.LocalShooterReloadMixin"
+    "feature.handling.reload.LocalShooterReloadMixin",
+    "feature.visual.stopaiming.LocalShooterAimMixin"
   ],
   "injectors": {
     "defaultRequire": 1
