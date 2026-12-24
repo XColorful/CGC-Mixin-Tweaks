@@ -2,11 +2,11 @@ package dev.xcolorful.cgcmixin.tweaks.core.config;
 
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
 import dev.xcolorful.customgun.core.api.config.ModConfigType;
 
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -64,7 +64,7 @@ public final class TweaksConfig {
     }
 
     public static void init() {
-        IModConfigSpecBuilder builder = CustomGun.getModConfigSpecBuilder();
+        IModConfigSpecBuilder builder = TweaksConfigStore.get().newBuilder();
         builder.startBuild("gameplay");
         builder.startBuild("handling");
 
@@ -260,6 +260,10 @@ public final class TweaksConfig {
         builder.finishBuild();
 
         builder.buildAndRegister(ModConfigType.SERVER);
+    }
+
+    public static void setConfigDirectory(Path configDirectory) {
+        TweaksConfigStore.get().setConfigDirectory(configDirectory);
     }
 
     public static boolean realisticInaccuracy() {

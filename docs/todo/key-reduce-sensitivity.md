@@ -33,4 +33,4 @@
   - Mixin：`EntityTurnSensitivityMixin` 在 `Entity#turn(double, double)` 的 `HEAD` 使用 `@ModifyVariable`（`ordinal=0/1`）对 `LocalPlayer` 的 yaw / pitch 入参乘以倍率，叠加在 CGC `MouseHandlerMixin` 已处理的缩放结果之上，不替换 CGC 原有缩放、FOV 与趴姿夹取逻辑。
 - 限制：
   - 仅在主手持枪时生效（与 CGC 灵敏度缩放路径范围一致）；需要客户端与服务端同时安装本模组；未绑定按键时无运行时可见效果。
-  - 配置位于服务端配置 `config/cgcmtweaks-server.toml`，修改后需重启/重进世界生效；未做运行时验证。
+  - 配置位于服务端配置 `config/tacztweaks.json`（早期版本为 `config/cgcmtweaks-server.toml`），修改后需重启/重进世界生效；未做运行时验证。

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 调试指令
-> wiki 版本：`0.0.0`.1
+> wiki 版本：`0.0.0`.2
 
 ## 服务端指令
 
@@ -34,8 +34,19 @@
 
 移除执行者身上的 `disarm` 与 `endless_ammo` 效果
 
+## 客户端指令
+
+### 查看 / 修改配置
+> _/cgcmtweaks config get `<path>`_
+> _/cgcmtweaks config set `<path>` `<value>`_
+
+查看或修改配置项（`<path>` 为点分完整路径，如 `gameplay.handling.disableUnderwater`）
+- 未连接服务端（含单人游戏）时：修改并写回本地 `config/tacztweaks.json`
+- 已连接服务端且执行者权限等级为 2 时：提交服务端配置并广播给所有客户端；权限不足时拒绝
+- 枚举按名称解析（如 `ENABLED`），列表以逗号分隔；修改结果以 `[cgcmtweaks-debug]` 前缀写入日志
+
 # English
-> wiki version: `0.0.0`.1
+> wiki version: `0.0.0`.2
 
 ## Server command
 
@@ -67,3 +78,15 @@ Apply `cgcmtweaks:endless_ammo` to the executor for the given duration
 > _/cgcmtweaks debug clear_
 
 Remove `disarm` and `endless_ammo` from the executor
+
+## Client command
+
+### Get / set config
+> _/cgcmtweaks config get `<path>`_
+> _/cgcmtweaks config set `<path>` `<value>`_
+
+Get or modify a config entry (`<path>` is the full dot-separated path, e.g. `gameplay.handling.disableUnderwater`)
+- When not connected to a server (including singleplayer): edits and writes back local `config/tacztweaks.json`
+- When connected to a server with permission level 2: submits the server config and broadcasts it to all clients; rejected with insufficient permission
+- Enums are parsed by name (e.g. `ENABLED`), lists are comma-separated; changes are logged with the `[cgcmtweaks-debug]` prefix
+

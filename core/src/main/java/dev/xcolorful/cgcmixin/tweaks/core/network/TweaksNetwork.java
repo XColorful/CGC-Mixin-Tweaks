@@ -7,8 +7,10 @@ import dev.xcolorful.cgcmixin.tweaks.core.mixin.accessor.NetworkHandlerAccessor;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageBroadcastSound;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageMovingProneState;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageShooterUnload;
+import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageSyncConfig;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.C2SMessageTiltState;
 import dev.xcolorful.cgcmixin.tweaks.core.network.message.S2CMessageBroadcastSound;
+import dev.xcolorful.cgcmixin.tweaks.core.network.message.S2CMessageSyncConfig;
 import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
 import dev.xcolorful.customgun.core.api.network.MessageDirection;
 import dev.xcolorful.customgun.core.network.NetworkHandler;
@@ -26,6 +28,8 @@ public final class TweaksNetwork {
     private static final int C2S_SHOOTER_UNLOAD_ID = 66;
     private static final int C2S_TILT_STATE_ID = 67;
     private static final int C2S_MOVING_PRONE_STATE_ID = 68;
+    private static final int C2S_SYNC_CONFIG_ID = 69;
+    private static final int S2C_SYNC_CONFIG_ID = 70;
 
     private TweaksNetwork() {
     }
@@ -47,5 +51,9 @@ public final class TweaksNetwork {
                 C2SMessageTiltState::decode, MessageDirection.CLIENT_TO_SERVER);
         adapter.registerMessage(C2S_MOVING_PRONE_STATE_ID, C2SMessageMovingProneState.class,
                 C2SMessageMovingProneState::decode, MessageDirection.CLIENT_TO_SERVER);
+        adapter.registerMessage(C2S_SYNC_CONFIG_ID, C2SMessageSyncConfig.class,
+                C2SMessageSyncConfig::decode, MessageDirection.CLIENT_TO_SERVER);
+        adapter.registerMessage(S2C_SYNC_CONFIG_ID, S2CMessageSyncConfig.class,
+                S2CMessageSyncConfig::decode, MessageDirection.SERVER_TO_CLIENT);
     }
 }

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.17
+> wiki 版本：`0.0.0`.18
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -9,6 +9,8 @@
 
 | 编号 | 功能 | 说明 |
 | --- | --- | --- |
+| F01 | 配置系统（JSON / 迁移 / 同步） | 配置持久化于 `config/tacztweaks.json`（`version=1`），支持 TaCZ Tweaks V2 旧键名迁移；登录时下发服务端配置，断线恢复本地配置，权限等级 2 客户端可提交修改服务端配置；不包含 YACL 图形界面，使用客户端指令 `/cgcmtweaks config get\|set` 查看与修改（见[调试指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command)） |
+| F02 | 网络消息与同步框架 | 复用 CGC 消息通道注册配置同步消息（C2S ID 69 / S2C ID 70）；第一人称枪声广播由 F49 实现；滑铲状态、airspace 音效与声音物理缺失提示分别阻塞于 F47 / F63 / F68 |
 | F04 | 缴械效果（Disarm） | 注册状态效果 `cgcmtweaks:disarm`。持有期间服务端与客户端均禁止瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸；该效果为标记效果，不能通过牛奶等常规方式清除 |
 | F05 | 无尽弹药效果（Endless Ammo） | 注册状态效果 `cgcmtweaks:endless_ammo`。持有期间射击不消耗弹药（含枪管与弹匣），换弹不消耗备弹并补满弹匣 |
 | F06 | 指令 `/cgcmtweaks refill_ammo` | 权限等级 2，补满目标玩家背包内全部枪械的弹匣与枪管子弹，支持 `[targets]` 多目标选择 |
@@ -47,7 +49,9 @@
 
 ## 配置
 
-配置文件：`config/cgcmtweaks-server.toml`（服务端配置，Forge 自动同步到客户端）。
+配置文件：`config/tacztweaks.json`（JSON，`version=1`；服务端配置，登录时下发客户端，客户端断线后恢复本地配置；兼容 TaCZ Tweaks V2 旧键名迁移；旧 `config/cgcmtweaks-server.toml` 不再使用）。
+
+权限等级 2 的客户端可通过 `/cgcmtweaks config set <路径> <值>` 修改服务端配置并广播给所有客户端；未连接服务端时修改本地配置（详见[调试指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command)）。
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -103,7 +107,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.17
+> wiki version: `0.0.0`.18
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -111,6 +115,8 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 
 | ID | Feature | Description |
 | --- | --- | --- |
+| F01 | Config system (JSON / migration / sync) | Persists config to `config/tacztweaks.json` (`version=1`) with TaCZ Tweaks V2 key-name migration; pushes server config on login, restores local config on disconnect, and lets permission level 2 clients submit server config updates; no YACL GUI — use the client command `/cgcmtweaks config get\|set` (see [Debug command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command#English)) |
+| F02 | Network messages and sync framework | Reuses the CGC message channel for config sync messages (C2S ID 69 / S2C ID 70); first-person gun sound broadcast is covered by F49; slide state, airspace sounds and sound-physics notice remain blocked by F47 / F63 / F68 |
 | F04 | Disarm effect | Registers status effect `cgcmtweaks:disarm`. While active, both server and client block aiming/zooming, bolting, going prone, melee, reloading, switching fire mode, shooting, inspecting, refitting and attachment install/removal; it is a flag effect and cannot be removed by milk or other regular means |
 | F05 | Endless Ammo effect | Registers status effect `cgcmtweaks:endless_ammo`. While active, shooting does not consume ammo (barrel or magazine), and reloading does not consume reserve ammo and refills the magazine |
 | F06 | `/cgcmtweaks refill_ammo` command | Permission level 2; refills magazine and barrel ammo for all guns in target players' inventories, supports `[targets]` selection |
@@ -149,7 +155,9 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 
 ## Configuration
 
-Config file: `config/cgcmtweaks-server.toml` (server config, automatically synced to clients by Forge).
+Config file: `config/tacztweaks.json` (JSON, `version=1`; server config pushed to clients on login, clients restore local config on disconnect; TaCZ Tweaks V2 key-name migration is supported; the old `config/cgcmtweaks-server.toml` is no longer used).
+
+Clients with permission level 2 can modify the server config and broadcast it to all clients via `/cgcmtweaks config set <path> <value>`; when not connected to a server the command edits the local config (see [Debug command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command#English)).
 
 | Option | Default | Description |
 | --- | --- | --- |
