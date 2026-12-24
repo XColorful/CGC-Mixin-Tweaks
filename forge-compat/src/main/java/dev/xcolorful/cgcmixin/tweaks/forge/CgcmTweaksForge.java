@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.tweaks.forge;
 
 import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.config.TweaksConfig;
+import dev.xcolorful.cgcmixin.tweaks.core.registry.ModAttributes;
 import dev.xcolorful.cgcmixin.tweaks.core.registry.ModStatusEffects;
 import dev.xcolorful.cgcmixin.tweaks.forgeclient.CgcmTweaksForgeClient;
 import dev.xcolorful.customgun.core.api.common.McSide;
@@ -23,6 +24,7 @@ public class CgcmTweaksForge {
         CgcmTweaks.init();
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModStatusEffects.EFFECTS.registerAll(modEventBus);
+        ModAttributes.ATTRIBUTES.registerAll(modEventBus);
 
         if (mcSide == McSide.CLIENT) {
             _CgcmTweaksForgeClient.init();

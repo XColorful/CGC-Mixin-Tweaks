@@ -2,7 +2,7 @@
 
 - **分类**：状态效果 / Gameplay
 - **配置项**：`gameplay.handling.disableWhileRowing`、`general.compatibility.cuffedCompat`
-- **迁移状态**：已迁移（核心效果与枪械操作门控；`cuffedCompat` 已由 F14 接入，`disableWhileRowing` 已由 F36 接入；`capability.enabled` 属性仍依赖 F03 待迁移）
+- **迁移状态**：已迁移（核心效果与枪械操作门控；`cuffedCompat` 已由 F14 接入，`disableWhileRowing` 已由 F36 接入；`capability.enabled` 属性已由 F03 接入 `DisarmManager`）
 - **CGC 接入结论**：可接入
 
 ## 功能说明

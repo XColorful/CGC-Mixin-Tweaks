@@ -6,6 +6,13 @@
   "mixins": [
     "accessor.LivingShooterAspectAccessor",
     "accessor.NetworkHandlerAccessor",
+    "feature.attribute.LivingEntityAttributesMixin",
+    "feature.attribute.capability.LivingShooterRefitCapabilityMixin",
+    "feature.attribute.capability.LivingShooterReloadCapabilityMixin",
+    "feature.attribute.capability.LivingShooterShootCapabilityMixin",
+    "feature.attribute.handling.LivingShooterShootHandlingMixin",
+    "feature.attribute.handling.LivingShooterSprintHandlingMixin",
+    "feature.attribute.stats.GunProjectileDamageAttributeMixin",
     "feature.balancing.DefaultGunActionCapacityMixin",
     "feature.balancing.GunProjectileBalancingMixin",
     "feature.balancing.ProjectileExplosionBalancingMixin",

@@ -27,6 +27,8 @@ public final class TweaksConfigMigration {
             Map.entry("gameplay.handling.reloadInterruptsShooting", direct("gun.reloadWhileShooting")),
             Map.entry("gameplay.handling.fireSelectInterruptsShooting", direct("gun.fireSelectWhileShooting")),
             Map.entry("gameplay.handling.disableUnderwater", direct("gun.disableUnderwater")),
+            Map.entry("gameplay.handling.shootWhileSprinting", direct("gun.shootWhileSprinting")),
+            Map.entry("gameplay.handling.reloadWhileSprinting", direct("gun.sprintWhileReloading")),
             Map.entry("gameplay.handling.disableRefitOnAdventure", direct("tweaks.disableRefitOnAdventure")),
             Map.entry("gameplay.handling.manualBolting", new LegacyKey("gun.manualBolting",
                     TweaksConfigMigration::convertManualBolting)),

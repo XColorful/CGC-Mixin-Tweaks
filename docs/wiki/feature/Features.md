@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.18
+> wiki 版本：`0.0.0`.19
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -11,6 +11,7 @@
 | --- | --- | --- |
 | F01 | 配置系统（JSON / 迁移 / 同步） | 配置持久化于 `config/tacztweaks.json`（`version=1`），支持 TaCZ Tweaks V2 旧键名迁移；登录时下发服务端配置，断线恢复本地配置，权限等级 2 客户端可提交修改服务端配置；不包含 YACL 图形界面，使用客户端指令 `/cgcmtweaks config get\|set` 查看与修改（见[调试指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command)） |
 | F02 | 网络消息与同步框架 | 复用 CGC 消息通道注册配置同步消息（C2S ID 69 / S2C ID 70）；第一人称枪声广播由 F49 实现；滑铲状态、airspace 音效与声音物理缺失提示分别阻塞于 F47 / F63 / F68 |
+| F03 | 自定义属性系统 | 注册 `cgcmtweaks:stats.damage`（枪械伤害属性，随枪械修饰缓存更新并缩放子弹伤害，在枪械工具提示中显示）、能力布尔属性 `capability.enabled` / `capability.shooting` / `capability.reloading` / `capability.refitting` 与操作布尔属性 `handling.shoot_while_sprinting` / `handling.sprint_while_reloading`（0/1 数值，默认值来自配置 `gameplay.handling.shootWhileSprinting` / `reloadWhileSprinting`，可用 `/attribute` 修改） |
 | F04 | 缴械效果（Disarm） | 注册状态效果 `cgcmtweaks:disarm`。持有期间服务端与客户端均禁止瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸；该效果为标记效果，不能通过牛奶等常规方式清除 |
 | F05 | 无尽弹药效果（Endless Ammo） | 注册状态效果 `cgcmtweaks:endless_ammo`。持有期间射击不消耗弹药（含枪管与弹匣），换弹不消耗备弹并补满弹匣 |
 | F06 | 指令 `/cgcmtweaks refill_ammo` | 权限等级 2，补满目标玩家背包内全部枪械的弹匣与枪管子弹，支持 `[targets]` 多目标选择 |
@@ -60,6 +61,8 @@
 | `gameplay.handling.disableUnderwater` | `false` | 眼部浸入水中时禁止射击 |
 | `gameplay.handling.disableWhileRowing` | `false` | 乘船前进、转向或后退划桨时禁止枪械操作 |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | 冒险模式下禁止枪械改装 |
+| `gameplay.handling.shootWhileSprinting` | `true` | 冲刺时射击的默认开关（`cgcmtweaks:handling.shoot_while_sprinting` 属性默认来源） |
+| `gameplay.handling.reloadWhileSprinting` | `true` | 换弹时冲刺的默认开关（`cgcmtweaks:handling.sprint_while_reloading` 属性默认来源） |
 | `gameplay.handling.manualBolting` | `DISABLED` | 手动拉栓模式（`DISABLED` 原版自动 / `ENABLED` 禁用自动拉栓并由开火或换弹触发 / `ENABLED_KEY_ONLY` 仅拉栓键触发；仅作用于拉栓式枪械） |
 | `gameplay.handling.disableWhileMovingProne` | `false` | CGC 趴姿下移动时禁止射击（客户端拦截 + 服务端状态同步校验） |
 | `gameplay.behaviour.realisticInaccuracy` | `false` | 按移动、潜行、趴姿、瞄准与倾斜状态叠加计算散布（保留过热倍率） |
@@ -106,8 +109,20 @@
 
 状态效果暂未提供自定义图标贴图。
 
+## 自定义属性
+
+注册以下同步属性到所有生物（含玩家），可用原版 `/attribute` 指令或数据包修改：
+
+- `cgcmtweaks:stats.damage`：当前枪械最大单发伤害（随切枪 / 改装 / 切换开火模式的枪械修饰缓存刷新）；外部属性 modifier（如 `multiply`、`addition`）按当前值相对基础值的倍率缩放子弹伤害，并在枪械工具提示中展示
+- `cgcmtweaks:capability.enabled`：为 0 时禁止持枪与全部枪械操作（与缴械效果相同）
+- `cgcmtweaks:capability.shooting` / `capability.reloading` / `capability.refitting`：为 0 时分别禁止射击 / 开始换弹 / 改装
+- `cgcmtweaks:handling.shoot_while_sprinting`：控制是否允许冲刺时射击（默认值来自 `gameplay.handling.shootWhileSprinting`）
+- `cgcmtweaks:handling.sprint_while_reloading`：控制是否允许换弹时冲刺（默认值来自 `gameplay.handling.reloadWhileSprinting`）
+
+布尔属性使用 0/1 数值；在枪械工具提示中，被修改的布尔属性以启用 / 禁用（`Enabled` / `Disabled`）专用格式显示。
+
 # English
-> wiki version: `0.0.0`.18
+> wiki version: `0.0.0`.19
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -117,6 +132,7 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | --- | --- | --- |
 | F01 | Config system (JSON / migration / sync) | Persists config to `config/tacztweaks.json` (`version=1`) with TaCZ Tweaks V2 key-name migration; pushes server config on login, restores local config on disconnect, and lets permission level 2 clients submit server config updates; no YACL GUI — use the client command `/cgcmtweaks config get\|set` (see [Debug command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command#English)) |
 | F02 | Network messages and sync framework | Reuses the CGC message channel for config sync messages (C2S ID 69 / S2C ID 70); first-person gun sound broadcast is covered by F49; slide state, airspace sounds and sound-physics notice remain blocked by F47 / F63 / F68 |
+| F03 | Custom attribute system | Registers `cgcmtweaks:stats.damage` (gun damage attribute, refreshed from the gun modifier cache and scaling bullet damage, shown in gun tooltips), capability boolean attributes `capability.enabled` / `capability.shooting` / `capability.reloading` / `capability.refitting` and handling boolean attributes `handling.shoot_while_sprinting` / `handling.sprint_while_reloading` (0/1 values, defaults from config `gameplay.handling.shootWhileSprinting` / `reloadWhileSprinting`, editable with `/attribute`) |
 | F04 | Disarm effect | Registers status effect `cgcmtweaks:disarm`. While active, both server and client block aiming/zooming, bolting, going prone, melee, reloading, switching fire mode, shooting, inspecting, refitting and attachment install/removal; it is a flag effect and cannot be removed by milk or other regular means |
 | F05 | Endless Ammo effect | Registers status effect `cgcmtweaks:endless_ammo`. While active, shooting does not consume ammo (barrel or magazine), and reloading does not consume reserve ammo and refills the magazine |
 | F06 | `/cgcmtweaks refill_ammo` command | Permission level 2; refills magazine and barrel ammo for all guns in target players' inventories, supports `[targets]` selection |
@@ -166,6 +182,8 @@ Clients with permission level 2 can modify the server config and broadcast it to
 | `gameplay.handling.disableUnderwater` | `false` | Disable shooting while the shooter's eyes are underwater |
 | `gameplay.handling.disableWhileRowing` | `false` | Disable gun handling while paddling a boat forward, turning or backward |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | Disable gun refitting in Adventure mode |
+| `gameplay.handling.shootWhileSprinting` | `true` | Default for shooting while sprinting (default source of the `cgcmtweaks:handling.shoot_while_sprinting` attribute) |
+| `gameplay.handling.reloadWhileSprinting` | `true` | Default for sprinting while reloading (default source of the `cgcmtweaks:handling.sprint_while_reloading` attribute) |
 | `gameplay.handling.manualBolting` | `DISABLED` | Manual bolting mode (`DISABLED` default auto-bolt / `ENABLED` disable auto-bolt, bolt via shooting or reloading / `ENABLED_KEY_ONLY` bolt only with the Bolt key; applies to bolt-action guns) |
 | `gameplay.handling.disableWhileMovingProne` | `false` | Disable shooting while prone and moving in CGC prone (client interception plus server-synced validation) |
 | `gameplay.behaviour.realisticInaccuracy` | `false` | Combine movement, sneak, prone, aim and tilt states when calculating inaccuracy (keeps the heat multiplier) |
@@ -209,3 +227,15 @@ Clients with permission level 2 can modify the server config and broadcast it to
 - `cgcmtweaks:endless_ammo`: beneficial flag-only effect, not removable by regular means
 
 Custom effect icons are not included yet.
+
+## Custom attributes
+
+The following synced attributes are registered for all living entities (including players) and can be modified with vanilla `/attribute` or data packs:
+
+- `cgcmtweaks:stats.damage`: maximum single-shot damage of the current gun (refreshed from the gun modifier cache on gun switch / refit / fire mode change); external attribute modifiers (e.g. `multiply`, `addition`) scale bullet damage by the ratio of current value to base value, and the value is shown in gun tooltips
+- `cgcmtweaks:capability.enabled`: when 0, blocks holding guns and all gun handling (same as the Disarm effect)
+- `cgcmtweaks:capability.shooting` / `capability.reloading` / `capability.refitting`: when 0, block shooting / starting a reload / refitting respectively
+- `cgcmtweaks:handling.shoot_while_sprinting`: controls whether shooting while sprinting is allowed (default from `gameplay.handling.shootWhileSprinting`)
+- `cgcmtweaks:handling.sprint_while_reloading`: controls whether sprinting while reloading is allowed (default from `gameplay.handling.reloadWhileSprinting`)
+
+Boolean attributes use 0/1 values; in gun tooltips, modified boolean attributes are displayed with the dedicated Enabled / Disabled formatting.
