@@ -8,44 +8,13 @@
 ## 当前测试
 
 > 当前分支：`feature/gameplay-handling`（分支记录：[docs/branchs/feature/gameplay-handling.md](docs/branchs/feature/gameplay-handling.md)）。
-
-### F32 换弹打断射击
-
-配置项：`gameplay.handling.reloadInterruptsShooting`（默认 `true`，见 `config/cgcmtweaks-server.toml`）。
-
-- [ ] 开启配置后，射击后立即按换弹键可在射击冷却/射击状态锁期间开始换弹，客户端与服务端均接受
-- [ ] 关闭配置后，射击冷却期间按换弹键仍被阻止，行为与 CGC 原版一致
-
-### F33 切换开火模式打断射击
-
-配置项：`gameplay.handling.fireSelectInterruptsShooting`（默认 `true`，见 `config/cgcmtweaks-server.toml`）。
-
-- [ ] 开启配置后，射击后立即按切换开火模式键可在射击状态锁期间切换开火模式，客户端表现与服务端状态一致
-- [ ] 关闭配置后，射击状态锁期间切换开火模式仍被阻止，行为与 CGC 原版一致
-
-### F35 水下禁用枪械
-
-配置项：`gameplay.handling.disableUnderwater`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
-
-- [ ] 开启配置后，玩家眼部浸入水中（`Entity#isUnderWater`）时无法射击，客户端与服务端均拒绝
-- [ ] 离开水面后可正常射击；关闭配置后水下射击行为与 CGC 原版一致
+> 2026-12-24：F32、F33、F35、F36（前进/转向与停止拨桨）与 F38 的手动测试已通过并归档到分支记录；当前仅保留 F36 后退划桨待复测项。
 
 ### F36 划船时禁用枪械
 
 配置项：`gameplay.handling.disableWhileRowing`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
 
-- [ ] 开启配置后，乘坐船并拨桨（按住前进/转向键）时无法使用枪械操作（射击、换弹、瞄准、拉栓、近战、检视、改装等），双端表现一致
 - [ ] 开启配置后，乘坐船按住后退键（S，含后退同时转向）划船时同样无法使用枪械操作，双端表现一致（2026-12-24 新增后退判定，需复测）
-- [ ] 停止拨桨或仅乘船未拨桨时，枪械操作恢复可用
-- [ ] 关闭配置后，划船时的枪械操作行为与 CGC 原版一致
-
-### F38 冒险模式禁用改装
-
-配置项：`gameplay.handling.disableRefitOnAdventure`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
-
-- [ ] 开启配置后，冒险模式下按改装键无法打开改装界面
-- [ ] 开启配置后，冒险模式下服务端拒绝配件安装/卸载/激光颜色改装请求（无法绕过客户端）
-- [ ] 生存 / 创造模式下仍可正常改装；关闭配置后冒险模式行为与 CGC 原版一致
 
 ## 堆积测试
 
