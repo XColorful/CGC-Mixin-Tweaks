@@ -12,7 +12,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-@NeedHumanReview
+@NeedHumanReview(todo = "类位置不对，不跟主类在同一层")
 @PureAiGenerated
 public final class ForgeStatusEffects {
     private static final DeferredRegister<MobEffect> MOB_EFFECTS =

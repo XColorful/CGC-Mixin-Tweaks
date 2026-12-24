@@ -9,7 +9,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 /**
  * 在 Forge 模组总线注册本模组客户端按键
  */
-@NeedHumanReview
+@NeedHumanReview(todo = {"类位置不对，不跟主类在同一层", "按键注册方式跟CGC Tactical Addon演示的不一致"})
 @PureAiGenerated
 public final class ForgeClientKeyMappings {
     private ForgeClientKeyMappings() {
