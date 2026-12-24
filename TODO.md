@@ -83,7 +83,7 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F33 | [切换开火模式打断射击](docs/todo/handling-fire-select-interrupts-shooting.md) | ✅ 已完成 | 切换开火模式时中断射击流程 |
 | F34 | [手动拉栓（Manual Bolting）](docs/todo/handling-manual-bolting.md) | ⚠️ 待办 | 显式拉栓（禁用 / 启用 / 仅按键模式）与 Bolt 按键 |
 | F35 | [水下禁用枪械](docs/todo/handling-disable-underwater.md) | ✅ 已完成 | 水下禁止射击 |
-| F36 | [划船时禁用枪械](docs/todo/handling-disable-while-rowing.md) | ⚠️ 待办 | 乘船划桨时禁用枪械操作 |
+| F36 | [划船时禁用枪械](docs/todo/handling-disable-while-rowing.md) | ✅ 已完成 | 乘船划桨时禁用枪械操作 |
 | F37 | [趴下移动时禁用射击](docs/todo/handling-disable-while-moving-prone.md) | ⚠️ 待办 | 趴下移动时禁止射击（部分可接入） |
 | F38 | [冒险模式禁用改装](docs/todo/handling-disable-refit-on-adventure.md) | ⚠️ 待办 | 冒险模式禁止枪械改装 |
 

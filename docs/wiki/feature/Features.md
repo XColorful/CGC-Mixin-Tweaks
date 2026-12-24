@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.4
+> wiki 版本：`0.0.0`.5
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -15,6 +15,7 @@
 | F32 | 换弹打断射击 | 允许在射击期间或射击冷却期间开始换弹（配置项 `gameplay.handling.reloadInterruptsShooting`，默认开启） |
 | F33 | 切换开火模式打断射击 | 允许在射击期间切换开火模式（配置项 `gameplay.handling.fireSelectInterruptsShooting`，默认开启） |
 | F35 | 水下禁用枪械 | 眼部浸入水中时禁止射击（配置项 `gameplay.handling.disableUnderwater`，默认关闭） |
+| F36 | 划船时禁用枪械 | 乘船拨桨时禁用射击、换弹、瞄准等枪械操作（配置项 `gameplay.handling.disableWhileRowing`，默认关闭） |
 
 ## 配置
 
@@ -25,6 +26,7 @@
 | `gameplay.handling.reloadInterruptsShooting` | `true` | 允许在射击期间或射击冷却期间开始换弹 |
 | `gameplay.handling.fireSelectInterruptsShooting` | `true` | 允许在射击期间切换开火模式 |
 | `gameplay.handling.disableUnderwater` | `false` | 眼部浸入水中时禁止射击 |
+| `gameplay.handling.disableWhileRowing` | `false` | 乘船拨桨时禁止枪械操作 |
 
 ## 状态效果
 
@@ -34,7 +36,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.4
+> wiki version: `0.0.0`.5
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -48,6 +50,7 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F32 | Reload interrupts shooting | Allows starting a reload while shooting or during the shoot cooldown (config `gameplay.handling.reloadInterruptsShooting`, enabled by default) |
 | F33 | Fire select interrupts shooting | Allows switching fire mode while shooting (config `gameplay.handling.fireSelectInterruptsShooting`, enabled by default) |
 | F35 | Disable guns underwater | Disables shooting while the shooter's eyes are underwater (config `gameplay.handling.disableUnderwater`, disabled by default) |
+| F36 | Disable guns while rowing | Disables shooting, reloading, aiming and other gun handling while rowing a boat (config `gameplay.handling.disableWhileRowing`, disabled by default) |
 
 ## Configuration
 
@@ -58,6 +61,7 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `gameplay.handling.reloadInterruptsShooting` | `true` | Allow starting a reload while shooting or during the shoot cooldown |
 | `gameplay.handling.fireSelectInterruptsShooting` | `true` | Allow switching fire mode while shooting |
 | `gameplay.handling.disableUnderwater` | `false` | Disable shooting while the shooter's eyes are underwater |
+| `gameplay.handling.disableWhileRowing` | `false` | Disable gun handling while rowing a boat |
 
 ## Status effects
 

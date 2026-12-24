@@ -30,6 +30,14 @@
 - [ ] 开启配置后，玩家眼部浸入水中（`Entity#isUnderWater`）时无法射击，客户端与服务端均拒绝
 - [ ] 离开水面后可正常射击；关闭配置后水下射击行为与 CGC 原版一致
 
+### F36 划船时禁用枪械
+
+配置项：`gameplay.handling.disableWhileRowing`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
+
+- [ ] 开启配置后，乘坐船并拨桨（按住移动/转向键）时无法使用枪械操作（射击、换弹、瞄准、拉栓、近战、检视、改装等），双端表现一致
+- [ ] 停止拨桨或仅乘船未拨桨时，枪械操作恢复可用
+- [ ] 关闭配置后，划船时的枪械操作行为与 CGC 原版一致
+
 ## 堆积测试
 
 ### 来源：`feature/status-effects-and-command`

@@ -14,6 +14,7 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> RELOAD_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
+    public static IModConfigSpec<Boolean> DISABLE_WHILE_ROWING;
 
     private TweaksConfig() {
     }
@@ -32,6 +33,9 @@ public final class TweaksConfig {
 
         builder.addComment("Disable shooting while the shooter is underwater");
         DISABLE_UNDERWATER = builder.addConfig("disableUnderwater", false);
+
+        builder.addComment("Disable gun handling while rowing a boat");
+        DISABLE_WHILE_ROWING = builder.addConfig("disableWhileRowing", false);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -53,5 +57,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean disableUnderwater() {
         return DISABLE_UNDERWATER != null && DISABLE_UNDERWATER.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean disableWhileRowing() {
+        return DISABLE_WHILE_ROWING != null && DISABLE_WHILE_ROWING.get();
     }
 }
