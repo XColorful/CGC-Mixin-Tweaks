@@ -13,6 +13,7 @@
     "feature.disarm.LocalShooterReloadMixin",
     "feature.disarm.LocalShooterSwitchFireModeMixin",
     "feature.disarm.LocalShooterZoomMixin",
+    "feature.handling.fireselect.LocalShooterSwitchFireModeMixin",
     "feature.handling.reload.LocalShooterReloadMixin"
   ],
   "injectors": {

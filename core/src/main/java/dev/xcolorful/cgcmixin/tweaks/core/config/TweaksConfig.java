@@ -12,6 +12,7 @@ import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
 @PureAiGenerated
 public final class TweaksConfig {
     public static IModConfigSpec<Boolean> RELOAD_INTERRUPTS_SHOOTING;
+    public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
 
     private TweaksConfig() {
     }
@@ -25,6 +26,9 @@ public final class TweaksConfig {
         builder.addComment("Allow reloading to start while shooting or during the shoot cooldown");
         RELOAD_INTERRUPTS_SHOOTING = builder.addConfig("reloadInterruptsShooting", true);
 
+        builder.addComment("Allow switching fire mode while shooting");
+        FIRE_SELECT_INTERRUPTS_SHOOTING = builder.addConfig("fireSelectInterruptsShooting", true);
+
         builder.finishBuild();
         builder.finishBuild();
     }
@@ -33,5 +37,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean reloadInterruptsShooting() {
         return RELOAD_INTERRUPTS_SHOOTING != null && RELOAD_INTERRUPTS_SHOOTING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean fireSelectInterruptsShooting() {
+        return FIRE_SELECT_INTERRUPTS_SHOOTING != null && FIRE_SELECT_INTERRUPTS_SHOOTING.get();
     }
 }

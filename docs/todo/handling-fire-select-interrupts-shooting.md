@@ -2,7 +2,7 @@
 
 - **分类**：Gameplay / Handling
 - **配置项**：`gameplay.handling.fireSelectInterruptsShooting`（默认 `true`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `gameplay.handling.fireSelectInterruptsShooting`，默认 `true`；客户端放行射击状态锁，服务端切换开火模式本身无射击门控）
 - **CGC 接入结论**：可接入
 
 ## 功能说明
