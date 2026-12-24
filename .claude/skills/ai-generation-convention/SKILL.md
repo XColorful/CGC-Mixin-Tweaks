@@ -70,8 +70,8 @@ description: 涉及 CGC Mixin Tweaks 仓库的任何修改都必须先阅读的�
 - 构建完成后，如果目标测试目录下有 `mods/`，先把重混淆后的构建产物（`forge-compat/build/libs/*.jar`，需运行 `./gradlew :forge-compat:reobfJar` 或完整 `build`；仅运行 `:forge-compat:jar` 得到的是未重混淆类，运行时会报 `NoSuchMethodError`）复制进去；如目标是服务端且需要自动测试，可在确认配置后启动服务端（`run.sh` / `run.bat`）做加载与功能日志验证，并检查 `logs/latest.log` / `debug.log`
 - 测试完成后检查目标目录的 `debug.log` 是否更新（比较修改时间/大小，并检索 `ERROR`、`Exception`、`Mixin`、`[cgcmaddon-debug]` / `[cgcmtweaks-debug]` 等关键行）；如未更新要明确报告，不得假设测试已发生
 - 对话中用户给出的其他目录也检查是否存在 `debug.log`，它可能是用户客户端测试产生的日志；读取最新日志辅助判断测试结果
-- 测试清单主文档为仓库根目录 `TESTING.md`：新增待测试功能或需要用户验证的行为时，把条目以 `- [ ]` 追加到 `TESTING.md`，写清测试步骤、预期结果与所需 debug 指令，用户在根目录文档直接勾选；分支记录文档（`docs/branches/<分支名>.md` 或 `docs/branchs/<分支名>.md`）保留功能提交与汇总状态，并链接到 `TESTING.md`
-- 根目录 `TESTING.md` 只保留未测试项：用户勾选通过（`[x]`）的条目在回填后从根 `TESTING.md` 移除，并把已测试状态与条目归档到分支记录文档（可在分支文档中按功能分组记录），不要长期留在根目录清单
+- 测试清单主文档为仓库根目录 `TESTING.md`，分为 `## 当前测试` 与 `## 堆积测试` 两节：当前分支新增功能的待测试项以 `- [ ]` 写入 `## 当前测试`；早期分支遗留且尚未测试的条目累计在 `## 堆积测试`，并保留来源分支标签与对应分支记录链接。条目写清测试步骤、预期结果与所需 debug 指令，用户在根目录文档直接勾选；分支记录文档（`docs/branches/<分支名>.md` 或 `docs/branchs/<分支名>.md`）保留功能提交与汇总状态，并链接到 `TESTING.md`
+- 根目录 `TESTING.md` 只保留未测试项：用户勾选通过（`[x]`）的条目在回填后从根 `TESTING.md` 移除，并把已测试状态与条目归档到对应分支记录文档（可在分支文档中按功能分组记录），不要长期留在根目录清单
 - 测试需要快捷触发功能时，优先补充 debug 指令并在 `TESTING.md` 与 Wiki 调试指令页写明；debug 指令通过日志输出明确标记（`[cgcmaddon-debug]` / `[cgcmtweaks-debug]`），便于从 `debug.log` 验证
 - 每轮测试/修复后将根 `TESTING.md` 中已勾选通过项移出并归档到分支文档，回填分支文档测试状态与 PR 进度；未做运行时验证必须明确说明
 
