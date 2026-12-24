@@ -6,7 +6,7 @@
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/gameplay-handling`
 - **开发状态**：已完成 Gameplay Handling 中当前可接入项（F32、F33、F35、F36、F38）；F32、F33、F35、F36（前进/转向与停止拨桨）、F38 已通过游戏内手动测试；F36 后退划桨待复测；F34、F37 暂缓
-- **PR / 推送进度**：待创建
+- **PR / 推送进度**：已推送 `origin/feature/gameplay-handling`；PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/2（待审查）
 
 ## 处理记录
 
