@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/ApothicAttributesManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/ApothicAttributesManager.kt`
 - Mixin：
   - `mixin/feature/general/compatibility/apothic_attributes/ALCombatRulesMixin.java`
   - `mixin/feature/general/compatibility/apothic_attributes/EntityKineticBulletMixin.java`

@@ -16,9 +16,9 @@ TaCZ Tweaks 在 TaCZ 子弹每 tick 射线检测的基础上接管射线结果�
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletRayTracer.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletHandler.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/destroy_progress/*.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletRayTracer.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletHandler.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/destroy_progress/*.kt`
 - 接口：`mixininterface/feature/raytracer/IgnoringClipContext.java`、`RayTracingBullet.java`
 - Mixin：`mixin/feature/raytracer/BlockRayTraceMixin.java`、`ClipContextMixin.java`、`EntityKineticBulletMixin.java`
 

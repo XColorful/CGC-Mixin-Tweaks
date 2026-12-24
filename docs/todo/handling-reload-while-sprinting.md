@@ -11,13 +11,13 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.reloadWhileSprinting`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.reloadWhileSprinting`）
 - 属性：`registry/ModAttributes.kt`（`SPRINT_WHILE_RELOADING`）
 - Mixin：`mixin/feature/attribute/handling/sprint_while_reloading/LivingEntityAimMixin.java`、`LivingEntitySprintMixin.java`、`LocalPlayerSprintMixin.java`、`LocalPlayerMixinMixin.java`
 
 ## 接入 CGC 评估
 
-- CGC 已有对应配置：`Custom-Gun-Continued/core/src/main/java/dev/xcolorful/customgun/core/config/SyncConfig.java` 的 `ENABLE_SPRINT_WHILE_RELOADING`（`enableSprintWhileReloading_path`）。
+- CGC 已有对应配置：`core/src/main/java/dev/xcolorful/customgun/core/config/SyncConfig.java` 的 `ENABLE_SPRINT_WHILE_RELOADING`（`enableSprintWhileReloading_path`）。
 - 相关逻辑在 `core/entity/shooter/LivingShooterSprint.java`（`isIllegalSprintState`、`_doTickSprint`）与 `client/entity/shooter/LocalShooterSprint.java`；CGC 还提供 `ENABLE_SPRINT_WHILE_AIMING`。
 - 差异：CGC 该项默认值为 `false`，TaCZ Tweaks 默认值为 `true`。若想保持上游默认行为，可在整合包/配置中调整 CGC 的值，无需迁移实现。
 - 结论：CGC 原生已有，不需要迁移本功能。

@@ -1,4 +1,4 @@
-package dev.xcolorful.cgcmixin.tweaks.api.annotation;
+package dev.xcolorful.cgcmixin.tweaks.core.api.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Target;

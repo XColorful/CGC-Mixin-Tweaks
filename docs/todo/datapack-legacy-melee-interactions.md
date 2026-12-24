@@ -15,8 +15,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/MeleeInteraction.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/MeleeInteractionManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/MeleeInteraction.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/MeleeInteractionManager.kt`
 - Mixin：`mixin/feature/datapack/melee_interaction/ModernKineticGunItemMixin.java`（目标 TaCZ `ModernKineticGunItem`）
 - 关联兼容：`feature/general/compatibility/LRTacticalManager.kt`、`mixin/feature/general/compatibility/lrtactical/*`、`feature/destroy_progress/*`
 

@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.fireSelectInterruptsShooting`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.fireSelectInterruptsShooting`）
 - Mixin：`mixin/feature/gameplay/handling/fire_select_interrupts_shooting/LocalPlayerFireSelectMixin.java`
 
 ## 接入 CGC 评估

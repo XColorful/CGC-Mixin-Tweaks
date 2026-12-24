@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/gameplay/behaviour/RealisticInaccuracy.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/gameplay/behaviour/RealisticInaccuracy.kt`
 - Mixin：`mixin/feature/gameplay/behaviour/realistic_inaccuracy/ModernKineticGunScriptAPIMixin.java`
 - 依赖接口：`mixin/accessor/InaccuracyTypeAccessor.java`、`mixininterface/feature/synced_slide/SlideDataHolder.java`
 

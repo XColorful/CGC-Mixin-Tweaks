@@ -11,9 +11,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.disableWhileRowing`）
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/gameplay/behaviour/BoatRowing.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.disableWhileRowing`）
+- `src/main/kotlin/me/muksc/tacztweaks/feature/gameplay/behaviour/BoatRowing.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
 - 使用入口：`mixin/feature/disarm/**`
 
 ## 接入 CGC 评估

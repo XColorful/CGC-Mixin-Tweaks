@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.reloadInterruptsShooting`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.reloadInterruptsShooting`）
 - Mixin：
   - `mixin/feature/gameplay/handling/reload_interrupts_shooting/LivingEntityReloadMixin.java`
   - `mixin/feature/gameplay/handling/reload_interrupts_shooting/LocalPlayerReloadMixin.java`

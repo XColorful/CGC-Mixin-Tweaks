@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/LegendarySurvivalOverhaulManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/LegendarySurvivalOverhaulManager.kt`
 - Mixin：`mixin/feature/general/compatibility/lso/CommonForgeEventsMixin.java`
 - 依赖命中位置数据：`mixin/feature/raytracer/*`、`mixininterface/feature/raytracer/RayTracingBullet.java`
 

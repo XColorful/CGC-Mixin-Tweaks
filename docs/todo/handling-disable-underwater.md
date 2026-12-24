@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.disableUnderwater`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.disableUnderwater`）
 - Mixin：
   - `mixin/feature/gameplay/handling/disable_underwater/LivingEntityShootMixin.java`
   - `mixin/feature/gameplay/handling/disable_underwater/LocalPlayerShootMixin.java`

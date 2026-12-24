@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/MTSManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/MTSManager.kt`
 - Mixin：`mixin/feature/general/compatibility/mts/EntityUtilMixin.java`
 
 ## 不可直接接入说明

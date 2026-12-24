@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Visuals.tiltOnCrawl`、`ETiltOnCrawl`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Visuals.tiltOnCrawl`、`ETiltOnCrawl`）
 - Mixin：`mixin/feature/audio_and_visuals/visuals/tilt_on_crawl/GunAnimationStateContextMixin.java`
 
 ## 不可直接接入说明

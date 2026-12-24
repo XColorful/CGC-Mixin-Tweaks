@@ -2,7 +2,7 @@
 
 - **分类**：状态效果 / Gameplay
 - **配置项**：`gameplay.handling.disableWhileRowing`、`general.compatibility.cuffedCompat`
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（核心效果与枪械操作门控；`capability.enabled` 属性依赖 F03，`cuffedCompat` 依赖 F14，`disableWhileRowing` 依赖 F36，待对应功能迁移后接入）
 - **CGC 接入结论**：可接入
 
 ## 功能说明
@@ -15,9 +15,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
 - Mixin：
   - `mixin/feature/disarm/LivingEntity*.java`、`LocalPlayer*.java`、`RefitKeyMixin.java`、`InteractKeyMixin.java`
   - `mixin/feature/disarm/ClientMessageRefitGunMixin.java`、`ClientMessageUnloadAttachmentMixin.java`

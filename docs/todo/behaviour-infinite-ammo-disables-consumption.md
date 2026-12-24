@@ -11,8 +11,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Behaviour.infiniteAmmoDisablesConsumption`）
-- 源码：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/core/extension/TaCZExt.kt`（`hasCreativeAmmoBox`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Behaviour.infiniteAmmoDisablesConsumption`）
+- 源码：`src/main/kotlin/me/muksc/tacztweaks/core/extension/TaCZExt.kt`（`hasCreativeAmmoBox`）
 - Mixin：`mixin/feature/gameplay/behaviour/infinite_ammo_disables_consumption/LivingEntityAmmoCheckMixin.java`
 
 ## 接入 CGC 评估

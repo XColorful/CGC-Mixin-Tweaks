@@ -11,8 +11,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/PillagersGunManager.kt`
-- 调用方：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletHandler.kt`（`BulletHandler.handle` 遍历实体命中时调用 `shouldIgnoreEntity`）
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/PillagersGunManager.kt`
+- 调用方：`src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletHandler.kt`（`BulletHandler.handle` 遍历实体命中时调用 `shouldIgnoreEntity`）
 - 无独立 mixin（依赖 TaCZ Tweaks 自己的射线追踪流程）
 
 ## 不可直接接入说明

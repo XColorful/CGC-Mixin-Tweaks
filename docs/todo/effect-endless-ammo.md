@@ -2,7 +2,7 @@
 
 - **分类**：状态效果 / Gameplay
 - **配置项**：无（状态效果 `tacztweaks:endless_ammo`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移
 - **CGC 接入结论**：可接入
 
 ## 功能说明
@@ -11,9 +11,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
-- `TaCZ Tweaks/src/main/java/me/muksc/tacztweaks/mixin/feature/effect/endless_ammo/LivingEntityAmmoCheckMixin.java`
+- `src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
+- `src/main/java/me/muksc/tacztweaks/mixin/feature/effect/endless_ammo/LivingEntityAmmoCheckMixin.java`
 
 ## 接入 CGC 评估
 

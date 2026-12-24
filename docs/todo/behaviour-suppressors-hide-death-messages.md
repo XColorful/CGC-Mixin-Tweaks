@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Behaviour.suppressorsHideDeathMessages`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Behaviour.suppressorsHideDeathMessages`）
 - Mixin：
   - `mixin/feature/gameplay/behaviour/suppressors_hide_death_messages/EntityKineticBulletMixin.java`
   - `ServerPlayerMixin.java`

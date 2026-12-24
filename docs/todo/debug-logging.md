@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Debug`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Debug`）
 - 使用点：
   - `feature/datapack/legacy/manager/BaseDataManager.kt`
   - `BulletInteractionManager.kt`、`BulletParticlesManager.kt`、`BulletSoundsManager.kt`、`MeleeInteractionManager.kt`

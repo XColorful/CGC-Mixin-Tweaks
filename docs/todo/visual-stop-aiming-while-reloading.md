@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Visuals.stopAimingWhileReloading`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Visuals.stopAimingWhileReloading`）
 - Mixin：`mixin/feature/audio_and_visuals/visuals/stop_aiming_while_reloading/LocalPlayerAimMixin.java`
 
 ## 接入 CGC 评估

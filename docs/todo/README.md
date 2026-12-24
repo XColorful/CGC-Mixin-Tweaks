@@ -1,14 +1,14 @@
-# TaCZ Tweaks 功能迁移评估
+# CGC Mixin Tweaks 功能迁移评估
 
-本目录逐项记录 [TaCZ Tweaks](https://github.com/MUKSC/TaCZTweaks) 的功能、源码位置，以及能否接入 CGC（Custom Gun Continued）的评估结论。根目录 [TODO.md](../../TODO.md) 是按模块排列的索引。
+本目录逐项记录上游 [TaCZ Tweaks](https://github.com/MUKSC/TaCZTweaks) 的功能、源码位置，以及迁入 CGC Mixin Tweaks / CGC（Custom Gun Continued）的评估结论。根目录 [TODO.md](../../TODO.md) 是按模块排列的索引。
 
 ## 基线
 
-- TaCZ Tweaks：`D:\Github\TaCZTweaks`，`v3` 分支，`gradle.properties` 版本 `3.0.0-alpha.12`
-- CGC：`D:\Github\Custom-Gun-Continued`，`core1.20.1` 分支
-- CGC Mixin Tweaks：`D:\Github\CGC-Mixin-Tweaks`，本仓库，目前仅有基础骨架，所有迁移项尚未开工
+- 上游 TaCZ Tweaks：[MUKSC/TaCZTweaks](https://github.com/MUKSC/TaCZTweaks)，`v3` 分支，`gradle.properties` 版本 `3.0.0-alpha.12`
+- CGC：[XColorful/Custom-Gun-Continued](https://github.com/XColorful/Custom-Gun-Continued)，`core1.20.1` 分支
+- CGC Mixin Tweaks：本仓库，迁移状态见 [TODO.md](../../TODO.md)
 
-下文用 `TaCZTweaks/...` 与 `Custom-Gun-Continued/...` 指代各自仓库相对路径。
+文中 `TaCZ Tweaks 源码位置` 下的路径相对于上游 TaCZ Tweaks 仓库根目录；CGC 侧路径相对于 CGC 仓库根目录。
 
 ## 结论口径
 

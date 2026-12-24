@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Visuals.smootherCrawlAnimation`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Visuals.smootherCrawlAnimation`）
 - Mixin：`mixin/feature/audio_and_visuals/visuals/smoother_crawl_animation/PlayerRendererMixin.java`
 
 ## 接入 CGC 评估

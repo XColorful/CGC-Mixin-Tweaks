@@ -1,140 +1,143 @@
 # TODO
 
-TaCZ Tweaks（`v3` 分支 `3.0.0-alpha.12`）功能统计与 CGC 接入评估。
+CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功能统计与 CGC 接入评估。
 
 状态说明：
 
-- **待办**：尚未在 CGC Mixin Addon 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。简述末尾标注“部分可接入”者，表示仅部分环节可直接接入，其余需按 CGC 自身结构另做处理。
-- **CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
-- **阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
-- **不适用**：不属于 CGC 迁移范围（上游 V3 已移除，或仅服务于 TaCZ 原版/Crawl 体系）。
+- **⚠️ 待办**：尚未在 CGC Mixin Tweaks 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。简述末尾标注“部分可接入”者，表示仅部分环节可直接接入，其余需按 CGC 自身结构另做处理。
+- **✅ 已完成**：已在本仓库实现。
+- **✅ CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
+- **❌ 阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
+- **❌ 不适用**：不属于 CGC 迁移范围（上游 V3 已移除，或仅服务于 TaCZ 原版/Crawl 体系）。
 
 每个功能的详细说明、源码位置与接入判断见 `docs/todo/` 下对应文档。
+
+各分支的处理记录、待测试项、测试状态与 PR 进度见 `docs/branchs/`（文件名对应分支名，如 [feature/status-effects-and-command](docs/branchs/feature/status-effects-and-command.md)）。
 
 ## 基础设施
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F01 | [配置系统（YACL / JSON / 服务端同步 / 迁移）](docs/todo/config-system.md) | 待办 | 5 类配置定义、YACL 配置界面、JSON 持久化、服务端同步与 V1 迁移 |
-| F02 | [网络消息与同步框架](docs/todo/network-messages.md) | 待办 | C2S / S2C 消息与配置、声音广播、状态同步 |
-| F03 | [自定义属性系统](docs/todo/attributes.md) | 待办 | 注册枪械相关属性与布尔能力属性，供行为与兼容读取 |
+| F01 | [配置系统（YACL / JSON / 服务端同步 / 迁移）](docs/todo/config-system.md) | ⚠️ 待办 | 5 类配置定义、YACL 配置界面、JSON 持久化、服务端同步与 V1 迁移 |
+| F02 | [网络消息与同步框架](docs/todo/network-messages.md) | ⚠️ 待办 | C2S / S2C 消息与配置、声音广播、状态同步 |
+| F03 | [自定义属性系统](docs/todo/attributes.md) | ⚠️ 待办 | 注册枪械相关属性与布尔能力属性，供行为与兼容读取 |
 
 ## 状态效果与指令
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F04 | [缴械效果（Disarm）](docs/todo/effect-disarm.md) | 待办 | 状态效果：禁用持枪、射击、换弹等枪械操作 |
-| F05 | [无尽弹药效果（Endless Ammo）](docs/todo/effect-endless-ammo.md) | 待办 | 状态效果：消耗型弹药 / 弹匣换弹不扣除物品 |
-| F06 | [指令 `/tacztweaks refill_ammo`](docs/todo/command-refill-ammo.md) | 待办 | 补满目标玩家枪械弹药 |
+| F04 | [缴械效果（Disarm）](docs/todo/effect-disarm.md) | ✅ 已完成 | 状态效果：禁用持枪、射击、换弹等枪械操作 |
+| F05 | [无尽弹药效果（Endless Ammo）](docs/todo/effect-endless-ammo.md) | ✅ 已完成 | 状态效果：消耗型弹药 / 弹匣换弹不扣除物品 |
+| F06 | [指令 `/cgcmtweaks refill_ammo`](docs/todo/command-refill-ammo.md) | ✅ 已完成 | 补满目标玩家枪械弹药 |
 
 ## 按键动作
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F07 | [卸弹（Unload）](docs/todo/key-unload.md) | 待办 | 按键卸出弹匣 / 枪膛子弹（部分可接入） |
-| F08 | [降低灵敏度（Reduce Sensitivity）](docs/todo/key-reduce-sensitivity.md) | 待办 | 按住 / 切换降低鼠标灵敏度，可选瞄准时禁用 |
-| F09 | [倾斜枪械（Tilt Gun）](docs/todo/key-tilt-gun.md) | 待办 | 按键倾斜枪械，可选取消冲刺与降低灵敏度（部分可接入） |
+| F07 | [卸弹（Unload）](docs/todo/key-unload.md) | ⚠️ 待办 | 按键卸出弹匣 / 枪膛子弹（部分可接入） |
+| F08 | [降低灵敏度（Reduce Sensitivity）](docs/todo/key-reduce-sensitivity.md) | ⚠️ 待办 | 按住 / 切换降低鼠标灵敏度，可选瞄准时禁用 |
+| F09 | [倾斜枪械（Tilt Gun）](docs/todo/key-tilt-gun.md) | ⚠️ 待办 | 按键倾斜枪械，可选取消冲刺与降低灵敏度（部分可接入） |
 
 ## 模组兼容
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F10 | [强制禁用 Crawl](docs/todo/compat-force-disable-crawl.md) | 不适用 | 关闭 TaCZ Crawl 相关兼容行为；CGC 使用原生 Prone 体系与对应配置 |
-| F11 | [FirstAid 兼容](docs/todo/compat-firstaid.md) | 阻塞 | 按身体部位伤害 / 护甲与枪械伤害联动 |
-| F12 | [Legendary Survival Overhaul 兼容](docs/todo/compat-lso.md) | 阻塞 | 水分、体温等生存状态与枪械操作联动 |
-| F13 | [Apothic Attributes 兼容](docs/todo/compat-apothic-attributes.md) | 阻塞 | 将枪械属性接入 Apothic Attributes |
-| F14 | [Cuffed 兼容](docs/todo/compat-cuffed.md) | 待办 | 被铐住时禁用枪械（需配合 Disarm 实现） |
-| F15 | [Valkyrien Skies 兼容](docs/todo/compat-valkyrien-skies.md) | 阻塞 | 载具世界内射线 / 物理坐标处理 |
-| F16 | [Sable / Create Aeronautics 兼容](docs/todo/compat-sable.md) | 阻塞 | 子世界射线、爆炸与物理兼容 |
-| F17 | [Immersive Vehicles (MTS) 兼容](docs/todo/compat-mts.md) | 阻塞 | 枪击载具部件时的伤害修正 |
-| F18 | [Pillagers Gun 兼容](docs/todo/compat-pillagers-gun.md) | 阻塞 | 掠夺者枪械与 TaCZ 枪械互操作 |
-| F19 | [LRTactical 兼容](docs/todo/compat-lrtactical.md) | 阻塞 | LRTactical 武器与 TaCZ 枪械互操作 |
+| F10 | [强制禁用 Crawl](docs/todo/compat-force-disable-crawl.md) | ❌ 不适用 | 关闭 TaCZ Crawl 相关兼容行为；CGC 使用原生 Prone 体系与对应配置 |
+| F11 | [FirstAid 兼容](docs/todo/compat-firstaid.md) | ❌ 阻塞 | 按身体部位伤害 / 护甲与枪械伤害联动 |
+| F12 | [Legendary Survival Overhaul 兼容](docs/todo/compat-lso.md) | ❌ 阻塞 | 水分、体温等生存状态与枪械操作联动 |
+| F13 | [Apothic Attributes 兼容](docs/todo/compat-apothic-attributes.md) | ❌ 阻塞 | 将枪械属性接入 Apothic Attributes |
+| F14 | [Cuffed 兼容](docs/todo/compat-cuffed.md) | ⚠️ 待办 | 被铐住时禁用枪械（需配合 Disarm 实现） |
+| F15 | [Valkyrien Skies 兼容](docs/todo/compat-valkyrien-skies.md) | ❌ 阻塞 | 载具世界内射线 / 物理坐标处理 |
+| F16 | [Sable / Create Aeronautics 兼容](docs/todo/compat-sable.md) | ❌ 阻塞 | 子世界射线、爆炸与物理兼容 |
+| F17 | [Immersive Vehicles (MTS) 兼容](docs/todo/compat-mts.md) | ❌ 阻塞 | 枪击载具部件时的伤害修正 |
+| F18 | [Pillagers Gun 兼容](docs/todo/compat-pillagers-gun.md) | ❌ 阻塞 | 掠夺者枪械与 TaCZ 枪械互操作 |
+| F19 | [LRTactical 兼容](docs/todo/compat-lrtactical.md) | ❌ 阻塞 | LRTactical 武器与 TaCZ 枪械互操作 |
 
 ## 修复
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F20 | [第三人称持枪渲染修复](docs/todo/fix-third-person-gun-rendering.md) | 阻塞 | 第三人称枪械 / 手臂渲染纠正 |
-| F21 | [配件兼容性检查修复](docs/todo/fix-attachment-compatibility-check.md) | 待办 | 修复配件槽兼容性判定（部分可接入） |
-| F22 | [禁用子弹剔除（Disable Bullet Culling）](docs/todo/fix-disable-bullet-culling.md) | 待办 | 避免子弹因视锥剔除消失（部分可接入，CGC 侧已有处理需核对） |
-| F23 | [枪械工作台界面崩溃修复](docs/todo/fix-gun-smith-table-crash.md) | 待办 | 修复 GunSmithTable 界面崩溃（部分可接入，CGC 界面实现不同） |
-| F24 | [射击动画抖动修复](docs/todo/fix-jittery-shooting-animation.md) | 阻塞 | 修复第一人称射击动画抖动（依赖 PlayerAnimator） |
-| F25 | [爬行冷却修复（遗留）](docs/todo/legacy-crawl-cooldown-fix.md) | 不适用 | 上游 V3 已无对应配置与代码 |
+| F20 | [第三人称持枪渲染修复](docs/todo/fix-third-person-gun-rendering.md) | ❌ 阻塞 | 第三人称枪械 / 手臂渲染纠正 |
+| F21 | [配件兼容性检查修复](docs/todo/fix-attachment-compatibility-check.md) | ⚠️ 待办 | 修复配件槽兼容性判定（部分可接入） |
+| F22 | [禁用子弹剔除（Disable Bullet Culling）](docs/todo/fix-disable-bullet-culling.md) | ⚠️ 待办 | 避免子弹因视锥剔除消失（部分可接入，CGC 侧已有处理需核对） |
+| F23 | [枪械工作台界面崩溃修复](docs/todo/fix-gun-smith-table-crash.md) | ⚠️ 待办 | 修复 GunSmithTable 界面崩溃（部分可接入，CGC 界面实现不同） |
+| F24 | [射击动画抖动修复](docs/todo/fix-jittery-shooting-animation.md) | ❌ 阻塞 | 修复第一人称射击动画抖动（依赖 PlayerAnimator） |
+| F25 | [爬行冷却修复（遗留）](docs/todo/legacy-crawl-cooldown-fix.md) | ❌ 不适用 | 上游 V3 已无对应配置与代码 |
 
 ## 杂项
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F26 | [动态配件槽（Dynamic Attachment Slots）](docs/todo/misc-dynamic-attachment-slots.md) | 待办 | 按槽位类型动态开放 / 隐藏配件槽 |
-| F27 | [RPS 显示（RPM → RPS）](docs/todo/misc-rps.md) | 待办 | 射速以 RPS 显示替代 RPM |
-| F28 | [始终按手持物品过滤（遗留）](docs/todo/legacy-always-filter-by-item-in-hand.md) | 不适用 | 旧版工作台过滤项；上游 V3 已移除，CGC 已有 `AUTO_SELECT_GUN_SMITH_TABLE_FILTER` |
-| F29 | [调试日志开关](docs/todo/debug-logging.md) | 阻塞 | 旧版数据包各管理器的调试日志开关，依附缺失的数据包系统 |
+| F26 | [动态配件槽（Dynamic Attachment Slots）](docs/todo/misc-dynamic-attachment-slots.md) | ⚠️ 待办 | 按槽位类型动态开放 / 隐藏配件槽 |
+| F27 | [RPS 显示（RPM → RPS）](docs/todo/misc-rps.md) | ⚠️ 待办 | 射速以 RPS 显示替代 RPM |
+| F28 | [始终按手持物品过滤（遗留）](docs/todo/legacy-always-filter-by-item-in-hand.md) | ❌ 不适用 | 旧版工作台过滤项；上游 V3 已移除，CGC 已有 `AUTO_SELECT_GUN_SMITH_TABLE_FILTER` |
+| F29 | [调试日志开关](docs/todo/debug-logging.md) | ❌ 阻塞 | 旧版数据包各管理器的调试日志开关，依附缺失的数据包系统 |
 
 ## Gameplay Handling
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F30 | [冲刺时射击](docs/todo/handling-shoot-while-sprinting.md) | CGC 已内置 | 对应 `SyncConfig.ENABLE_SPRINT_WHILE_SHOOTING`（默认 true） |
-| F31 | [冲刺时换弹](docs/todo/handling-reload-while-sprinting.md) | CGC 已内置 | CGC 已有对应配置（上游默认 true，CGC 默认 false） |
-| F32 | [换弹打断射击](docs/todo/handling-reload-interrupts-shooting.md) | 待办 | 换弹开始时中断射击流程 |
-| F33 | [切换开火模式打断射击](docs/todo/handling-fire-select-interrupts-shooting.md) | 待办 | 切换开火模式时中断射击流程 |
-| F34 | [手动拉栓（Manual Bolting）](docs/todo/handling-manual-bolting.md) | 待办 | 显式拉栓（禁用 / 启用 / 仅按键模式）与 Bolt 按键 |
-| F35 | [水下禁用枪械](docs/todo/handling-disable-underwater.md) | 待办 | 水下禁止射击、换弹等操作 |
-| F36 | [划船时禁用枪械](docs/todo/handling-disable-while-rowing.md) | 待办 | 乘船划桨时禁用枪械操作 |
-| F37 | [趴下移动时禁用射击](docs/todo/handling-disable-while-moving-prone.md) | 待办 | 趴下移动时禁止射击（部分可接入） |
-| F38 | [冒险模式禁用改装](docs/todo/handling-disable-refit-on-adventure.md) | 待办 | 冒险模式禁止枪械改装 |
+| F30 | [冲刺时射击](docs/todo/handling-shoot-while-sprinting.md) | ✅ CGC 已内置 | 对应 `SyncConfig.ENABLE_SPRINT_WHILE_SHOOTING`（默认 true） |
+| F31 | [冲刺时换弹](docs/todo/handling-reload-while-sprinting.md) | ✅ CGC 已内置 | CGC 已有对应配置（上游默认 true，CGC 默认 false） |
+| F32 | [换弹打断射击](docs/todo/handling-reload-interrupts-shooting.md) | ⚠️ 待办 | 换弹开始时中断射击流程 |
+| F33 | [切换开火模式打断射击](docs/todo/handling-fire-select-interrupts-shooting.md) | ⚠️ 待办 | 切换开火模式时中断射击流程 |
+| F34 | [手动拉栓（Manual Bolting）](docs/todo/handling-manual-bolting.md) | ⚠️ 待办 | 显式拉栓（禁用 / 启用 / 仅按键模式）与 Bolt 按键 |
+| F35 | [水下禁用枪械](docs/todo/handling-disable-underwater.md) | ⚠️ 待办 | 水下禁止射击、换弹等操作 |
+| F36 | [划船时禁用枪械](docs/todo/handling-disable-while-rowing.md) | ⚠️ 待办 | 乘船划桨时禁用枪械操作 |
+| F37 | [趴下移动时禁用射击](docs/todo/handling-disable-while-moving-prone.md) | ⚠️ 待办 | 趴下移动时禁止射击（部分可接入） |
+| F38 | [冒险模式禁用改装](docs/todo/handling-disable-refit-on-adventure.md) | ⚠️ 待办 | 冒险模式禁止枪械改装 |
 
 ## Gameplay Behaviour
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F39 | [真实化散布（Realistic Inaccuracy）](docs/todo/behaviour-realistic-inaccuracy.md) | 待办 | 按移动、姿态、瞄准等状态计算更真实的散布（部分可接入） |
-| F40 | [倾斜机制重做（Tilt Rework）](docs/todo/behaviour-tilt-rework.md) | 待办 | 倾斜状态与瞄准、散布、动画联动（部分可接入） |
-| F41 | [弹匣式换弹（Magazine-Style Reloading）](docs/todo/behaviour-magazine-style-reloading.md) | 待办 | 丢弃剩余弹匣并按新弹匣装填，含枪械排除列表 |
-| F42 | [消音器隐藏死亡消息](docs/todo/behaviour-suppressors-hide-death-messages.md) | 待办 | 消音武器击杀不发送带武器名的死亡消息（部分可接入） |
-| F43 | [枪弹保护附魔（Bullet Protection）](docs/todo/behaviour-bullet-protection.md) | 待办 | 1.20.1 的枪弹减伤附魔 |
-| F44 | [末影人躲避子弹](docs/todo/behaviour-endermen-evade-bullets.md) | 待办 | 末影人传送躲避开飞来的子弹（部分可接入） |
-| F45 | [无限弹药底部弹匣](docs/todo/behaviour-infinite-ammo-disables-consumption.md) | 待办 | 创造 / 无限弹药换弹时不消耗弹匣（部分可接入） |
+| F39 | [真实化散布（Realistic Inaccuracy）](docs/todo/behaviour-realistic-inaccuracy.md) | ⚠️ 待办 | 按移动、姿态、瞄准等状态计算更真实的散布（部分可接入） |
+| F40 | [倾斜机制重做（Tilt Rework）](docs/todo/behaviour-tilt-rework.md) | ⚠️ 待办 | 倾斜状态与瞄准、散布、动画联动（部分可接入） |
+| F41 | [弹匣式换弹（Magazine-Style Reloading）](docs/todo/behaviour-magazine-style-reloading.md) | ⚠️ 待办 | 丢弃剩余弹匣并按新弹匣装填，含枪械排除列表 |
+| F42 | [消音器隐藏死亡消息](docs/todo/behaviour-suppressors-hide-death-messages.md) | ⚠️ 待办 | 消音武器击杀不发送带武器名的死亡消息（部分可接入） |
+| F43 | [枪弹保护附魔（Bullet Protection）](docs/todo/behaviour-bullet-protection.md) | ⚠️ 待办 | 1.20.1 的枪弹减伤附魔 |
+| F44 | [末影人躲避子弹](docs/todo/behaviour-endermen-evade-bullets.md) | ⚠️ 待办 | 末影人传送躲避开飞来的子弹（部分可接入） |
+| F45 | [无限弹药底部弹匣](docs/todo/behaviour-infinite-ammo-disables-consumption.md) | ⚠️ 待办 | 创造 / 无限弹药换弹时不消耗弹匣（部分可接入） |
 
 ## Crawl / Slide
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F46 | [动态俯仰限制（Dynamic Pitch Limit）](docs/todo/crawl-dynamic-pitch-limit.md) | 待办 | 爬行时动态限制俯仰角（部分可接入） |
-| F47 | [同步滑铲状态（Synced Slide）](docs/todo/synced-slide.md) | 阻塞 | 同步玩家滑铲状态供其他端与逻辑使用 |
+| F46 | [动态俯仰限制（Dynamic Pitch Limit）](docs/todo/crawl-dynamic-pitch-limit.md) | ⚠️ 待办 | 爬行时动态限制俯仰角（部分可接入） |
+| F47 | [同步滑铲状态（Synced Slide）](docs/todo/synced-slide.md) | ❌ 阻塞 | 同步玩家滑铲状态供其他端与逻辑使用 |
 
 ## Audio and Visuals
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F48 | [声音系统：混为单声道（Mix to Mono）](docs/todo/audio-mix-to-mono.md) | 待办 | 将立体声枪声混为单声道（部分可接入） |
-| F49 | [广播第一人称枪声](docs/todo/audio-broadcast-first-person-gun-sounds.md) | 待办 | 向其他玩家广播第一人称视角枪声 |
-| F50 | [强制第一人称射击音](docs/todo/audio-force-first-person-shooting-sound.md) | 待办 | 统一使用第一人称射击音效（部分可接入） |
-| F51 | [强制默认命中与击杀音效](docs/todo/audio-force-default-hit-and-kill-sounds.md) | 待办 | 命中 / 击杀音效强制使用默认音效（部分可接入） |
-| F52 | [抑制命中 / 爆头 / 击杀音效](docs/todo/audio-suppress-hit-sounds.md) | 待办 | 分别关闭三类反馈音效（部分可接入） |
-| F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | 待办 | 换弹期间退出 ADS |
-| F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | 待办 | 拉栓期间退出 ADS |
-| F55 | [爬行时倾斜枪械](docs/todo/visual-tilt-on-crawl.md) | 阻塞 | 爬行状态触发枪械倾斜 |
-| F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | 待办 | 平滑爬行视角 / 动画过渡（部分可接入） |
-| F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | 待办 | 操作中断时取消检视动画 |
-| F58 | [隐藏命中标记](docs/todo/visual-hide-hit-markers.md) | 待办 | 隐藏准星命中标记（部分可接入） |
+| F48 | [声音系统：混为单声道（Mix to Mono）](docs/todo/audio-mix-to-mono.md) | ⚠️ 待办 | 将立体声枪声混为单声道（部分可接入） |
+| F49 | [广播第一人称枪声](docs/todo/audio-broadcast-first-person-gun-sounds.md) | ⚠️ 待办 | 向其他玩家广播第一人称视角枪声 |
+| F50 | [强制第一人称射击音](docs/todo/audio-force-first-person-shooting-sound.md) | ⚠️ 待办 | 统一使用第一人称射击音效（部分可接入） |
+| F51 | [强制默认命中与击杀音效](docs/todo/audio-force-default-hit-and-kill-sounds.md) | ⚠️ 待办 | 命中 / 击杀音效强制使用默认音效（部分可接入） |
+| F52 | [抑制命中 / 爆头 / 击杀音效](docs/todo/audio-suppress-hit-sounds.md) | ⚠️ 待办 | 分别关闭三类反馈音效（部分可接入） |
+| F53 | [换弹时停止瞄准](docs/todo/visual-stop-aiming-while-reloading.md) | ⚠️ 待办 | 换弹期间退出 ADS |
+| F54 | [拉栓时停止瞄准](docs/todo/visual-stop-aiming-while-bolting.md) | ⚠️ 待办 | 拉栓期间退出 ADS |
+| F55 | [爬行时倾斜枪械](docs/todo/visual-tilt-on-crawl.md) | ❌ 阻塞 | 爬行状态触发枪械倾斜 |
+| F56 | [更平滑的爬行动画](docs/todo/visual-smoother-crawl-animation.md) | ⚠️ 待办 | 平滑爬行视角 / 动画过渡（部分可接入） |
+| F57 | [取消检视（Cancel Inspection）](docs/todo/visual-cancel-inspection.md) | ⚠️ 待办 | 操作中断时取消检视动画 |
+| F58 | [隐藏命中标记](docs/todo/visual-hide-hit-markers.md) | ⚠️ 待办 | 隐藏准星命中标记（部分可接入） |
 
 ## Balancing
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F59 | [全局属性修正器（26 组 addend / multiplier / function）](docs/todo/balancing-modifiers.md) | 待办 | 对枪械属性全局叠加、乘积与 Lua 函数修正（部分可接入） |
+| F59 | [全局属性修正器（26 组 addend / multiplier / function）](docs/todo/balancing-modifiers.md) | ⚠️ 待办 | 对枪械属性全局叠加、乘积与 Lua 函数修正（部分可接入） |
 
 ## DataPack 与枪射物系统
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F60 | [数据包 V3：Bullet Interaction 注册表](docs/todo/datapack-bullet-interactions-v3.md) | 阻塞 | 已注册数据包注册表但无运行时调用方（上游半成品） |
-| F61 | [数据包（旧版）：Bullet Interactions](docs/todo/datapack-legacy-bullet-interactions.md) | 阻塞 | 子弹命中方块 / 实体的数据驱动交互 |
-| F62 | [数据包（旧版）：Bullet Particles](docs/todo/datapack-legacy-bullet-particles.md) | 阻塞 | 命中时数据驱动粒子效果 |
-| F63 | [数据包（旧版）：Bullet Sounds](docs/todo/datapack-legacy-bullet-sounds.md) | 阻塞 | 命中、空气声等数据驱动音效（含 airspace） |
-| F64 | [数据包（旧版）：Melee Interactions](docs/todo/datapack-legacy-melee-interactions.md) | 阻塞 | 近战命中的数据驱动交互 |
-| F65 | [数据包：自定义盾牌交互](docs/todo/datapack-custom-shield.md) | 阻塞 | 盾牌格挡的自定义结果（伤害 / 击退 / 耐久 / 禁用时长） |
-| F66 | [射线追踪改造（Raytracer）](docs/todo/raytracer.md) | 阻塞 | 接管子弹方块 / 实体射线以逐次处理穿透与交互 |
-| F67 | [方块破坏进度（Destroy Progress）](docs/todo/destroy-progress.md) | 阻塞 | 子弹伤害按进度逐步破坏方块并广播裂纹 |
-| F68 | [声音物理评估（Sound Physics）](docs/todo/sound-physics-evaluate.md) | 待办 | 结合 Sound Physics Remastered 评估 airspace 声音（部分可接入） |
+| F60 | [数据包 V3：Bullet Interaction 注册表](docs/todo/datapack-bullet-interactions-v3.md) | ❌ 阻塞 | 已注册数据包注册表但无运行时调用方（上游半成品） |
+| F61 | [数据包（旧版）：Bullet Interactions](docs/todo/datapack-legacy-bullet-interactions.md) | ❌ 阻塞 | 子弹命中方块 / 实体的数据驱动交互 |
+| F62 | [数据包（旧版）：Bullet Particles](docs/todo/datapack-legacy-bullet-particles.md) | ❌ 阻塞 | 命中时数据驱动粒子效果 |
+| F63 | [数据包（旧版）：Bullet Sounds](docs/todo/datapack-legacy-bullet-sounds.md) | ❌ 阻塞 | 命中、空气声等数据驱动音效（含 airspace） |
+| F64 | [数据包（旧版）：Melee Interactions](docs/todo/datapack-legacy-melee-interactions.md) | ❌ 阻塞 | 近战命中的数据驱动交互 |
+| F65 | [数据包：自定义盾牌交互](docs/todo/datapack-custom-shield.md) | ❌ 阻塞 | 盾牌格挡的自定义结果（伤害 / 击退 / 耐久 / 禁用时长） |
+| F66 | [射线追踪改造（Raytracer）](docs/todo/raytracer.md) | ❌ 阻塞 | 接管子弹方块 / 实体射线以逐次处理穿透与交互 |
+| F67 | [方块破坏进度（Destroy Progress）](docs/todo/destroy-progress.md) | ❌ 阻塞 | 子弹伤害按进度逐步破坏方块并广播裂纹 |
+| F68 | [声音物理评估（Sound Physics）](docs/todo/sound-physics-evaluate.md) | ⚠️ 待办 | 结合 Sound Physics Remastered 评估 airspace 声音（部分可接入） |

@@ -14,9 +14,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/synced_slide/SyncedSlide.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/network/message/ClientMessagePlayerShouldSlide.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/mixininterface/feature/synced_slide/SlideDataHolder.java`（及 `mixininterop/SlideDataHolder.kt`）
+- `src/main/kotlin/me/muksc/tacztweaks/feature/synced_slide/SyncedSlide.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/network/message/ClientMessagePlayerShouldSlide.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/mixininterface/feature/synced_slide/SlideDataHolder.java`（及 `mixininterop/SlideDataHolder.kt`）
 - Mixin：`mixin/feature/synced_slide/LivingEntityMixin.java`、`LocalPlayerMixin.java`
 - 使用方：`feature/gameplay/behaviour/RealisticInaccuracy.kt`、`tilt_rework/*`、`client/input/TiltGunKey.kt`
 

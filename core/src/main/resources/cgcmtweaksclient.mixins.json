@@ -3,7 +3,16 @@
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmtweaks.refmap.json",
-  "client": [],
+  "client": [
+    "accessor.LocalShooterAspectAccessor",
+    "feature.disarm.LocalShooterAimMixin",
+    "feature.disarm.LocalShooterBoltMixin",
+    "feature.disarm.LocalShooterInspectMixin",
+    "feature.disarm.LocalShooterMeleeMixin",
+    "feature.disarm.LocalShooterReloadMixin",
+    "feature.disarm.LocalShooterSwitchFireModeMixin",
+    "feature.disarm.LocalShooterZoomMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
