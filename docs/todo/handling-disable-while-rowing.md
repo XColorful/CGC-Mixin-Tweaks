@@ -2,12 +2,12 @@
 
 - **分类**：Gameplay / Handling
 - **配置项**：`gameplay.handling.disableWhileRowing`（默认 `false`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `gameplay.handling.disableWhileRowing`，默认 `false`；`DisarmManager` 合并乘船拨桨判定，沿用既有双端枪械操作门控；额外补充后退划桨判定）
 - **CGC 接入结论**：可接入
 
 ## 功能说明
 
-玩家正在划船（乘坐 Boat 且正在拨桨）时禁止使用枪械。实现上检测 `controlledVehicle as? Boat` 的 `getPaddleState(0/1)`，结果由 `DisarmManager` 合并进禁枪状态，统一拦截射击、换弹、瞄准、拉栓、近战、检视、改装等操作。
+玩家正在划船（乘坐 Boat 且正在拨桨）时禁止使用枪械。实现上检测 `controlledVehicle as? Boat` 的 `getPaddleState(0/1)`，并额外在乘坐 Boat 时通过 `LivingEntity#zza < 0` 判定后退划桨输入（原版 `Boat#controlBoat` 只在前进/转向时设置 `paddleState`，后退不会反映在桨状态中），结果由 `DisarmManager` 合并进禁枪状态，统一拦截射击、换弹、瞄准、拉栓、近战、检视、改装等操作。
 
 ## TaCZ Tweaks 源码位置
 

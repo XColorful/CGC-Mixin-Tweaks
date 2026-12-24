@@ -2,7 +2,7 @@
 
 - **分类**：Gameplay / Handling
 - **配置项**：`gameplay.handling.disableUnderwater`（默认 `false`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `gameplay.handling.disableUnderwater`，默认 `false`；混入 `LivingShooterShoot#isIllegalShootState` 覆盖双端射击入口）
 - **CGC 接入结论**：可接入
 
 ## 功能说明

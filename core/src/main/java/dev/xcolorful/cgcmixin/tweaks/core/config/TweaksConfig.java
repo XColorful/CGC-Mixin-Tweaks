@@ -1,0 +1,77 @@
+package dev.xcolorful.cgcmixin.tweaks.core.config;
+
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
+import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
+
+/**
+ * 本模组配置定义，复用 CGC 的配置构建器接口，由平台层在模组构造阶段注册
+ */
+@NeedHumanReview
+@PureAiGenerated
+public final class TweaksConfig {
+    public static IModConfigSpec<Boolean> RELOAD_INTERRUPTS_SHOOTING;
+    public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
+    public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
+    public static IModConfigSpec<Boolean> DISABLE_WHILE_ROWING;
+    public static IModConfigSpec<Boolean> DISABLE_REFIT_ON_ADVENTURE;
+
+    private TweaksConfig() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void init(IModConfigSpecBuilder builder) {
+        builder.startBuild("gameplay");
+        builder.startBuild("handling");
+
+        builder.addComment("Allow reloading to start while shooting or during the shoot cooldown");
+        RELOAD_INTERRUPTS_SHOOTING = builder.addConfig("reloadInterruptsShooting", true);
+
+        builder.addComment("Allow switching fire mode while shooting");
+        FIRE_SELECT_INTERRUPTS_SHOOTING = builder.addConfig("fireSelectInterruptsShooting", true);
+
+        builder.addComment("Disable shooting while the shooter is underwater");
+        DISABLE_UNDERWATER = builder.addConfig("disableUnderwater", false);
+
+        builder.addComment("Disable gun handling while rowing a boat");
+        DISABLE_WHILE_ROWING = builder.addConfig("disableWhileRowing", false);
+
+        builder.addComment("Disable gun refitting in Adventure mode");
+        DISABLE_REFIT_ON_ADVENTURE = builder.addConfig("disableRefitOnAdventure", false);
+
+        builder.finishBuild();
+        builder.finishBuild();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean reloadInterruptsShooting() {
+        return RELOAD_INTERRUPTS_SHOOTING != null && RELOAD_INTERRUPTS_SHOOTING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean fireSelectInterruptsShooting() {
+        return FIRE_SELECT_INTERRUPTS_SHOOTING != null && FIRE_SELECT_INTERRUPTS_SHOOTING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean disableUnderwater() {
+        return DISABLE_UNDERWATER != null && DISABLE_UNDERWATER.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean disableWhileRowing() {
+        return DISABLE_WHILE_ROWING != null && DISABLE_WHILE_ROWING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean disableRefitOnAdventure() {
+        return DISABLE_REFIT_ON_ADVENTURE != null && DISABLE_REFIT_ON_ADVENTURE.get();
+    }
+}

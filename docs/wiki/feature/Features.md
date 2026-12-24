@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.1
+> wiki 版本：`0.0.0`.7
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -12,6 +12,23 @@
 | F04 | 缴械效果（Disarm） | 注册状态效果 `cgcmtweaks:disarm`。持有期间服务端与客户端均禁止瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸；该效果为标记效果，不能通过牛奶等常规方式清除 |
 | F05 | 无尽弹药效果（Endless Ammo） | 注册状态效果 `cgcmtweaks:endless_ammo`。持有期间射击不消耗弹药（含枪管与弹匣），换弹不消耗备弹并补满弹匣 |
 | F06 | 指令 `/cgcmtweaks refill_ammo` | 权限等级 2，补满目标玩家背包内全部枪械的弹匣与枪管子弹，支持 `[targets]` 多目标选择 |
+| F32 | 换弹打断射击 | 允许在射击期间或射击冷却期间开始换弹（配置项 `gameplay.handling.reloadInterruptsShooting`，默认开启） |
+| F33 | 切换开火模式打断射击 | 允许在射击期间切换开火模式（配置项 `gameplay.handling.fireSelectInterruptsShooting`，默认开启） |
+| F35 | 水下禁用枪械 | 眼部浸入水中时禁止射击（配置项 `gameplay.handling.disableUnderwater`，默认关闭） |
+| F36 | 划船时禁用枪械 | 乘船前进、转向或后退划桨时禁用射击、换弹、瞄准等枪械操作（配置项 `gameplay.handling.disableWhileRowing`，默认关闭） |
+| F38 | 冒险模式禁用改装 | 冒险模式下禁止打开改装界面与进行配件改装（配置项 `gameplay.handling.disableRefitOnAdventure`，默认关闭） |
+
+## 配置
+
+配置文件：`config/cgcmtweaks-server.toml`（服务端配置，Forge 自动同步到客户端）。
+
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `gameplay.handling.reloadInterruptsShooting` | `true` | 允许在射击期间或射击冷却期间开始换弹 |
+| `gameplay.handling.fireSelectInterruptsShooting` | `true` | 允许在射击期间切换开火模式 |
+| `gameplay.handling.disableUnderwater` | `false` | 眼部浸入水中时禁止射击 |
+| `gameplay.handling.disableWhileRowing` | `false` | 乘船前进、转向或后退划桨时禁止枪械操作 |
+| `gameplay.handling.disableRefitOnAdventure` | `false` | 冒险模式下禁止枪械改装 |
 
 ## 状态效果
 
@@ -21,7 +38,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.1
+> wiki version: `0.0.0`.7
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -32,6 +49,23 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F04 | Disarm effect | Registers status effect `cgcmtweaks:disarm`. While active, both server and client block aiming/zooming, bolting, going prone, melee, reloading, switching fire mode, shooting, inspecting, refitting and attachment install/removal; it is a flag effect and cannot be removed by milk or other regular means |
 | F05 | Endless Ammo effect | Registers status effect `cgcmtweaks:endless_ammo`. While active, shooting does not consume ammo (barrel or magazine), and reloading does not consume reserve ammo and refills the magazine |
 | F06 | `/cgcmtweaks refill_ammo` command | Permission level 2; refills magazine and barrel ammo for all guns in target players' inventories, supports `[targets]` selection |
+| F32 | Reload interrupts shooting | Allows starting a reload while shooting or during the shoot cooldown (config `gameplay.handling.reloadInterruptsShooting`, enabled by default) |
+| F33 | Fire select interrupts shooting | Allows switching fire mode while shooting (config `gameplay.handling.fireSelectInterruptsShooting`, enabled by default) |
+| F35 | Disable guns underwater | Disables shooting while the shooter's eyes are underwater (config `gameplay.handling.disableUnderwater`, disabled by default) |
+| F36 | Disable guns while rowing | Disables shooting, reloading, aiming and other gun handling while paddling a boat forward, turning or backward (config `gameplay.handling.disableWhileRowing`, disabled by default) |
+| F38 | Disable refit on Adventure | Blocks opening the refit screen and refitting attachments in Adventure mode (config `gameplay.handling.disableRefitOnAdventure`, disabled by default) |
+
+## Configuration
+
+Config file: `config/cgcmtweaks-server.toml` (server config, automatically synced to clients by Forge).
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `gameplay.handling.reloadInterruptsShooting` | `true` | Allow starting a reload while shooting or during the shoot cooldown |
+| `gameplay.handling.fireSelectInterruptsShooting` | `true` | Allow switching fire mode while shooting |
+| `gameplay.handling.disableUnderwater` | `false` | Disable shooting while the shooter's eyes are underwater |
+| `gameplay.handling.disableWhileRowing` | `false` | Disable gun handling while paddling a boat forward, turning or backward |
+| `gameplay.handling.disableRefitOnAdventure` | `false` | Disable gun refitting in Adventure mode |
 
 ## Status effects
 

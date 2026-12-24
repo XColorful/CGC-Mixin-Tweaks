@@ -1,9 +1,34 @@
 # 测试清单（TESTING）
 
 > 本文件只列出**你可以手动在游戏中验证**的项目；日志、Mixin 注入等由 Agent 检查，不列在这里。
-> 本文件只保留待验证的手动测试项：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）；已测试通过的项目已移出并记录在 [docs/branchs/feature/status-effects-and-command.md](docs/branchs/feature/status-effects-and-command.md)。
-> 分支提交记录、已知限制与 PR 进度见同一分支文档。
-> 当前分支：`feature/status-effects-and-command`；2026-12-24 首轮游戏内测试已通过项已归档。
+> 条目格式：`- [ ]` 待测试，`- [!]` 未通过（在条目下补充现象）。
+> 根目录清单分为两节：`## 当前测试` 记录当前分支新增功能的待测试项；`## 堆积测试` 记录早期分支累积且尚未测试的项目，并保留来源分支标签与记录链接。
+> 测试通过（`[x]`）后条目会移出本文件并归档到对应分支记录文档；分支提交记录、已知限制与 PR 进度见 `docs/branchs/<分支名>.md`。
+
+## 当前测试
+
+> 当前分支：`feature/gameplay-handling`（分支记录：[docs/branchs/feature/gameplay-handling.md](docs/branchs/feature/gameplay-handling.md)）。
+> 2026-12-24：F32、F33、F35、F36（前进/转向与停止拨桨）与 F38 的手动测试已通过并归档到分支记录；当前仅保留 F36 后退划桨待复测项。
+
+### F36 划船时禁用枪械
+
+配置项：`gameplay.handling.disableWhileRowing`（默认 `false`，见 `config/cgcmtweaks-server.toml`，修改后需重启）。
+
+- [ ] 开启配置后，乘坐船按住后退键（S，含后退同时转向）划船时同样无法使用枪械操作，双端表现一致（2026-12-24 新增后退判定，需复测）
+
+## 堆积测试
+
+### 来源：`feature/status-effects-and-command`
+
+> 归档记录：[docs/branchs/feature/status-effects-and-command.md](docs/branchs/feature/status-effects-and-command.md)
+
+#### F04 缴械（Disarm）
+
+- [ ] 牛奶等常规方式不能清除该效果
+
+#### F06 指令 `/cgcmtweaks refill_ammo`
+
+- [ ] 无权限（权限等级 < 2）执行被拒绝
 
 ## 调试指令
 
@@ -16,13 +41,3 @@
 | `/cgcmtweaks debug disarm <seconds>` | 给执行者施加 `cgcmtweaks:disarm` 效果（F04） |
 | `/cgcmtweaks debug endless_ammo <seconds>` | 给执行者施加 `cgcmtweaks:endless_ammo` 效果（F05） |
 | `/cgcmtweaks debug clear` | 移除执行者身上的测试效果 |
-
-## 手动测试
-
-### F04 缴械（Disarm）
-
-- [ ] 牛奶等常规方式不能清除该效果
-
-### F06 指令 `/cgcmtweaks refill_ammo`
-
-- [ ] 无权限（权限等级 < 2）执行被拒绝

@@ -20,6 +20,7 @@ public class CgcmTweaksForge {
         Dist dist = FMLLoader.getDist();
         McSide mcSide = dist.isClient() ? McSide.CLIENT : McSide.DEDICATED_SERVER;
 
+        ForgeTweaksConfig.register();
         ForgeStatusEffects.register(FMLJavaModLoadingContext.get().getModEventBus());
         MinecraftForge.EVENT_BUS.addListener(CgcmTweaksForge::onRegisterCommands);
         CgcmTweaks.init();

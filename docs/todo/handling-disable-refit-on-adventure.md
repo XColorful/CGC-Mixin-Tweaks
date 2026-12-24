@@ -2,7 +2,7 @@
 
 - **分类**：Gameplay / Handling
 - **配置项**：`gameplay.handling.disableRefitOnAdventure`（默认 `false`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `gameplay.handling.disableRefitOnAdventure`，默认 `false`；客户端 `LocalShooterRefit#_shouldForceDisableRefit` 与服务端 `LivingShooterRefit#isIllegalRefitState` 双端门控）
 - **CGC 接入结论**：可接入
 
 ## 功能说明

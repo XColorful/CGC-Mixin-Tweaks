@@ -5,13 +5,17 @@
   "refmap": "cgcmtweaks.refmap.json",
   "client": [
     "accessor.LocalShooterAspectAccessor",
+    "accessor.LocalShooterPropertyAccessor",
     "feature.disarm.LocalShooterAimMixin",
     "feature.disarm.LocalShooterBoltMixin",
     "feature.disarm.LocalShooterInspectMixin",
     "feature.disarm.LocalShooterMeleeMixin",
     "feature.disarm.LocalShooterReloadMixin",
     "feature.disarm.LocalShooterSwitchFireModeMixin",
-    "feature.disarm.LocalShooterZoomMixin"
+    "feature.disarm.LocalShooterZoomMixin",
+    "feature.handling.fireselect.LocalShooterSwitchFireModeMixin",
+    "feature.handling.refit.LocalShooterRefitAdventureMixin",
+    "feature.handling.reload.LocalShooterReloadMixin"
   ],
   "injectors": {
     "defaultRequire": 1
