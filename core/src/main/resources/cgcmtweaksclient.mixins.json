@@ -16,6 +16,7 @@
     "feature.handling.fireselect.LocalShooterSwitchFireModeMixin",
     "feature.handling.refit.LocalShooterRefitAdventureMixin",
     "feature.handling.reload.LocalShooterReloadMixin",
+    "feature.visual.inspect.LocalShooterInspectMixin",
     "feature.visual.stopaiming.LocalShooterAimMixin"
   ],
   "injectors": {

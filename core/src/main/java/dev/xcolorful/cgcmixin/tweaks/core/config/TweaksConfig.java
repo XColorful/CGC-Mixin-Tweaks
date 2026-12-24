@@ -18,6 +18,7 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> DISABLE_REFIT_ON_ADVENTURE;
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_RELOADING;
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_BOLTING;
+    public static IModConfigSpec<Boolean> CANCEL_INSPECTION;
 
     private TweaksConfig() {
     }
@@ -54,6 +55,9 @@ public final class TweaksConfig {
 
         builder.addComment("Stop aiming while bolting and restore aiming after bolting");
         STOP_AIMING_WHILE_BOLTING = builder.addConfig("stopAimingWhileBolting", false);
+
+        builder.addComment("Allow cancelling the inspect animation by pressing the inspect key again within 3 seconds");
+        CANCEL_INSPECTION = builder.addConfig("cancelInspection", true);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -99,5 +103,11 @@ public final class TweaksConfig {
     @PureAiGenerated
     public static boolean stopAimingWhileBolting() {
         return STOP_AIMING_WHILE_BOLTING != null && STOP_AIMING_WHILE_BOLTING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean cancelInspection() {
+        return CANCEL_INSPECTION != null && CANCEL_INSPECTION.get();
     }
 }
