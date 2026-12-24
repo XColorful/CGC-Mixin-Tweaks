@@ -6,7 +6,7 @@
 - **基线分支**：`core1.20.1`（基线提交 `9874ce0`）
 - **当前分支**：`feature/attribute-system`
 - **开发状态**：已完成 F03 自定义属性系统（7 个属性、能力/操作属性门控、伤害属性与枪械工具提示、2 个配置项与 V2 迁移）；代码与文档已构建，待游戏内手动测试
-- **PR / 推送进度**：仅本地提交，未推送远端、未创建 PR
+- **PR / 推送进度**：已推送 origin/feature/attribute-system、PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/9
 
 ## 处理记录
 
