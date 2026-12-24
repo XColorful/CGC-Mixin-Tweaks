@@ -33,6 +33,8 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
     public static IModConfigSpec<Boolean> DISABLE_WHILE_ROWING;
+    public static IModConfigSpec<Boolean> SHOOT_WHILE_SPRINTING;
+    public static IModConfigSpec<Boolean> RELOAD_WHILE_SPRINTING;
     public static IModConfigSpec<Boolean> DISABLE_REFIT_ON_ADVENTURE;
     public static IModConfigSpec<Boolean> DISABLE_WHILE_MOVING_PRONE;
     public static IModConfigSpec<ManualBoltingType> MANUAL_BOLTING;
@@ -79,6 +81,12 @@ public final class TweaksConfig {
 
         builder.addComment("Disable gun handling while rowing a boat");
         DISABLE_WHILE_ROWING = builder.addConfig("disableWhileRowing", false);
+
+        builder.addComment("Allow shooting while sprinting (default value of the cgcmtweaks:handling.shoot_while_sprinting attribute)");
+        SHOOT_WHILE_SPRINTING = builder.addConfig("shootWhileSprinting", true);
+
+        builder.addComment("Allow sprinting while reloading (default value of the cgcmtweaks:handling.sprint_while_reloading attribute)");
+        RELOAD_WHILE_SPRINTING = builder.addConfig("reloadWhileSprinting", true);
 
         builder.addComment("Disable gun refitting in Adventure mode");
         DISABLE_REFIT_ON_ADVENTURE = builder.addConfig("disableRefitOnAdventure", false);
@@ -319,6 +327,14 @@ public final class TweaksConfig {
 
     public static boolean disableWhileRowing() {
         return DISABLE_WHILE_ROWING != null && DISABLE_WHILE_ROWING.get();
+    }
+
+    public static boolean shootWhileSprinting() {
+        return SHOOT_WHILE_SPRINTING != null && SHOOT_WHILE_SPRINTING.get();
+    }
+
+    public static boolean reloadWhileSprinting() {
+        return RELOAD_WHILE_SPRINTING != null && RELOAD_WHILE_SPRINTING.get();
     }
 
     public static boolean disableRefitOnAdventure() {

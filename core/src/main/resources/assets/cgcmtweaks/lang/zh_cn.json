@@ -6,5 +6,16 @@
   "key.cgcmtweaks.unload": "卸弹",
   "key.cgcmtweaks.reduce_sensitivity": "降低灵敏度",
   "key.cgcmtweaks.tilt_gun": "倾斜枪械",
-  "key.cgcmtweaks.bolt": "拉栓"
+  "key.cgcmtweaks.bolt": "拉栓",
+  "attribute.name.cgcmtweaks.stats.damage": "枪械伤害",
+  "attribute.name.cgcmtweaks.capability.enabled": "可持枪",
+  "attribute.name.cgcmtweaks.capability.shooting": "可射击",
+  "attribute.name.cgcmtweaks.capability.reloading": "可换弹",
+  "attribute.name.cgcmtweaks.capability.refitting": "可改装",
+  "attribute.name.cgcmtweaks.handling.shoot_while_sprinting": "冲刺时射击",
+  "attribute.name.cgcmtweaks.handling.sprint_while_reloading": "换弹时冲刺",
+  "tooltip.cgcmtweaks.gun.damage": "伤害：%s",
+  "tooltip.cgcmtweaks.attribute.line": "%s：%s",
+  "tooltip.cgcmtweaks.attribute.enabled": "启用",
+  "tooltip.cgcmtweaks.attribute.disabled": "禁用"
 }

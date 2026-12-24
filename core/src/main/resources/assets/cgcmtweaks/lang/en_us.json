@@ -6,5 +6,16 @@
   "key.cgcmtweaks.unload": "Unload",
   "key.cgcmtweaks.reduce_sensitivity": "Reduce Sensitivity",
   "key.cgcmtweaks.tilt_gun": "Tilt Gun",
-  "key.cgcmtweaks.bolt": "Bolt"
+  "key.cgcmtweaks.bolt": "Bolt",
+  "attribute.name.cgcmtweaks.stats.damage": "Gun Damage",
+  "attribute.name.cgcmtweaks.capability.enabled": "Can Hold Guns",
+  "attribute.name.cgcmtweaks.capability.shooting": "Can Shoot",
+  "attribute.name.cgcmtweaks.capability.reloading": "Can Reload",
+  "attribute.name.cgcmtweaks.capability.refitting": "Can Refit",
+  "attribute.name.cgcmtweaks.handling.shoot_while_sprinting": "Shoot While Sprinting",
+  "attribute.name.cgcmtweaks.handling.sprint_while_reloading": "Sprint While Reloading",
+  "tooltip.cgcmtweaks.gun.damage": "Damage: %s",
+  "tooltip.cgcmtweaks.attribute.line": "%s: %s",
+  "tooltip.cgcmtweaks.attribute.enabled": "Enabled",
+  "tooltip.cgcmtweaks.attribute.disabled": "Disabled"
 }

@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.tweaks.core.feature.disarm;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.tweaks.core.config.TweaksConfig;
+import dev.xcolorful.cgcmixin.tweaks.core.feature.attribute.AttributeManager;
 import dev.xcolorful.cgcmixin.tweaks.core.feature.compat.CuffedManager;
 import dev.xcolorful.cgcmixin.tweaks.core.registry.ModStatusEffects;
 import net.minecraft.world.effect.MobEffect;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 @PureAiGenerated
 public final class DisarmManager {
     public static DisarmStatus getStatus(LivingEntity entity) {
+        if (!AttributeManager.capabilityEnabled(entity)) return new DisarmStatus(true, false);
         if (isCuffedRestrained(entity)) return new DisarmStatus(true, false);
         MobEffect disarm = ModStatusEffects.disarm();
         if (disarm != null && entity.hasEffect(disarm)) return new DisarmStatus(true, true);
