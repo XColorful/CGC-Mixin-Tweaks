@@ -6,7 +6,7 @@
 - **基线分支**：`core1.20.1`（基线提交 `39d8ae7`）
 - **当前分支**：`feature/core-infrastructure`
 - **开发状态**：已完成 F01 配置系统（JSON 持久化、V2 旧键名迁移、同步框架、权限校验、登录下发与断线恢复、客户端配置指令；无 YACL 图形界面）与 F02 网络消息与同步框架评估（配置同步已实现，声音广播由 F49 覆盖，滑铲 / airspace / 声音物理提示阻塞）；代码与文档已构建，待游戏内手动测试
-- **PR / 推送进度**：仅本地提交，未推送远端、未创建 PR
+- **PR / 推送进度**：已推送 origin/feature/core-infrastructure、PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/8
 
 ## 处理记录
 
