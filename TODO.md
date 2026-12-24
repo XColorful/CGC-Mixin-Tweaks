@@ -18,8 +18,8 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F01 | [配置系统（YACL / JSON / 服务端同步 / 迁移）](docs/todo/config-system.md) | ⚠️ 待办 | 5 类配置定义、YACL 配置界面、JSON 持久化、服务端同步与 V1 迁移 |
-| F02 | [网络消息与同步框架](docs/todo/network-messages.md) | ⚠️ 待办 | C2S / S2C 消息与配置、声音广播、状态同步 |
+| F01 | [配置系统（YACL / JSON / 服务端同步 / 迁移）](docs/todo/config-system.md) | ✅ 已完成 | JSON 持久化 `config/tacztweaks.json`（`version=1` + V2 旧键名迁移）、同步框架（登录下发、权限 2 客户端提交、断线恢复本地）、客户端指令 `/cgcmtweaks config get\|set`；YACL 图形界面因不引入依赖未实现 |
+| F02 | [网络消息与同步框架](docs/todo/network-messages.md) | ✅ 已完成 | 配置同步已实现（C2S ID 69 / S2C ID 70）；第一人称枪声广播由 F49 覆盖；滑铲状态、airspace 音效、声音物理提示阻塞于 F47 / F63 / F68 |
 | F03 | [自定义属性系统](docs/todo/attributes.md) | ⚠️ 待办 | 注册枪械相关属性与布尔能力属性，供行为与兼容读取 |
 
 ## 状态效果与指令

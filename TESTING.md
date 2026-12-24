@@ -7,11 +7,32 @@
 
 ## 当前测试
 
-> 当前分支：`feature/handling-extensions`（分支记录：[docs/branchs/feature/handling-extensions.md](docs/branchs/feature/handling-extensions.md)）。
-> 2026-12-25：本分支新增 F34 手动拉栓、F37 趴下移动时禁用射击。
-> 以下同时保留此前 `feature/interface-and-misc` 分支（分支记录：[docs/branchs/feature/interface-and-misc.md](docs/branchs/feature/interface-and-misc.md)）、`feature/behaviour-extensions` 分支（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）、`feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
+> 当前分支：`feature/core-infrastructure`（分支记录：[docs/branchs/feature/core-infrastructure.md](docs/branchs/feature/core-infrastructure.md)）。
+> 2026-12-25：本分支新增 F01 配置系统（JSON 持久化 / 迁移 / 同步）与 F02 网络消息评估（配置同步消息）。
+> 以下同时保留此前 `feature/handling-extensions` 分支（分支记录：[docs/branchs/feature/handling-extensions.md](docs/branchs/feature/handling-extensions.md)）、`feature/interface-and-misc` 分支（分支记录：[docs/branchs/feature/interface-and-misc.md](docs/branchs/feature/interface-and-misc.md)）、`feature/behaviour-extensions` 分支（分支记录：[docs/branchs/feature/behaviour-extensions.md](docs/branchs/feature/behaviour-extensions.md)）、`feature/behaviour-handling` 分支（分支记录：[docs/branchs/feature/behaviour-handling.md](docs/branchs/feature/behaviour-handling.md)）与 `feature/visual-handling` 分支尚未归档的待测试项。
 
-配置位于 `config/cgcmtweaks-server.toml`（服务端配置，修改后需重启/重新进入世界使客户端同步）。
+配置文件为 `config/tacztweaks.json`（JSON，`version=1`；服务器配置，登录时下发客户端，客户端断线后恢复本地配置；旧 `config/cgcmtweaks-server.toml` 不再使用）。
+
+### F01 配置系统（JSON / 迁移 / 同步）
+
+涉及文件：`config/tacztweaks.json`；新增客户端指令 `/cgcmtweaks config get <path>`、`/cgcmtweaks config set <path> <value>`。
+未实现 YACL 图形配置界面（不引入外部依赖），以下为可验证项。
+
+- [ ] 首次启动：生成 `config/tacztweaks.json`，包含 `version: 1` 与现有全部配置分组/路径（如 `gameplay.handling.manualBolting`、`audioAndVisuals.audio.broadcastFirstPersonGunSounds`、`balancing.damage.addend`），日志出现 `[cgcmtweaks-debug] Loaded config ... (version 1, migrated 0 legacy entries)`；修改 JSON 中已有开关（如 `gameplay.handling.disableUnderwater`）并重启/重进世界后行为与旧 TOML 配置一致
+- [ ] V2 旧配置迁移：在 `config/tacztweaks.json` 放入无 `version` 字段的 V2 旧格式配置（如 `gun.disableUnderwater=true`、`gun.manualBolting=true`、`gun.reloadDiscardsMagazine=true`、`tweaks.audibleFirstPersonGunSounds=true`、`tweaks.suppressHeadHitSounds=true`、`crawl.dynamicPitchLimit=true`、`modifiers.damage.addend=2.0` 等旧键），启动后日志出现 `migrated N legacy entries`，文件重写为 `version: 1` 且对应新路径值一致（`gun.manualBolting=true` 转为 `ENABLED`）；无法对应的旧键（如 `gun.shootWhileSprinting`、`tweaks.rps`）被忽略且不崩溃
+- [ ] 非法配置容错：把 `config/tacztweaks.json` 写成非法 JSON 或非对象根节点后启动，游戏使用默认值并输出错误日志，原文件不被覆盖；把某项改成非法类型/越界值（如把 `keyActions.reduceSensitivity.sensitivityMultiplier` 设为字符串），该项使用默认值或按范围夹取，其余项正常加载
+- [ ] 客户端本地配置与同步：单人游戏或未连接服务端时执行 `/cgcmtweaks config set gameplay.handling.disableUnderwater true`：聊天提示 `Updated local config: ...`，日志出现 `[cgcmtweaks-debug] Updated local config: ...`，`config/tacztweaks.json` 立即更新；`/cgcmtweaks config get gameplay.handling.disableUnderwater` 显示生效值与本地值
+- [ ] 登录同步与断线恢复（需专用服务器双端安装）：客户端本地把 `gameplay.handling.disableUnderwater` 设为 `false`，服务端 JSON 设为 `true`，客户端登录后日志出现服务端 `[cgcmtweaks-debug] Sent config sync to <玩家>` 与客户端 `[cgcmtweaks-debug] Synced config from server (N entries)`；`get` 显示生效值 `true`（local=false，synced），游戏行为按服务端值生效；断线后日志出现 `[cgcmtweaks-debug] Reset config to local values after disconnect`，`get` 恢复本地值 `false`
+- [ ] 权限等级 2 客户端修改服务端配置：管理员账号（权限等级 2）在专用服务器连接状态下执行 `/cgcmtweaks config set gameplay.handling.disableUnderwater true`：客户端日志 `Sent config update to server: ...`，服务端日志 `Applied config sync from <玩家> (N entries)`，服务端 `config/tacztweaks.json` 写为 `true`，其他在线客户端收到 `S2CMessageSyncConfig` 并日志 `Synced config from server` 且生效值更新
+- [ ] 权限不足拒绝：普通玩家（权限等级 < 2）在连接状态下执行同一指令：客户端提示需要权限等级 2 且不发送；若绕过客户端发送 C2S 同步包，服务端日志 `Rejected config sync from <玩家>: permission level 2 required` 且服务端 JSON 不变
+- [ ] 同步配置影响既有功能：通过上述指令在多人游戏中切换 `general.fixes.disableBulletCulling` / `audioAndVisuals.audio.broadcastFirstPersonGunSounds` / `keyActions.unload.enabled` 等，客户端与服务端行为随新值同步变化且重进世界保持一致
+- [ ] （说明）无 YACL 图形界面测试项；配置界面由 JSON 文件与 `/cgcmtweaks config` 指令替代，分支记录将图形界面列为未实现项
+
+### F02 网络消息与同步框架
+
+- 配置同步消息 `C2SMessageSyncConfig` / `S2CMessageSyncConfig` 的登录下发、权限校验与断线恢复已包含在 F01 测试项中。
+- 第一人称枪声广播由 F49 的 `C2SMessageBroadcastSound` / `S2CMessageBroadcastSound` 覆盖，测试项见下方 F49。
+- 滑铲状态同步、airspace 音效与声音物理缺失提示未实现代码与消息（分别阻塞于 F47、F63/F68），无运行时测试项。
 
 ### F34 手动拉栓（Manual Bolting）
 
