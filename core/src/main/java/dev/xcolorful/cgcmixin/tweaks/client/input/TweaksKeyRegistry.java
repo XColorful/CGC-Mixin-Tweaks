@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.tweaks.client.input;
 
+import dev.xcolorful.cgcmixin.tweaks.client.feature.handling.movingprone.MovingProneClientManager;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.CustomGun;
@@ -31,6 +32,7 @@ public final class TweaksKeyRegistry {
         register.accept(UnloadKey.get().getKeyMapping().get());
         register.accept(ReduceSensitivityKey.get().getKeyMapping().get());
         register.accept(TiltGunKey.get().getKeyMapping().get());
+        register.accept(BoltKey.get().getKeyMapping().get());
         if (registered) return;
         registered = CustomGun.getEventRegister().register(TICKER, EventType.CLIENT_TICK_EVENT, EventPriority.NORMAL, false);
     }
@@ -52,6 +54,9 @@ public final class TweaksKeyRegistry {
             UnloadKey.get().onClientTick(gameplayFocused, player);
             ReduceSensitivityKey.get().onClientTick(gameplayFocused, player);
             TiltGunKey.get().onClientTick(gameplayFocused, player);
+            if (player != null) {
+                MovingProneClientManager.tick(player);
+            }
         }
     }
 }

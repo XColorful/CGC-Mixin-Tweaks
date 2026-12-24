@@ -34,6 +34,8 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
     public static IModConfigSpec<Boolean> DISABLE_WHILE_ROWING;
     public static IModConfigSpec<Boolean> DISABLE_REFIT_ON_ADVENTURE;
+    public static IModConfigSpec<Boolean> DISABLE_WHILE_MOVING_PRONE;
+    public static IModConfigSpec<ManualBoltingType> MANUAL_BOLTING;
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_RELOADING;
     public static IModConfigSpec<Boolean> STOP_AIMING_WHILE_BOLTING;
     public static IModConfigSpec<Boolean> CANCEL_INSPECTION;
@@ -80,6 +82,12 @@ public final class TweaksConfig {
 
         builder.addComment("Disable gun refitting in Adventure mode");
         DISABLE_REFIT_ON_ADVENTURE = builder.addConfig("disableRefitOnAdventure", false);
+
+        builder.addComment("Disable shooting while prone and moving");
+        DISABLE_WHILE_MOVING_PRONE = builder.addConfig("disableWhileMovingProne", false);
+
+        builder.addComment("Manual bolting mode (DISABLED, ENABLED, ENABLED_KEY_ONLY)");
+        MANUAL_BOLTING = builder.addConfig("manualBolting", ManualBoltingType.DISABLED);
 
         builder.finishBuild();
 
@@ -311,6 +319,15 @@ public final class TweaksConfig {
 
     public static boolean disableRefitOnAdventure() {
         return DISABLE_REFIT_ON_ADVENTURE != null && DISABLE_REFIT_ON_ADVENTURE.get();
+    }
+
+    public static boolean disableWhileMovingProne() {
+        return DISABLE_WHILE_MOVING_PRONE != null && DISABLE_WHILE_MOVING_PRONE.get();
+    }
+
+    public static ManualBoltingType manualBolting() {
+        ManualBoltingType type = MANUAL_BOLTING != null ? MANUAL_BOLTING.get() : null;
+        return type != null ? type : ManualBoltingType.DISABLED;
     }
 
     public static boolean stopAimingWhileReloading() {
