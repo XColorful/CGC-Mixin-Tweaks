@@ -22,6 +22,10 @@ public final class TweaksConfig {
     public static IModConfigSpec<Boolean> MAGAZINE_STYLE_RELOADING;
     public static IModConfigSpec<List<String>> MAGAZINE_STYLE_RELOADING_EXCLUSIONS;
     public static IModConfigSpec<Boolean> SUPPRESSORS_HIDE_DEATH_MESSAGES;
+    public static IModConfigSpec<Boolean> BULLET_PROTECTION;
+    public static IModConfigSpec<Boolean> ENDERMEN_EVADE_BULLETS;
+    public static IModConfigSpec<Boolean> INFINITE_AMMO_DISABLES_CONSUMPTION;
+    public static IModConfigSpec<Boolean> DYNAMIC_PITCH_LIMIT;
     public static IModConfigSpec<Boolean> RELOAD_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> FIRE_SELECT_INTERRUPTS_SHOOTING;
     public static IModConfigSpec<Boolean> DISABLE_UNDERWATER;
@@ -74,7 +78,6 @@ public final class TweaksConfig {
         DISABLE_REFIT_ON_ADVENTURE = builder.addConfig("disableRefitOnAdventure", false);
 
         builder.finishBuild();
-        builder.finishBuild();
 
         builder.startBuild("behaviour");
 
@@ -93,6 +96,22 @@ public final class TweaksConfig {
 
         builder.addComment("Do not broadcast death messages for kills caused by silenced gun projectiles");
         SUPPRESSORS_HIDE_DEATH_MESSAGES = builder.addConfig("suppressorsHideDeathMessages", false);
+
+        builder.addComment("Make the Projectile Protection enchantment reduce gun bullet damage");
+        BULLET_PROTECTION = builder.addConfig("bulletProtection", false);
+
+        builder.addComment("Make endermen teleport away from incoming gun bullets");
+        ENDERMEN_EVADE_BULLETS = builder.addConfig("endermenEvadeBullets", false);
+
+        builder.addComment("Do not consume ammo when the player has an infinite-feed ammo box for the held gun");
+        INFINITE_AMMO_DISABLES_CONSUMPTION = builder.addConfig("infiniteAmmoDisablesConsumption", false);
+
+        builder.finishBuild();
+
+        builder.startBuild("crawl");
+
+        builder.addComment("Restrict prone upward pitch dynamically based on block collisions ahead");
+        DYNAMIC_PITCH_LIMIT = builder.addConfig("dynamicPitchLimit", false);
 
         builder.finishBuild();
         builder.finishBuild();
@@ -229,6 +248,22 @@ public final class TweaksConfig {
 
     public static boolean suppressorsHideDeathMessages() {
         return SUPPRESSORS_HIDE_DEATH_MESSAGES != null && SUPPRESSORS_HIDE_DEATH_MESSAGES.get();
+    }
+
+    public static boolean bulletProtection() {
+        return BULLET_PROTECTION != null && BULLET_PROTECTION.get();
+    }
+
+    public static boolean endermenEvadeBullets() {
+        return ENDERMEN_EVADE_BULLETS != null && ENDERMEN_EVADE_BULLETS.get();
+    }
+
+    public static boolean infiniteAmmoDisablesConsumption() {
+        return INFINITE_AMMO_DISABLES_CONSUMPTION != null && INFINITE_AMMO_DISABLES_CONSUMPTION.get();
+    }
+
+    public static boolean dynamicPitchLimit() {
+        return DYNAMIC_PITCH_LIMIT != null && DYNAMIC_PITCH_LIMIT.get();
     }
 
     public static boolean reloadInterruptsShooting() {

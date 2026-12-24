@@ -95,15 +95,15 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | F40 | [倾斜机制重做（Tilt Rework）](docs/todo/behaviour-tilt-rework.md) | ✅ 已完成 | 配置 `gameplay.behaviour.tiltRework`（默认关闭），关闭蹲伏自动倾斜；倾斜键经 C2S 消息同步服务端，倾斜按潜行档位散布并与 F39 联动 |
 | F41 | [弹匣式换弹（Magazine-Style Reloading）](docs/todo/behaviour-magazine-style-reloading.md) | ✅ 已完成 | 配置 `gameplay.behaviour.magazineStyleReloading` / `magazineStyleReloadingExclusions`（默认排除 `tacz:m870`、`tacz:db_short`、`tacz:db_long`），服务端换弹开始时丢弃弹匣余弹（仅 `MAGAZINE` 供弹） |
 | F42 | [消音器隐藏死亡消息](docs/todo/behaviour-suppressors-hide-death-messages.md) | ✅ 已完成 | 配置 `gameplay.behaviour.suppressorsHideDeathMessages`（默认关闭），消音/静音枪射物击杀抑制玩家聊天死亡消息与可驯服动物主人消息，保留个人死亡界面 |
-| F43 | [枪弹保护附魔（Bullet Protection）](docs/todo/behaviour-bullet-protection.md) | ⚠️ 待办 | 1.20.1 的枪弹减伤附魔 |
-| F44 | [末影人躲避子弹](docs/todo/behaviour-endermen-evade-bullets.md) | ⚠️ 待办 | 末影人传送躲避开飞来的子弹（部分可接入） |
-| F45 | [无限弹药底部弹匣](docs/todo/behaviour-infinite-ammo-disables-consumption.md) | ⚠️ 待办 | 创造 / 无限弹药换弹时不消耗弹匣（部分可接入） |
+| F43 | [枪弹保护附魔（Bullet Protection）](docs/todo/behaviour-bullet-protection.md) | ✅ 已完成 | 配置 `gameplay.behaviour.bulletProtection`（默认关闭），弹射物保护附魔将 `ModDamageTypes.BULLET_DAMAGE` 视作弹射物伤害（仅 `ProtectionEnchantment.Type.PROJECTILE`；无视无敌的 `breaker`/`overrider` 仍不减免） |
+| F44 | [末影人躲避子弹](docs/todo/behaviour-endermen-evade-bullets.md) | ✅ 已完成 | 配置 `gameplay.behaviour.endermenEvadeBullets`（默认关闭），`EnderMan#hurt` 将 `BULLET_DAMAGE` 视作弹射物伤害触发瞬移；CGC 无对末影人改用魔法伤害的逻辑，枪射物侧无需修改 |
+| F45 | [无限弹药底部弹匣](docs/todo/behaviour-infinite-ammo-disables-consumption.md) | ✅ 已完成 | 配置 `gameplay.behaviour.infiniteAmmoDisablesConsumption`（默认关闭），背包存在匹配主手枪械的无限供弹弹药盒（`hasInfiniteFeed`）时 `LivingShooterAmmoCheck#bypassGunFireConsumption` 返回 `true`，射击不消耗弹药（弹匣为空仍需先换弹一次） |
 
 ## Crawl / Slide
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F46 | [动态俯仰限制（Dynamic Pitch Limit）](docs/todo/crawl-dynamic-pitch-limit.md) | ⚠️ 待办 | 爬行时动态限制俯仰角（部分可接入） |
+| F46 | [动态俯仰限制（Dynamic Pitch Limit）](docs/todo/crawl-dynamic-pitch-limit.md) | ✅ 已完成 | 配置 `gameplay.crawl.dynamicPitchLimit`（默认关闭），CGC 趴姿俯仰限制生效时沿视线 1.5 格射线检测方块并动态收紧仰角上限；客户端 `Entity#turn` 夹取 + 双端 `LivingShooterShoot#isIllegalShootState` 校验（上游 acos 单位/定义域问题已修正为角度换算并与固定上限取较严值） |
 | F47 | [同步滑铲状态（Synced Slide）](docs/todo/synced-slide.md) | ❌ 阻塞 | 同步玩家滑铲状态供其他端与逻辑使用 |
 
 ## Audio and Visuals
