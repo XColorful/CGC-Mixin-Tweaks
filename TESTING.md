@@ -9,7 +9,12 @@
 
 > 当前分支：`feature/gameplay-handling`（分支记录：[docs/branchs/feature/gameplay-handling.md](docs/branchs/feature/gameplay-handling.md)）。
 
-（暂无待测试项，将在功能实现后补充）
+### F32 换弹打断射击
+
+配置项：`gameplay.handling.reloadInterruptsShooting`（默认 `true`，见 `config/cgcmtweaks-server.toml`）。
+
+- [ ] 开启配置后，射击后立即按换弹键可在射击冷却/射击状态锁期间开始换弹，客户端与服务端均接受
+- [ ] 关闭配置后，射击冷却期间按换弹键仍被阻止，行为与 CGC 原版一致
 
 ## 堆积测试
 

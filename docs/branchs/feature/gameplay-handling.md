@@ -10,21 +10,27 @@
 
 ## 处理记录
 
-待实现。
+本分支实现 TODO「Gameplay Handling」中当前可接入的功能，每个功能一个 commit：
+
+| Commit | 功能 | 新增内容 |
+|:--|:--|:--|
+| `feat: handle reload interrupting shooting` | F32 换弹打断射击 | 引入 `TweaksConfig`（复用 CGC `IModConfigSpecBuilder`，`forge-compat` 的 `ForgeTweaksConfig` 注册 SERVER 配置）与 `gameplay.handling.reloadInterruptsShooting`（默认 `true`）；混入 CGC 双端换弹入口，开启时放行射击状态锁/射击冷却与最近射击冷却 |
 
 ## 待测试项与测试状态
 
 ### 已完成的验证
 
 - [x] 文档与测试清单结构拆分（`当前测试` / `堆积测试`）
+- [x] `./gradlew :forge-compat:compileJava --offline` 编译通过（JDK 17）
 
 ### 待游戏内测试
 
-见根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`。
+见根目录 [TESTING.md](../../../TESTING.md) 的 `## 当前测试`（当前包含 F32 换弹打断射击）。
 
 ## 已知限制 / 未完成项
 
-待补充。
+- 配置系统目前仅通过 `TweaksConfig` 提供本分支所需的 `gameplay.handling.*` 开关，完整配置系统（YACL / JSON / 迁移）仍属 F01 待办。
+- 尚未进行游戏内运行时测试。
 
 ## 后续更新要求
 
@@ -33,3 +39,4 @@
 ## 变更日志
 
 - 2026-12-24：初始化分支；拆分根目录 `TESTING.md` 为 `当前测试` 与 `堆积测试`，同步更新 `ai-generation-convention` skill。
+- 2026-12-24：实现 F32 换弹打断射击（`reloadInterruptsShooting`）与基础配置注册。

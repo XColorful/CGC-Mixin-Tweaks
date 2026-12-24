@@ -79,7 +79,7 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 | --- | --- | --- | --- |
 | F30 | [冲刺时射击](docs/todo/handling-shoot-while-sprinting.md) | ✅ CGC 已内置 | 对应 `SyncConfig.ENABLE_SPRINT_WHILE_SHOOTING`（默认 true） |
 | F31 | [冲刺时换弹](docs/todo/handling-reload-while-sprinting.md) | ✅ CGC 已内置 | CGC 已有对应配置（上游默认 true，CGC 默认 false） |
-| F32 | [换弹打断射击](docs/todo/handling-reload-interrupts-shooting.md) | ⚠️ 待办 | 换弹开始时中断射击流程 |
+| F32 | [换弹打断射击](docs/todo/handling-reload-interrupts-shooting.md) | ✅ 已完成 | 换弹开始时中断射击流程 |
 | F33 | [切换开火模式打断射击](docs/todo/handling-fire-select-interrupts-shooting.md) | ⚠️ 待办 | 切换开火模式时中断射击流程 |
 | F34 | [手动拉栓（Manual Bolting）](docs/todo/handling-manual-bolting.md) | ⚠️ 待办 | 显式拉栓（禁用 / 启用 / 仅按键模式）与 Bolt 按键 |
 | F35 | [水下禁用枪械](docs/todo/handling-disable-underwater.md) | ⚠️ 待办 | 水下禁止射击、换弹等操作 |

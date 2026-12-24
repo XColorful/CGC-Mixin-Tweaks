@@ -14,7 +14,8 @@
     "feature.disarm.LivingShooterShootMixin",
     "feature.disarm.LivingShooterSwitchFireModeMixin",
     "feature.disarm.LivingShooterZoomMixin",
-    "feature.effect.endlessammo.LivingShooterAmmoCheckMixin"
+    "feature.effect.endlessammo.LivingShooterAmmoCheckMixin",
+    "feature.handling.reload.LivingShooterReloadMixin"
   ],
   "injectors": {
     "defaultRequire": 1

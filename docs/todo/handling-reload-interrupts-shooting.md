@@ -2,7 +2,7 @@
 
 - **分类**：Gameplay / Handling
 - **配置项**：`gameplay.handling.reloadInterruptsShooting`（默认 `true`）
-- **迁移状态**：未开始
+- **迁移状态**：已迁移（配置 `gameplay.handling.reloadInterruptsShooting`，默认 `true`；客户端放行射击状态锁与最近射击冷却，服务端放行射击冷却与最近射击冷却）
 - **CGC 接入结论**：可接入
 
 ## 功能说明
