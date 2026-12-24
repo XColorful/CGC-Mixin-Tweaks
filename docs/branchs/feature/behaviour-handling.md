@@ -6,7 +6,7 @@
 - **基线分支**：`core1.20.1`
 - **当前分支**：`feature/behaviour-handling`
 - **开发状态**：已完成 Gameplay Behaviour 中 F39–F42（代码与文档已构建，待游戏内手动测试）
-- **PR / 推送进度**：未推送、未创建 PR
+- **PR / 推送进度**：已推送 `origin/feature/behaviour-handling`、PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/4（已合并）
 
 ## 处理记录
 
