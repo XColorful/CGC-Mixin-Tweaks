@@ -15,8 +15,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/BulletParticles.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletParticlesManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/BulletParticles.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletParticlesManager.kt`
 - 调用方：`feature/raytracer/BulletHandler.kt`、`event/EventsManager.kt`
 - 调试开关：`Config.Gameplay.Debug` 对应的 `general.debug.bulletParticles`
 

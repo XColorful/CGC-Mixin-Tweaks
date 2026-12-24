@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Behaviour.bulletProtection`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Behaviour.bulletProtection`）
 - Mixin：`mixin/feature/gameplay/behaviour/bullet_protection/ProtectionEnchantmentMixin.java`（1.20.1 实现；更高版本 Mixin 空实现）
 - 依赖标签：`com.tacz.guns.init.ModDamageTypes.BULLETS_TAG`
 

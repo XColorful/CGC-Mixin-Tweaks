@@ -15,8 +15,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/destroy_progress/Damage.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/destroy_progress/DestroyProgressManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/destroy_progress/Damage.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/destroy_progress/DestroyProgressManager.kt`
 - 接口：`mixininterface/feature/datapack/bullet_interactions/DestroySpeedModifiableBlock.java`
 - Mixin：`mixin/feature/datapack/bullet_interactions/BlockBehaviourMixin.java`
 - 事件启用：`event/EventsManager.kt`（`onLevelTick`、`onBlockBreak`）

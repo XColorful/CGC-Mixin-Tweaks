@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Audio.forceDefaultHitAndKillSounds`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Audio.forceDefaultHitAndKillSounds`）
 - Mixin：`mixin/feature/audio_and_visuals/audio/force_default_hit_and_kill_sounds/SoundPlayManagerMixin.java`
 
 ## 接入 CGC 评估

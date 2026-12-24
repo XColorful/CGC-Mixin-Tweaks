@@ -11,11 +11,11 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Fixes.disableBulletCulling`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Fixes.disableBulletCulling`）
 - Mixin：`mixin/feature/general/fixes/disable_bullet_culling/EntityBulletRendererMixin.java`
 
 ## 接入 CGC 评估
 
 - 原 mixin 目标 `com.tacz.guns.client.renderer.entity.EntityBulletRenderer` 不存在于 CGC。
-- CGC 的枪射物渲染器是 `Custom-Gun-Continued/client/src/main/java/dev/xcolorful/customgun/client/renderer/entity/GunProjectileRenderer.java`，其 `shouldRender` 已专门跳过渲染距离限制（只做视锥体判断，并对异常 AABB 兜底），代码注释明确说明是为避免曳光弹因碰撞箱过小被限制在很近距离。
+- CGC 的枪射物渲染器是 `client/src/main/java/dev/xcolorful/customgun/client/renderer/entity/GunProjectileRenderer.java`，其 `shouldRender` 已专门跳过渲染距离限制（只做视锥体判断，并对异常 AABB 兜底），代码注释明确说明是为避免曳光弹因碰撞箱过小被限制在很近距离。
 - 结论：部分可接入；CGC 已针对子弹可见性改写 `shouldRender`，需要核对是否仍有剔除问题；若需要“完全无视视锥剔除”，同样可在 CGC `GunProjectileRenderer.shouldRender` 上实现。原 mixin 目标不存在，不能直接复用。

@@ -11,9 +11,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
-- `TaCZ Tweaks/src/main/java/me/muksc/tacztweaks/mixin/feature/effect/endless_ammo/LivingEntityAmmoCheckMixin.java`
+- `src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
+- `src/main/java/me/muksc/tacztweaks/mixin/feature/effect/endless_ammo/LivingEntityAmmoCheckMixin.java`
 
 ## 接入 CGC 评估
 

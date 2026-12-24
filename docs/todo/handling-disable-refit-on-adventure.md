@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.disableRefitOnAdventure`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.disableRefitOnAdventure`）
 - Mixin：`mixin/feature/gameplay/handling/disable_refit_on_adventure/RefitKeyMixin.java`（目标 TaCZ `RefitKey`）
 
 ## 接入 CGC 评估

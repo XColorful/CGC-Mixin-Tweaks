@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Audio.forceFirstPersonShootingSound`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Audio.forceFirstPersonShootingSound`）
 - Mixin：
   - `mixin/feature/audio_and_visuals/audio/force_first_person_shooting_sound/ModernKineticGunScriptAPIMixin.java`
   - `mixin/feature/audio_and_visuals/audio/force_first_person_shooting_sound/SoundPlayManagerMixin.java`

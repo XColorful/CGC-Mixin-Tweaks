@@ -15,8 +15,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/SableManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletRayTracer.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/SableManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletRayTracer.kt`
 - Mixin：
   - `mixin/feature/general/compatibility/sable/BlockGetterMixinMixin.java`
   - `sable/EntityKineticBulletMixin.java`、`sable/EntityUtilMixin.java`

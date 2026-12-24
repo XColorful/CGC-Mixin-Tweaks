@@ -15,8 +15,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/ValkyrienSkiesManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletRayTracer.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/ValkyrienSkiesManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/BulletRayTracer.kt`
 - Mixin：
   - `mixin/feature/general/compatibility/vs/ProjectileExplosionMixin.java`
   - `mixin/feature/general/compatibility/vs/MixinExplosionMixin.java`

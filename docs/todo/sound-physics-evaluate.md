@@ -15,9 +15,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/sound_physics_evaluate/SoundPhysicsManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/sound_physics_evaluate/SoundPhysicsEvaluationSoundInstance.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/core/compatibility/ModCompatibilityManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/sound_physics_evaluate/SoundPhysicsManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/sound_physics_evaluate/SoundPhysicsEvaluationSoundInstance.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/core/compatibility/ModCompatibilityManager.kt`
 - Mixin：
   - `mixin/feature/sound_physics_evaluate/SoundEngineMixin.java`、`ChannelMixin.java`
   - `mixin/feature/sound_physics_evaluate/SoundPhysicsMixin.java`、`_1_1_1.java`、`_1_5_0.java`、`_1_5_2.java`

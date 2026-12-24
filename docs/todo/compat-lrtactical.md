@@ -15,7 +15,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/LRTacticalManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/LRTacticalManager.kt`
 - Mixin：
   - `mixin/feature/general/compatibility/lrtactical/MeleeItemMixin_0_3_0.java`
   - `mixin/feature/general/compatibility/lrtactical/MeleeItemMixin_0_4_0.java`

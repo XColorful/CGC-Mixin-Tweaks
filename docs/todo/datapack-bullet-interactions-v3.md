@@ -19,9 +19,9 @@ TaCZ Tweaks V3 计划重做数据驱动子弹交互系统，新增数据包注�
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/BulletInteraction.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/core/NumberRange.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/registry/ModRegistries.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/BulletInteraction.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/core/NumberRange.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/registry/ModRegistries.kt`
 - 平台注册：`src/main/kotlin-forge/me/muksc/tacztweaks/forge/ForgePlatform.kt`、`kotlin-neoforge/.../NeoForgePlatform.kt`、`kotlin-fabric/.../FabricPlatform.kt`
 - 相关接口：`mixininterface/feature/datapack/TaCZTweaksBullet.java`、`.../bullet_interactions/DestroySpeedModifiableBlock.java`
 

@@ -11,8 +11,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/client/input/TiltGunKey.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/synced_slide/SyncedSlide.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/client/input/TiltGunKey.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/synced_slide/SyncedSlide.kt`
 - Mixin：
   - `mixin/feature/keyactions/tiltgun/GunAnimationStateContextMixin.java`
   - `mixin/feature/keyactions/tiltgun/LocalPlayerMixin.java`

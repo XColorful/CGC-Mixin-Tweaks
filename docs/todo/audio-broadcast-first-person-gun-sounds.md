@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Audio.broadcastFirstPersonGunSounds`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.Audio.broadcastFirstPersonGunSounds`）
 - Mixin：
   - `mixin/feature/audio_and_visuals/audio/broadcast_first_person_gun_sounds/SoundPlayManagerMixin.java`
   - `ObjectAnimationSoundChannelMixin.java`

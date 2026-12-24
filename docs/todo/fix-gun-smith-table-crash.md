@@ -11,10 +11,10 @@
 
 ## TaCZ Tweaks 源码位置
 
-- Mixin：`TaCZ Tweaks/src/main/java/me/muksc/tacztweaks/mixin/feature/general/fixes/crashes/GunSmithTableScreenMixin.java`
+- Mixin：`src/main/java/me/muksc/tacztweaks/mixin/feature/general/fixes/crashes/GunSmithTableScreenMixin.java`
 
 ## 接入 CGC 评估
 
-- CGC 有同名界面 `Custom-Gun-Continued/client/src/main/java/dev/xcolorful/customgun/client/gui/screen/GunSmithTableScreen.java`，但实现是 CGC 自己的代码。
+- CGC 有同名界面 `client/src/main/java/dev/xcolorful/customgun/client/gui/screen/GunSmithTableScreen.java`，但实现是 CGC 自己的代码。
 - 原 mixin 目标方法与字段（TaCZ `GunSmithTableScreen.mouseScrolled` + `selectedRecipeList`）在 CGC 类中不存在或结构不同，不能直接套用；CGC 是否还存在同类空指针需要核对。
 - 结论：部分可接入；先核对 CGC 工作台界面滚动逻辑是否有空列表未初始化的问题，再决定是否需补同类防御。

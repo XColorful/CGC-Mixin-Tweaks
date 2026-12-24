@@ -15,10 +15,10 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/BulletSounds.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletSoundsManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/sound_physics_evaluate/*.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/network/message/ServerMessageAirspaceSounds.kt`、`ServerMessageSoundPhysicsRequired.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/BulletSounds.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletSoundsManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/sound_physics_evaluate/*.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/network/message/ServerMessageAirspaceSounds.kt`、`ServerMessageSoundPhysicsRequired.kt`
 - 调用方：`feature/raytracer/BulletHandler.kt`、`mixin/feature/datapack/bullet_sounds/*`
 
 ## 不可直接接入说明

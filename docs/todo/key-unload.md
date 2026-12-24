@@ -16,7 +16,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`KeyActions.Unload`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`KeyActions.Unload`）
 - Mixin：
   - `mixin/feature/keyactions/unload/AbstractGunItemMixin.java`
   - `mixin/feature/keyactions/unload/LivingEntityUnloadMixin.java`

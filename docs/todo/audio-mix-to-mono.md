@@ -11,8 +11,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.System.mixToMono`）
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/audio_and_visuals/system/StereoToMonoMixer.kt`
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`AudioAndVisuals.System.mixToMono`）
+- `src/main/kotlin/me/muksc/tacztweaks/feature/audio_and_visuals/system/StereoToMonoMixer.kt`
 - Mixin：
   - `mixin/feature/audio_and_visuals/system/mix_to_mono/GunSoundInstanceMixin.java`
   - `GunSoundInstance_TaczSoundMixin.java`

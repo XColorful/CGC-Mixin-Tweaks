@@ -11,8 +11,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/CuffedManager.kt`
-- 使用方：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/CuffedManager.kt`
+- 使用方：`src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
 - 无独立 mixin（`mixinPackagePrefix = null`）
 
 ## 接入 CGC 评估

@@ -11,9 +11,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/client/input/ReduceSensitivityKey.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/client/input/TiltGunKey.kt`
-- `TaCZ Tweaks/src/main/java/me/muksc/tacztweaks/mixin/feature/keyactions/reducesensitivity/MouseHandlerMixinMixin.java`
+- `src/main/kotlin/me/muksc/tacztweaks/client/input/ReduceSensitivityKey.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/client/input/TiltGunKey.kt`
+- `src/main/java/me/muksc/tacztweaks/mixin/feature/keyactions/reducesensitivity/MouseHandlerMixinMixin.java`
 - 配置：`Config.kt`（`KeyActions.ReduceSensitivity`）
 
 ## 接入 CGC 评估

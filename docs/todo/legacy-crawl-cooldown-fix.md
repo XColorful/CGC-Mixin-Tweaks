@@ -9,7 +9,7 @@
 
 TaCZ Tweaks 早期版本（V2 及以前的爬行相关配置）提供“修复 TaCZ 爬行冷却”的开关。当前 `v3` 分支（`3.0.0-alpha.12`）配置类 `Config.kt` 已不再包含此项，代码中也没有对应 mixin。
 
-仓库内仅残留图示资源：`TaCZ Tweaks/src/main/resources/assets/tacztweaks/textures/gui/config/general/fixes/crawl_cooldown_fix.webp`；语言文件中亦无对应配置文案。
+仓库内仅残留图示资源：`src/main/resources/assets/tacztweaks/textures/gui/config/general/fixes/crawl_cooldown_fix.webp`；语言文件中亦无对应配置文案。
 
 ## TaCZ Tweaks 源码位置
 

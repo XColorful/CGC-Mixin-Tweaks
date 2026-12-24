@@ -16,9 +16,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/shield/CustomShieldEvents.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/shield/CustomShieldResult.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletInteractionManager.kt`（`handleShieldInteraction`）
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/shield/CustomShieldEvents.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/shield/CustomShieldResult.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletInteractionManager.kt`（`handleShieldInteraction`）
 - Mixin：`mixin/feature/datapack/shield/LivingEntityMixin.java`、`PlayerMixin.java`、`mixin/feature/datapack/EntityKineticBulletMixin.java`
 - 接口：`mixininterface/feature/datapack/shield/CustomShieldEntity.java`
 

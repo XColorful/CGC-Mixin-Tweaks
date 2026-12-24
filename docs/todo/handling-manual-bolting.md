@@ -18,8 +18,8 @@ TaCZ Tweaks 新增 Bolt 键，并在 `LocalPlayerDataHolder` 记录手动拉栓�
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.manualBolting`、`EManualBoltingType`）
-- 按键：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/client/input/BoltKey.kt`
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Handling.manualBolting`、`EManualBoltingType`）
+- 按键：`src/main/kotlin/me/muksc/tacztweaks/client/input/BoltKey.kt`
 - 状态接口：`mixininterface/feature/gameplay/handling/manual_bolting/ManualBoltingData.java`
 - Mixin：
   - `mixin/feature/gameplay/handling/manual_bolting/LocalPlayerBoltMixin.java`

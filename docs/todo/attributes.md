@@ -17,10 +17,10 @@ TaCZ Tweaks 注册了一组自定义属性，供数据包、KubeJS 或其他模�
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/registry/ModAttributes.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/core/attribute/BooleanAttribute.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/attribute/AttributeManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/core/extension/DeferredHolderExt.kt`、`core/extension/TaCZExt.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/registry/ModAttributes.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/core/attribute/BooleanAttribute.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/attribute/AttributeManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/core/extension/DeferredHolderExt.kt`、`core/extension/TaCZExt.kt`
 - Mixin：
   - `attribute/AttachmentPropertyManagerMixin.java`、`attribute/LivingEntityMixin.java`
   - `attribute/capability/shooting/*`、`capability/reloading/*`、`capability/refitting/*`

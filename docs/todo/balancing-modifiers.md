@@ -15,8 +15,8 @@ TaCZ Tweaks 使用 TaCZ 的 `AttachmentPropertyManager.eval(modifier, value)` �
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Balancing`、`Balancing.Modifier`）
-- Mixin 根目录：`TaCZ Tweaks/src/main/java/me/muksc/tacztweaks/mixin/feature/balancing/**`
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Balancing`、`Balancing.Modifier`）
+- Mixin 根目录：`src/main/java/me/muksc/tacztweaks/mixin/feature/balancing/**`
   - `aim_time/AdsModifierMixin`、`armor_ignore/*`、`capacity/AttachmentDataUtilsMixin`、`damage/*`、`explosion_damage/*`、`friction/EntityKineticBulletMixin`、`gravity/EntityKineticBulletMixin`、`headshot/*`、`inaccuracy/InaccuracyModifierMixin`、`player_damage/*`、`player_explosion_damage/*`、`player_headshot/*`、`recoil/*`、`horizontal_recoil/*`、`vertical_recoil/*`、`rpm/RpmModifierMixin`、`speed/AmmoSpeedModifierMixin`、`weight/WeightModifierMixin`
 
 ## CGC 对应位置与映射

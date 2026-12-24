@@ -11,11 +11,11 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Miscellaneous.dynamicAttachmentSlots`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Miscellaneous.dynamicAttachmentSlots`）
 - Mixin：`mixin/feature/general/misc/dynamic_attachment_slots/GunRefitScreenMixin.java`
 
 ## 接入 CGC 评估
 
-- CGC 有对应的改装界面与槽位模型：`Custom-Gun-Continued/client/src/main/java/dev/xcolorful/customgun/client/gui/screen/GunRefitScreen.java`（`_addAttachmentCategoryButtons`、`AttachmentCategorySlot`）、`core/api/item/attachment/AttachmentCategory.java`，以及枪械的配件类型允许查询 API（`IGun`/`AllowAttachmentTagMatcher`）。
+- CGC 有对应的改装界面与槽位模型：`client/src/main/java/dev/xcolorful/customgun/client/gui/screen/GunRefitScreen.java`（`_addAttachmentCategoryButtons`、`AttachmentCategorySlot`）、`core/api/item/attachment/AttachmentCategory.java`，以及枪械的配件类型允许查询 API（`IGun`/`AllowAttachmentTagMatcher`）。
 - 原 mixin 目标 `com.tacz.guns.client.gui.GunRefitScreen` 与 `AttachmentType` 枚举在 CGC 改为 `AttachmentCategory`，不能原样套用，但逻辑可直接移植：在 CGC 创建类别按钮列表时按 `IGun` 允许的类别过滤。
 - 结论：可接入；属于客户端界面 mixin 的小型迁移。

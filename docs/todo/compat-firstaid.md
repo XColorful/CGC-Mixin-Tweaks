@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/FirstAidManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/FirstAidManager.kt`
 - Mixin：
   - `mixin/feature/general/compatibility/firstaid/EntityKineticBulletMixin.java`（包裹 `onHitEntity` 中事件总线/子弹命中处理）
   - `mixin/feature/general/compatibility/firstaid/EventHandlerMixin.java`（调整 FirstAid `onLivingHurt` 的 `DamageSource#is(TagKey)` 判断）

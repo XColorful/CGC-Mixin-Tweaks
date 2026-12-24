@@ -11,8 +11,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Compatibility.forceDisableCrawl`）
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/ModCompat*.kt`（通用兼容管理器）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Compatibility.forceDisableCrawl`）
+- `src/main/kotlin/me/muksc/tacztweaks/feature/general/compatibility/ModCompat*.kt`（通用兼容管理器）
 - Mixin：
   - `mixin/feature/general/compatibility/crawl/LivingEntityCrawlMixin.java`
   - `mixin/feature/general/compatibility/crawl/LocalPlayerCrawlMixin.java`

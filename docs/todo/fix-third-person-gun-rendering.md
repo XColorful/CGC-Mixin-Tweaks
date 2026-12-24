@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Fixes.thirdPersonGunRenderingFix`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Fixes.thirdPersonGunRenderingFix`）
 - Mixin：`mixin/feature/general/fixes/third_person_gun_rendering_fix/ItemInHandLayerMixinMixin.java`
 - 图示资源：`assets/tacztweaks/textures/gui/config/general/fixes/third_person_gun_rendering_fix.webp`
 

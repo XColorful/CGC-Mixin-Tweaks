@@ -19,10 +19,10 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/command/RootCommand.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/command/BaseCommand.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/command/admin/RefillAmmoCommand.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/core/tacz/GunStack.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/command/RootCommand.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/command/BaseCommand.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/command/admin/RefillAmmoCommand.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/core/tacz/GunStack.kt`
 - 语言键：`tacztweaks.commands.refill_ammo.success.*`
 
 ## 接入 CGC 评估

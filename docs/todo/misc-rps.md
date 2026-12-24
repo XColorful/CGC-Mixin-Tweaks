@@ -11,7 +11,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Miscellaneous.rps`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Miscellaneous.rps`）
 - Mixin：`mixin/feature/general/misc/rps/RpmModifierMixin.java`（目标 TaCZ `RpmModifier.getPropertyDiagramsData`）
 
 ## 接入 CGC 评估

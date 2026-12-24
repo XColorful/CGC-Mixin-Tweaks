@@ -18,12 +18,12 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/BulletInteraction.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/core/*.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletInteractionManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BaseDataManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/*.kt`、`feature/destroy_progress/*.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/datapack/shield/*.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/BulletInteraction.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/core/*.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BulletInteractionManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/legacy/manager/BaseDataManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/raytracer/*.kt`、`feature/destroy_progress/*.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/datapack/shield/*.kt`
 - Mixin：
   - `mixin/feature/datapack/EntityKineticBulletMixin.java`、`ModernKineticGunScriptAPIMixin.java`
   - `mixin/feature/datapack/bullet_interactions/BlockBehaviourMixin.java`

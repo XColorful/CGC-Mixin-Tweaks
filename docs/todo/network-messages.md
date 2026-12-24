@@ -19,10 +19,10 @@ TaCZ Tweaks 自建了一套网络层，承担：
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/network/NetworkManager.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/network/LoginIndexedMessage.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/network/message/*.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/core/network/CustomPacketPayload.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/network/NetworkManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/network/LoginIndexedMessage.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/network/message/*.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/core/network/CustomPacketPayload.kt`
 - 各平台实现：`src/main/kotlin-forge/...`、`src/main/kotlin-fabric/...`、`src/main/kotlin-neoforge/...`
 
 ## 接入 CGC 评估

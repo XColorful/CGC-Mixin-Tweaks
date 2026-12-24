@@ -11,11 +11,11 @@
 
 ## TaCZ Tweaks 源码位置
 
-- Mixin：`TaCZ Tweaks/src/main/java/me/muksc/tacztweaks/mixin/feature/general/fixes/jittery_shooting_animation_fix/AnimationManagerMixin.java`
+- Mixin：`src/main/java/me/muksc/tacztweaks/mixin/feature/general/fixes/jittery_shooting_animation_fix/AnimationManagerMixin.java`
 - 目标类：`com.tacz.guns.compat.playeranimator.animation.AnimationManager`（`lambda$onFire$4` 中的 `playOnceAnimation`）
 
 ## 不可直接接入说明
 
 - Mixin 直接绑定 TaCZ 的 PlayerAnimator 兼容类 `AnimationManager` 与 `playOnceAnimation`/`stopAnimation` 方法。
-- CGC 的 PlayerAnimator 兼容目前只是空实现骨架：`Custom-Gun-Continued/core/src/main/java/dev/xcolorful/customgun/client/compat/playeranimator/PlayerAnimatorCompat.java` 中 `playAnimation`/`stopAllAnimation` 均为“mixin 注入点”占位，没有 TaCZ 的 `AnimationManager` 类及对应播放逻辑。
+- CGC 的 PlayerAnimator 兼容目前只是空实现骨架：`core/src/main/java/dev/xcolorful/customgun/client/compat/playeranimator/PlayerAnimatorCompat.java` 中 `playAnimation`/`stopAllAnimation` 均为“mixin 注入点”占位，没有 TaCZ 的 `AnimationManager` 类及对应播放逻辑。
 - 结论：不可直接接入；CGC 尚无完整的 PlayerAnimator 第三人称动画实现，原修复无对应目标。按要求暂不研究适配方式。

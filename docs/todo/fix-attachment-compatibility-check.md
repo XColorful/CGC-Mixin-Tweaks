@@ -15,7 +15,7 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Fixes.attachmentCompatibilityCheckFix`）
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`General.Fixes.attachmentCompatibilityCheckFix`）
 - Mixin：
   - `mixin/feature/general/fixes/attachment_compatibility_check_fix/AttachmentQueryEntryMixin.java`
   - `mixin/feature/general/fixes/attachment_compatibility_check_fix/ClientAttachmentItemTooltipMixin.java`

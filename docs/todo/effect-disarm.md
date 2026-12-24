@@ -15,9 +15,9 @@
 
 ## TaCZ Tweaks 源码位置
 
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/registry/ModStatusEffects.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/effect/FlagStatusEffect.kt`
+- `src/main/kotlin/me/muksc/tacztweaks/feature/disarm/DisarmManager.kt`
 - Mixin：
   - `mixin/feature/disarm/LivingEntity*.java`、`LocalPlayer*.java`、`RefitKeyMixin.java`、`InteractKeyMixin.java`
   - `mixin/feature/disarm/ClientMessageRefitGunMixin.java`、`ClientMessageUnloadAttachmentMixin.java`

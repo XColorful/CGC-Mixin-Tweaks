@@ -11,8 +11,8 @@
 
 ## TaCZ Tweaks 源码位置
 
-- 配置：`TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Crawl.dynamicPitchLimit`）
-- `TaCZ Tweaks/src/main/kotlin/me/muksc/tacztweaks/feature/gameplay/crawl/DynamicPitchLimit.kt`
+- 配置：`src/main/kotlin/me/muksc/tacztweaks/config/Config.kt`（`Gameplay.Crawl.dynamicPitchLimit`）
+- `src/main/kotlin/me/muksc/tacztweaks/feature/gameplay/crawl/DynamicPitchLimit.kt`
 - Mixin：`mixin/feature/gameplay/crawl/MouseHandlerMixinMixin.java`（MixinSquared 目标 TaCZ 的 `MouseHandlerMixin#getCrawlPitch`）
 
 ## 接入 CGC 评估
