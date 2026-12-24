@@ -91,10 +91,10 @@ CGC Mixin Tweaks（上游基线：TaCZ Tweaks `v3` 分支 `3.0.0-alpha.12`）功
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F39 | [真实化散布（Realistic Inaccuracy）](docs/todo/behaviour-realistic-inaccuracy.md) | ⚠️ 待办 | 按移动、姿态、瞄准等状态计算更真实的散布（部分可接入） |
-| F40 | [倾斜机制重做（Tilt Rework）](docs/todo/behaviour-tilt-rework.md) | ⚠️ 待办 | 倾斜状态与瞄准、散布、动画联动（部分可接入） |
-| F41 | [弹匣式换弹（Magazine-Style Reloading）](docs/todo/behaviour-magazine-style-reloading.md) | ⚠️ 待办 | 丢弃剩余弹匣并按新弹匣装填，含枪械排除列表 |
-| F42 | [消音器隐藏死亡消息](docs/todo/behaviour-suppressors-hide-death-messages.md) | ⚠️ 待办 | 消音武器击杀不发送带武器名的死亡消息（部分可接入） |
+| F39 | [真实化散布（Realistic Inaccuracy）](docs/todo/behaviour-realistic-inaccuracy.md) | ✅ 已完成 | 配置 `gameplay.behaviour.realisticInaccuracy`（默认关闭），`_DefaultGunFire` 计算后按移动/潜行/趴姿/瞄准/倾斜状态叠加并保留过热倍率；倾斜状态依赖 F40 |
+| F40 | [倾斜机制重做（Tilt Rework）](docs/todo/behaviour-tilt-rework.md) | ✅ 已完成 | 配置 `gameplay.behaviour.tiltRework`（默认关闭），关闭蹲伏自动倾斜；倾斜键经 C2S 消息同步服务端，倾斜按潜行档位散布并与 F39 联动 |
+| F41 | [弹匣式换弹（Magazine-Style Reloading）](docs/todo/behaviour-magazine-style-reloading.md) | ✅ 已完成 | 配置 `gameplay.behaviour.magazineStyleReloading` / `magazineStyleReloadingExclusions`（默认排除 `tacz:m870`、`tacz:db_short`、`tacz:db_long`），服务端换弹开始时丢弃弹匣余弹（仅 `MAGAZINE` 供弹） |
+| F42 | [消音器隐藏死亡消息](docs/todo/behaviour-suppressors-hide-death-messages.md) | ✅ 已完成 | 配置 `gameplay.behaviour.suppressorsHideDeathMessages`（默认关闭），消音/静音枪射物击杀抑制玩家聊天死亡消息与可驯服动物主人消息，保留个人死亡界面 |
 | F43 | [枪弹保护附魔（Bullet Protection）](docs/todo/behaviour-bullet-protection.md) | ⚠️ 待办 | 1.20.1 的枪弹减伤附魔 |
 | F44 | [末影人躲避子弹](docs/todo/behaviour-endermen-evade-bullets.md) | ⚠️ 待办 | 末影人传送躲避开飞来的子弹（部分可接入） |
 | F45 | [无限弹药底部弹匣](docs/todo/behaviour-infinite-ammo-disables-consumption.md) | ⚠️ 待办 | 创造 / 无限弹药换弹时不消耗弹匣（部分可接入） |

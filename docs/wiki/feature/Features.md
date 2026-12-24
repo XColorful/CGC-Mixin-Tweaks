@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.13
+> wiki 版本：`0.0.0`.14
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -14,13 +14,17 @@
 | F06 | 指令 `/cgcmtweaks refill_ammo` | 权限等级 2，补满目标玩家背包内全部枪械的弹匣与枪管子弹，支持 `[targets]` 多目标选择 |
 | F07 | 卸弹（Unload） | 新增“卸弹”按键（默认未绑定，位于控制设置的 CGC 射手分类），按下后卸出主手枪械弹匣弹药，并可选择是否一并处理膛内子弹（配置 `keyActions.unload.enabled` / `keyActions.unload.unloadRoundInChamber`，默认均开启；CGC 无卸弹动画/音效，虚拟备弹/燃料/背包直读供弹按 CGC 既有语义处理） |
 | F08 | 降低灵敏度（Reduce Sensitivity） | 新增“降低灵敏度”按键（默认未绑定），主手持枪时按倍率缩放鼠标灵敏度，支持按住/切换与瞄准时随进度恢复（配置 `keyActions.reduceSensitivity.type` / `sensitivityMultiplier` / `disableWhileAiming`；倾斜枪械按键也可同时触发） |
-| F09 | 倾斜枪械（Tilt Gun） | 新增“倾斜枪械”按键（默认未绑定），接入 CGC Lua 上下文 `shouldTilting()` / `shouldSlide()` 倾斜判定；可取消并阻止冲刺与联动降低灵敏度（配置 `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`）；仅客户端视觉，不同步服务端 |
+| F09 | 倾斜枪械（Tilt Gun） | 新增“倾斜枪械”按键（默认未绑定），接入 CGC Lua 上下文 `shouldTilting()` / `shouldSlide()` 倾斜判定；可取消并阻止冲刺与联动降低灵敏度（配置 `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`）；默认仅客户端视觉，开启 F40 时同步倾斜状态供服务端散布计算 |
 | F14 | Cuffed 兼容 | 安装 Cuffed 且被束缚禁用物品时，通过反射调用其 API 并入缴械禁枪判定（配置 `general.compatibility.cuffedCompat`，默认开启；未安装或版本不符时安全降级，首次失败记录日志后熔断） |
 | F32 | 换弹打断射击 | 允许在射击期间或射击冷却期间开始换弹（配置项 `gameplay.handling.reloadInterruptsShooting`，默认开启） |
 | F33 | 切换开火模式打断射击 | 允许在射击期间切换开火模式（配置项 `gameplay.handling.fireSelectInterruptsShooting`，默认开启） |
 | F35 | 水下禁用枪械 | 眼部浸入水中时禁止射击（配置项 `gameplay.handling.disableUnderwater`，默认关闭） |
 | F36 | 划船时禁用枪械 | 乘船前进、转向或后退划桨时禁用射击、换弹、瞄准等枪械操作（配置项 `gameplay.handling.disableWhileRowing`，默认关闭） |
 | F38 | 冒险模式禁用改装 | 冒险模式下禁止打开改装界面与进行配件改装（配置项 `gameplay.handling.disableRefitOnAdventure`，默认关闭） |
+| F39 | 真实化散布（Realistic Inaccuracy） | 同时按移动、潜行、趴姿、满瞄准与倾斜状态叠加散布（站立值 > 0 时叠乘，为 0 时相加），保留过热倍率（配置项 `gameplay.behaviour.realisticInaccuracy`，默认关闭；倾斜状态依赖 F40） |
+| F40 | 倾斜机制重做（Tilt Rework） | 关闭蹲伏自动倾斜，改由倾斜键触发；倾斜状态经 C2S 同步服务端，可按潜行档位计算散布并与 F39 叠加（配置项 `gameplay.behaviour.tiltRework`，默认关闭；需绑定倾斜枪械键） |
+| F41 | 弹匣式换弹（Magazine-Style Reloading） | 换弹开始时丢弃弹匣内剩余子弹，按满弹匣消耗备弹（仅 `MAGAZINE` 供弹）；可按枪械 ID 排除（配置项 `gameplay.behaviour.magazineStyleReloading` 默认关闭、`magazineStyleReloadingExclusions` 默认 `tacz:m870`、`tacz:db_short`、`tacz:db_long`） |
+| F42 | 消音器隐藏死亡消息（Suppressors Hide Death Messages） | 被消音/静音枪射物击杀的玩家不再广播聊天死亡消息（保留个人死亡界面），可驯服动物不再向主人发送死亡消息；不影响爆炸/间接伤害（配置项 `gameplay.behaviour.suppressorsHideDeathMessages`，默认关闭） |
 | F53 | 换弹时停止瞄准 | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileReloading`，默认关闭） |
 | F54 | 拉栓时停止瞄准 | 拉栓期间退出并禁止瞄准，拉栓结束后恢复（配置项 `audioAndVisuals.visuals.stopAimingWhileBolting`，默认关闭） |
 | F57 | 取消检视 | 检视开始后 3 秒内再次按检视键可立即取消检视动画、恢复准星并停止检视音效；不处理 `inspect_retreat` 的自定义 Lua 脚本可能不会退出检视状态机（配置项 `audioAndVisuals.visuals.cancelInspection`，默认开启） |
@@ -44,6 +48,11 @@
 | `gameplay.handling.disableUnderwater` | `false` | 眼部浸入水中时禁止射击 |
 | `gameplay.handling.disableWhileRowing` | `false` | 乘船前进、转向或后退划桨时禁止枪械操作 |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | 冒险模式下禁止枪械改装 |
+| `gameplay.behaviour.realisticInaccuracy` | `false` | 按移动、潜行、趴姿、瞄准与倾斜状态叠加计算散布（保留过热倍率） |
+| `gameplay.behaviour.tiltRework` | `false` | 关闭蹲伏自动倾斜，倾斜键状态同步服务端并按潜行档位计算散布 |
+| `gameplay.behaviour.magazineStyleReloading` | `false` | 换弹开始时丢弃弹匣余弹，仅对 `MAGAZINE` 供弹生效 |
+| `gameplay.behaviour.magazineStyleReloadingExclusions` | `tacz:m870`、`tacz:db_short`、`tacz:db_long` | 不应用弹匣式换弹的枪械 ID 列表 |
+| `gameplay.behaviour.suppressorsHideDeathMessages` | `false` | 消音/静音枪射物击杀时隐藏死亡消息 |
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | 换弹期间退出并禁止瞄准，换弹结束前 500ms 可提前恢复 |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | 拉栓期间退出并禁止瞄准，拉栓结束后恢复 |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | 检视开始后 3 秒内再次按检视键取消检视动画 |
@@ -75,7 +84,7 @@
 状态效果暂未提供自定义图标贴图。
 
 # English
-> wiki version: `0.0.0`.13
+> wiki version: `0.0.0`.14
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -88,13 +97,17 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 | F06 | `/cgcmtweaks refill_ammo` command | Permission level 2; refills magazine and barrel ammo for all guns in target players' inventories, supports `[targets]` selection |
 | F07 | Unload | Adds an Unload key (unbound by default, in the CGC Shooter category in Controls) that unloads the held gun's magazine and optionally handles the round in the chamber (config `keyActions.unload.enabled` / `keyActions.unload.unloadRoundInChamber`, both enabled by default; CGC has no unload animation/sound, and dummy/fuel/inventory-feed guns follow CGC's existing semantics) |
 | F08 | Reduce Sensitivity | Adds a Reduce Sensitivity key (unbound by default) that scales mouse sensitivity while holding a gun, with hold/toggle modes and progressive restore while aiming (config `keyActions.reduceSensitivity.type` / `sensitivityMultiplier` / `disableWhileAiming`; the Tilt Gun key can also trigger it) |
-| F09 | Tilt Gun | Adds a Tilt Gun key (unbound by default) mapped into CGC Lua context `shouldTilting()` / `shouldSlide()`; optionally cancels/blocks sprinting and triggers sensitivity reduction (config `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`); client-side visuals only, not synced to the server |
+| F09 | Tilt Gun | Adds a Tilt Gun key (unbound by default) mapped into CGC Lua context `shouldTilting()` / `shouldSlide()`; optionally cancels/blocks sprinting and triggers sensitivity reduction (config `keyActions.tiltGun.type` / `cancelSprint` / `reduceSensitivity`); client-side visuals only unless F40 is enabled, which syncs tilt state for server-side inaccuracy |
 | F14 | Cuffed compatibility | When Cuffed is installed and restrained item use is disabled, reflectively calls its API and merges the check into the Disarm gun-blocking gate (config `general.compatibility.cuffedCompat`, enabled by default; safely degrades when absent or incompatible, logging once and tripping a circuit breaker) |
 | F32 | Reload interrupts shooting | Allows starting a reload while shooting or during the shoot cooldown (config `gameplay.handling.reloadInterruptsShooting`, enabled by default) |
 | F33 | Fire select interrupts shooting | Allows switching fire mode while shooting (config `gameplay.handling.fireSelectInterruptsShooting`, enabled by default) |
 | F35 | Disable guns underwater | Disables shooting while the shooter's eyes are underwater (config `gameplay.handling.disableUnderwater`, disabled by default) |
 | F36 | Disable guns while rowing | Disables shooting, reloading, aiming and other gun handling while paddling a boat forward, turning or backward (config `gameplay.handling.disableWhileRowing`, disabled by default) |
 | F38 | Disable refit on Adventure | Blocks opening the refit screen and refitting attachments in Adventure mode (config `gameplay.handling.disableRefitOnAdventure`, disabled by default) |
+| F39 | Realistic Inaccuracy | Combines movement, sneak, prone, full-aim and tilt states when calculating inaccuracy (multiplies ratios when stand > 0, adds values when stand is 0) while preserving the heat multiplier (config `gameplay.behaviour.realisticInaccuracy`, disabled by default; tilt requires F40) |
+| F40 | Tilt Rework | Crouching no longer triggers tilting; the Tilt Gun key triggers it instead. Tilt state is synced to the server and uses sneak inaccuracy, combining with F39 (config `gameplay.behaviour.tiltRework`, disabled by default; requires a bound Tilt Gun key) |
+| F41 | Magazine-Style Reloading | Discards remaining rounds in the magazine when reload starts so a full magazine is consumed (MAGAZINE feed only); guns can be excluded by ID (config `gameplay.behaviour.magazineStyleReloading`, disabled by default; `magazineStyleReloadingExclusions` defaults to `tacz:m870`, `tacz:db_short`, `tacz:db_long`) |
+| F42 | Suppressors Hide Death Messages | Kills by silenced/muted gun projectiles no longer broadcast player chat death messages (personal death screen remains) and do not notify tamable animal owners; explosions/indirect damage are unaffected (config `gameplay.behaviour.suppressorsHideDeathMessages`, disabled by default) |
 | F53 | Stop aiming while reloading | Exits and blocks aiming while reloading; aiming can be restored 500ms before reload ends (config `audioAndVisuals.visuals.stopAimingWhileReloading`, disabled by default) |
 | F54 | Stop aiming while bolting | Exits and blocks aiming while bolting and restores aiming after bolting ends (config `audioAndVisuals.visuals.stopAimingWhileBolting`, disabled by default) |
 | F57 | Cancel inspection | Pressing the inspect key again within 3 seconds after starting an inspection immediately cancels the inspect animation, restores the crosshair and stops the inspect sound; custom Lua scripts that do not handle `inspect_retreat` may not exit the inspect state machine (config `audioAndVisuals.visuals.cancelInspection`, enabled by default) |
@@ -118,6 +131,11 @@ Config file: `config/cgcmtweaks-server.toml` (server config, automatically synce
 | `gameplay.handling.disableUnderwater` | `false` | Disable shooting while the shooter's eyes are underwater |
 | `gameplay.handling.disableWhileRowing` | `false` | Disable gun handling while paddling a boat forward, turning or backward |
 | `gameplay.handling.disableRefitOnAdventure` | `false` | Disable gun refitting in Adventure mode |
+| `gameplay.behaviour.realisticInaccuracy` | `false` | Combine movement, sneak, prone, aim and tilt states when calculating inaccuracy (keeps the heat multiplier) |
+| `gameplay.behaviour.tiltRework` | `false` | Disable crouch tilting; sync Tilt Gun key state to the server and use sneak inaccuracy while tilting |
+| `gameplay.behaviour.magazineStyleReloading` | `false` | Discard remaining magazine rounds when a reload starts (MAGAZINE feed only) |
+| `gameplay.behaviour.magazineStyleReloadingExclusions` | `tacz:m870`, `tacz:db_short`, `tacz:db_long` | Gun IDs excluded from magazine-style reloading |
+| `gameplay.behaviour.suppressorsHideDeathMessages` | `false` | Hide death messages for kills by silenced/muted gun projectiles |
 | `audioAndVisuals.visuals.stopAimingWhileReloading` | `false` | Exit and block aiming while reloading; restore aiming 500ms before reload ends |
 | `audioAndVisuals.visuals.stopAimingWhileBolting` | `false` | Exit and block aiming while bolting; restore aiming after bolting ends |
 | `audioAndVisuals.visuals.cancelInspection` | `true` | Press the inspect key again within 3 seconds after starting an inspection to cancel the inspect animation |
