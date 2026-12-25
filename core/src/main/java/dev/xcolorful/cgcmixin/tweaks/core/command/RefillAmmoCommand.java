@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.tweaks.core.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.item.IGun;
@@ -21,7 +22,7 @@ import java.util.List;
 @PureAiGenerated
 public final class RefillAmmoCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("cgcmtweaks")
+        dispatcher.register(Commands.literal(CgcmTweaks.MOD_ID)
                 .then(Commands.literal("refill_ammo")
                         .requires(source -> source.hasPermission(2))
                         .executes(context -> execute(List.of(context.getSource().getPlayerOrException()), context.getSource()))
@@ -44,10 +45,10 @@ public final class RefillAmmoCommand {
         }
 
         if (players.size() == 1) {
-            source.sendSuccess(() -> Component.translatable("cgcmtweaks.commands.refill_ammo.success.single",
+            source.sendSuccess(() -> Component.translatable(CgcmTweaks.MOD_ID + ".commands.refill_ammo.success.single",
                     players.iterator().next().getDisplayName()), true);
         } else {
-            source.sendSuccess(() -> Component.translatable("cgcmtweaks.commands.refill_ammo.success.multiple",
+            source.sendSuccess(() -> Component.translatable(CgcmTweaks.MOD_ID + ".commands.refill_ammo.success.multiple",
                     players.size()), true);
         }
         return players.size();

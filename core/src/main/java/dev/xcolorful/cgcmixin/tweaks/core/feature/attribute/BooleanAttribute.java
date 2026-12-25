@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.tweaks.core.feature.attribute;
 
+import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.init.registry.IRegistryObject;
@@ -45,8 +46,8 @@ public final class BooleanAttribute {
 
     public static Component formatTooltip(boolean value) {
         return Component.translatable(value
-                        ? "tooltip.cgcmtweaks.attribute.enabled"
-                        : "tooltip.cgcmtweaks.attribute.disabled")
+                        ? "tooltip." + CgcmTweaks.MOD_ID + ".attribute.enabled"
+                        : "tooltip." + CgcmTweaks.MOD_ID + ".attribute.disabled")
                 .withStyle(value ? ChatFormatting.GREEN : ChatFormatting.RED);
     }
 }

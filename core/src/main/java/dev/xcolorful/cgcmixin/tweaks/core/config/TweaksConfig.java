@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.tweaks.core.config;
 
+import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
@@ -82,10 +83,10 @@ public final class TweaksConfig {
         builder.addComment("Disable gun handling while rowing a boat");
         DISABLE_WHILE_ROWING = builder.addConfig("disableWhileRowing", false);
 
-        builder.addComment("Allow shooting while sprinting (default value of the cgcmtweaks:handling.shoot_while_sprinting attribute)");
+        builder.addComment("Allow shooting while sprinting (default value of the " + CgcmTweaks.MOD_ID + ":handling.shoot_while_sprinting attribute)");
         SHOOT_WHILE_SPRINTING = builder.addConfig("shootWhileSprinting", true);
 
-        builder.addComment("Allow sprinting while reloading (default value of the cgcmtweaks:handling.sprint_while_reloading attribute)");
+        builder.addComment("Allow sprinting while reloading (default value of the " + CgcmTweaks.MOD_ID + ":handling.sprint_while_reloading attribute)");
         RELOAD_WHILE_SPRINTING = builder.addConfig("reloadWhileSprinting", true);
 
         builder.addComment("Disable gun refitting in Adventure mode");

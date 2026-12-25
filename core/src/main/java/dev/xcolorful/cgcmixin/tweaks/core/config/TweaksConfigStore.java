@@ -35,7 +35,7 @@ import java.util.Map;
 @PureAiGenerated
 public final class TweaksConfigStore {
     public static final int CURRENT_VERSION = 1;
-    private static final String FILE_NAME = "cgcmtweaks.json";
+    private static final String FILE_NAME = CgcmTweaks.MOD_ID + ".json";
     private static final String VERSION_KEY = "version";
     private static final Object UNSUPPORTED_VALUE = new Object();
     private static final int MAX_SYNC_ENTRIES = 1024;

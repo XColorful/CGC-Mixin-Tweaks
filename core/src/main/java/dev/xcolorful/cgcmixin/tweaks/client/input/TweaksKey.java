@@ -1,6 +1,7 @@
 package dev.xcolorful.cgcmixin.tweaks.client.input;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.client.api.event.IInputKeyEvent;
@@ -23,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 @NeedHumanReview
 @PureAiGenerated
 public abstract class TweaksKey extends InputKey {
-    private static final String MANAGER_NAME_PREFIX = "cgcmtweaks:";
+    private static final String MANAGER_NAME_PREFIX = CgcmTweaks.MOD_ID + ":";
 
     private boolean toggled;
 

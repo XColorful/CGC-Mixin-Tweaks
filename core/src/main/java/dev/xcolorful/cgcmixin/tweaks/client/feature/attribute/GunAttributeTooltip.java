@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.tweaks.client.feature.attribute;
 
+import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.tweaks.core.config.TweaksConfig;
@@ -40,7 +41,7 @@ public final class GunAttributeTooltip {
         if (!Double.isNaN(damage)) {
             Component damageText = Component.literal(String.format(Locale.ROOT, "%.1f", damage))
                     .withStyle(ChatFormatting.GOLD);
-            lines.add(Component.translatable("tooltip.cgcmtweaks.gun.damage", damageText));
+            lines.add(Component.translatable("tooltip." + CgcmTweaks.MOD_ID + ".gun.damage", damageText));
         }
 
         if (player != null) {
@@ -61,7 +62,7 @@ public final class GunAttributeTooltip {
         Attribute attribute = attributeRef.get();
         if (attribute == null) return;
         boolean value = BooleanAttribute.get(player, attributeRef, defaultValue);
-        lines.add(Component.translatable("tooltip.cgcmtweaks.attribute.line",
+        lines.add(Component.translatable("tooltip." + CgcmTweaks.MOD_ID + ".attribute.line",
                 Component.translatable(attribute.getDescriptionId()),
                 BooleanAttribute.formatTooltip(value)));
     }

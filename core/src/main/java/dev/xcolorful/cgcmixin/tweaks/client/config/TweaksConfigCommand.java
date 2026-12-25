@@ -25,7 +25,7 @@ public final class TweaksConfigCommand {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("cgcmtweaks")
+        dispatcher.register(Commands.literal(CgcmTweaks.MOD_ID)
                 .then(Commands.literal("config")
                         .then(Commands.literal("get")
                                 .then(Commands.argument("path", StringArgumentType.word())
