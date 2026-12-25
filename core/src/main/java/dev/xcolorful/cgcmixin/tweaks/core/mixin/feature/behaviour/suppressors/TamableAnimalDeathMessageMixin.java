@@ -4,8 +4,8 @@ import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.tweaks.core.feature.behaviour.suppressors.SuppressorsDeathMessageManager;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -31,8 +31,8 @@ public abstract class TamableAnimalDeathMessageMixin {
     }
 
     @Redirect(method = "die", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/server/level/ServerPlayer;sendSystemMessage(Lnet/minecraft/network/chat/Component;)V"))
-    private void cgcmtweaks$die$suppressOwnerMessage(ServerPlayer owner, Component message) {
+            target = "Lnet/minecraft/world/entity/LivingEntity;sendSystemMessage(Lnet/minecraft/network/chat/Component;)V"))
+    private void cgcmtweaks$die$suppressOwnerMessage(LivingEntity owner, Component message) {
         if (SuppressorsDeathMessageManager.isSuppressing()) return;
         owner.sendSystemMessage(message);
     }

@@ -80,3 +80,4 @@ F39–F42 全部待测，详细条目见根目录 [TESTING.md](../../../TESTING.
 ## 变更日志
 
 - 2026-12-24：初始化分支；实现 F39 真实化散布、F40 倾斜机制重做、F41 弹匣式换弹、F42 消音器隐藏死亡消息；更新文档、测试清单与 Wiki；编译与重混淆通过，待游戏内测试。
+- 2026-12-25：修复启动崩溃：`TamableAnimalDeathMessageMixin` 的重定向目标改为 `LivingEntity#sendSystemMessage(Component)`（1.20.1 `TamableAnimal#die` 实际调用点为 `LivingEntity`，原目标 `ServerPlayer` 导致 `InjectionError`）；已在专用服务端启动验证通过。
