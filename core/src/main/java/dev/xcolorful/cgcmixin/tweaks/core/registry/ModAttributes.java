@@ -24,28 +24,27 @@ public final class ModAttributes {
     public static final String CAPABILITY_REFITTING_ID = "capability.refitting";
     public static final String HANDLING_SHOOT_WHILE_SPRINTING_ID = "handling.shoot_while_sprinting";
     public static final String HANDLING_SPRINT_WHILE_RELOADING_ID = "handling.sprint_while_reloading";
-    private static final String ATTRIBUTE_NAME_PREFIX = "attribute.name." + CgcmTweaks.MOD_ID + ".";
 
     public static final IRegistrar<Attribute> ATTRIBUTES =
             CustomGun.getRegistrarFactory().create(CgcmTweaks.MOD_ID, BuiltInRegistries.ATTRIBUTE);
 
-    public static final IRegistryObject<Attribute> STATS_DAMAGE = register(STATS_DAMAGE_ID,
-            ATTRIBUTE_NAME_PREFIX + "stats.damage", 1.0D, 0.0D, 100000.0D);
-    public static final IRegistryObject<Attribute> CAPABILITY_ENABLED = register(CAPABILITY_ENABLED_ID,
-            ATTRIBUTE_NAME_PREFIX + "capability.enabled", 1.0D, 0.0D, 1.0D);
-    public static final IRegistryObject<Attribute> CAPABILITY_SHOOTING = register(CAPABILITY_SHOOTING_ID,
-            ATTRIBUTE_NAME_PREFIX + "capability.shooting", 1.0D, 0.0D, 1.0D);
-    public static final IRegistryObject<Attribute> CAPABILITY_RELOADING = register(CAPABILITY_RELOADING_ID,
-            ATTRIBUTE_NAME_PREFIX + "capability.reloading", 1.0D, 0.0D, 1.0D);
-    public static final IRegistryObject<Attribute> CAPABILITY_REFITTING = register(CAPABILITY_REFITTING_ID,
-            ATTRIBUTE_NAME_PREFIX + "capability.refitting", 1.0D, 0.0D, 1.0D);
+    public static final IRegistryObject<Attribute> STATS_DAMAGE = register("stats.damage",
+            "attribute.name.cgcmtweaks.stats.damage", 1.0D, 0.0D, 100000.0D);
+    public static final IRegistryObject<Attribute> CAPABILITY_ENABLED = register("capability.enabled",
+            "attribute.name.cgcmtweaks.capability.enabled", 1.0D, 0.0D, 1.0D);
+    public static final IRegistryObject<Attribute> CAPABILITY_SHOOTING = register("capability.shooting",
+            "attribute.name.cgcmtweaks.capability.shooting", 1.0D, 0.0D, 1.0D);
+    public static final IRegistryObject<Attribute> CAPABILITY_RELOADING = register("capability.reloading",
+            "attribute.name.cgcmtweaks.capability.reloading", 1.0D, 0.0D, 1.0D);
+    public static final IRegistryObject<Attribute> CAPABILITY_REFITTING = register("capability.refitting",
+            "attribute.name.cgcmtweaks.capability.refitting", 1.0D, 0.0D, 1.0D);
     public static final IRegistryObject<Attribute> HANDLING_SHOOT_WHILE_SPRINTING = ATTRIBUTES.register(
             HANDLING_SHOOT_WHILE_SPRINTING_ID,
-            () -> createRangedAttribute(ATTRIBUTE_NAME_PREFIX + "handling.shoot_while_sprinting",
+            () -> createRangedAttribute("attribute.name.cgcmtweaks.handling.shoot_while_sprinting",
                     TweaksConfig.shootWhileSprinting() ? 1.0D : 0.0D, 0.0D, 1.0D));
     public static final IRegistryObject<Attribute> HANDLING_SPRINT_WHILE_RELOADING = ATTRIBUTES.register(
             HANDLING_SPRINT_WHILE_RELOADING_ID,
-            () -> createRangedAttribute(ATTRIBUTE_NAME_PREFIX + "handling.sprint_while_reloading",
+            () -> createRangedAttribute("attribute.name.cgcmtweaks.handling.sprint_while_reloading",
                     TweaksConfig.reloadWhileSprinting() ? 1.0D : 0.0D, 0.0D, 1.0D));
 
     private ModAttributes() {

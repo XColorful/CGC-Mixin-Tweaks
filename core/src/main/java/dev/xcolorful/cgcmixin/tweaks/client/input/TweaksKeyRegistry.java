@@ -1,6 +1,5 @@
 package dev.xcolorful.cgcmixin.tweaks.client.input;
 
-import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.client.feature.handling.movingprone.MovingProneClientManager;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
@@ -41,7 +40,7 @@ public final class TweaksKeyRegistry {
     private static final class TweaksKeyTicker implements IEventHandler {
         @Override
         public String getEventHandlerName() {
-            return CgcmTweaks.MOD_ID + ":TweaksKeyTicker";
+            return "cgcmtweaks:TweaksKeyTicker";
         }
 
         @Override

@@ -32,9 +32,9 @@ TaCZ Tweaks 使用 YACL v3 构建游戏内配置界面，配置持久化到 `con
 
 ## 核对结果与实现（CGC `core1.20.1`）
 
-- **配置载体**：不引入 YACL 或其它外部依赖，不注册 Forge `ModConfig`；`TweaksConfig` 仍然使用 CGC 的 `IModConfigSpec` / `IModConfigSpecBuilder` 接口定义与读取全部现有配置项，但改由本仓库的 `TweaksConfigBuilder` / `TweaksConfigStore` 注册到 JSON 载体（由 `CgcmTweaks.MOD_ID + ".json"` 拼接文件名，即当前 `config/cgcmtweaks.json`，写入 `version: 1`）。原有全部配置路径与默认值保持不变，F07–F09、F14、F22、F26、F34–F46、F48–F59 的读取逻辑无需修改。
+- **配置载体**：不引入 YACL 或其它外部依赖，不注册 Forge `ModConfig`；`TweaksConfig` 仍然使用 CGC 的 `IModConfigSpec` / `IModConfigSpecBuilder` 接口定义与读取全部现有配置项，但改由本仓库的 `TweaksConfigBuilder` / `TweaksConfigStore` 注册到 JSON 载体（`config/cgcmtweaks.json`，写入 `version: 1`）。原有全部配置路径与默认值保持不变，F07–F09、F14、F22、F26、F34–F46、F48–F59 的读取逻辑无需修改。
 - **JSON 持久化与迁移**：
-  - `TweaksConfigStore` 启动时读取 `config/<modid>.json`（当前为 `config/cgcmtweaks.json`，目录由 Forge `FMLPaths.CONFIGDIR` 传入），使用 CGC `JsonUtils`（`JsonReader` / `JsonWriter` 流式读写，与 `ResourcePojo` 风格一致），把嵌套分组对象展开为点分配置路径；支持直接点分键名；首次启动或成功加载后写回完整文件。
+  - `TweaksConfigStore` 启动时读取 `config/cgcmtweaks.json`（目录由 Forge `FMLPaths.CONFIGDIR` 传入），使用 CGC `JsonUtils`（`JsonReader` / `JsonWriter` 流式读写，与 `ResourcePojo` 风格一致），把嵌套分组对象展开为点分配置路径；支持直接点分键名；首次启动或成功加载后写回完整文件。
   - `TweaksConfigMigration` 处理 `version < 1` 的 TaCZ Tweaks V2 旧键名：如 `gun.disableUnderwater` → `gameplay.handling.disableUnderwater`、`gun.reloadDiscardsMagazine` → `gameplay.behaviour.magazineStyleReloading`、`tweaks.audibleFirstPersonGunSounds` → `audioAndVisuals.audio.broadcastFirstPersonGunSounds`、`modifiers.<key>.<field>` → `balancing.<key>.<field>`；`gun.manualBolting` 布尔值转换为 `DISABLED` / `ENABLED`。无法对应的旧键（CGC 已内置或阻塞功能）忽略，不阻塞启动。
   - 非法 JSON 或非对象根节点：记录错误并使用默认值，不回写覆盖原文件；版本高于当前支持版本时只读取已知键且不回写。
   - 旧的 `config/cgcmtweaks-server.toml` 不再读取；升级配置从 JSON（含 V2 旧键名迁移）恢复，不迁移 TOML。
