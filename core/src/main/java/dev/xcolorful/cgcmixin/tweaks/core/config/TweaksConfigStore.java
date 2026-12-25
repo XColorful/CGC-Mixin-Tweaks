@@ -1,19 +1,20 @@
 package dev.xcolorful.cgcmixin.tweaks.core.config;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
+import com.google.gson.stream.JsonWriter;
+import com.google.gson.stream.MalformedJsonException;
 import dev.xcolorful.cgcmixin.tweaks.CgcmTweaks;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.ModConfigType;
+import dev.xcolorful.customgun.core.util.JsonUtils;
 import net.minecraft.network.FriendlyByteBuf;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,7 +27,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 本模组 JSON 配置载体（config/tacztweaks.json，version=1）与配置同步负载编解码
+ * 本模组 JSON 配置载体（config/cgcmtweaks.json，version=1）与配置同步负载编解码
  * <p>
  * 服务端本地值写入文件并下发；客户端保留本地值与服务端覆盖值两套值，断线仅丢弃覆盖值
  */
@@ -34,9 +35,10 @@ import java.util.Map;
 @PureAiGenerated
 public final class TweaksConfigStore {
     public static final int CURRENT_VERSION = 1;
-    private static final String FILE_NAME = "tacztweaks.json";
+    private static final String FILE_NAME = "cgcmtweaks.json";
+    private static final String VERSION_KEY = "version";
+    private static final Object UNSUPPORTED_VALUE = new Object();
     private static final int MAX_SYNC_ENTRIES = 1024;
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final TweaksConfigStore INSTANCE = new TweaksConfigStore();
 
     private final Map<String, TweaksConfigEntry<?>> entries = new LinkedHashMap<>();
@@ -87,16 +89,24 @@ public final class TweaksConfigStore {
     }
 
     public void save() {
-        JsonObject root = new JsonObject();
-        root.addProperty("version", CURRENT_VERSION);
+        Map<String, Object> tree = new LinkedHashMap<>();
         for (TweaksConfigEntry<?> entry : entries.values()) {
-            insertPath(root, entry.path(), entry.toJson());
+            insertPath(tree, entry.path(), entry);
         }
         Path file = configFile();
         try {
             Path parent = file.getParent();
             if (parent != null) Files.createDirectories(parent);
-            Files.writeString(file, GSON.toJson(root), StandardCharsets.UTF_8);
+            try (Writer out = Files.newBufferedWriter(file, StandardCharsets.UTF_8);
+                 JsonWriter writer = new JsonWriter(out)) {
+                writer.setIndent("  ");
+                writer.beginObject();
+                JsonUtils.writeInt(writer, VERSION_KEY, CURRENT_VERSION);
+                for (Map.Entry<String, Object> entry : tree.entrySet()) {
+                    writeTree(writer, entry.getKey(), entry.getValue());
+                }
+                writer.endObject();
+            }
         } catch (IOException e) {
             CgcmTweaks.LOGGER.error("[cgcmtweaks-debug] Failed to write config file {}", file, e);
         }
@@ -173,40 +183,35 @@ public final class TweaksConfigStore {
 
     private void load() {
         Path file = configFile();
-        boolean exists = Files.exists(file);
-        boolean parsed = true;
-        JsonObject root = null;
-        if (exists) {
-            try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-                JsonElement element = JsonParser.parseReader(reader);
-                if (element.isJsonObject()) {
-                    root = element.getAsJsonObject();
-                } else {
-                    parsed = false;
+        Source source = null;
+        if (Files.exists(file)) {
+            try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
+                 JsonReader jsonReader = new JsonReader(reader)) {
+                if (jsonReader.peek() != JsonToken.BEGIN_OBJECT) {
                     CgcmTweaks.LOGGER.error("[cgcmtweaks-debug] Config file {} is not a JSON object; using defaults", file);
+                    return;
                 }
+                source = readSource(jsonReader);
             } catch (Exception e) {
-                parsed = false;
                 CgcmTweaks.LOGGER.error("[cgcmtweaks-debug] Failed to read config file {}; using defaults", file, e);
+                return;
             }
         }
-        if (!parsed) return;
 
-        int version = readVersion(root);
+        int version = source != null ? source.version : 0;
         int migrated = 0;
-        JsonObject source = root != null ? root : new JsonObject();
         for (TweaksConfigEntry<?> entry : entries.values()) {
-            JsonElement value = findPath(source, entry.path());
+            Object value = source != null ? source.value(entry.path()) : null;
             if (value != null) {
-                if (!entry.loadJson(value)) {
+                if (!entry.loadValue(value)) {
                     CgcmTweaks.LOGGER.warn("[cgcmtweaks-debug] Invalid config value for {}; using default", entry.path());
                 }
                 continue;
             }
-            if (version < CURRENT_VERSION) {
-                JsonElement legacy = TweaksConfigMigration.resolveLegacy(source, entry.path());
+            if (version < CURRENT_VERSION && source != null) {
+                Object legacy = TweaksConfigMigration.resolveLegacy(source::value, entry.path());
                 if (legacy != null) {
-                    if (entry.loadJson(legacy)) {
+                    if (entry.loadValue(legacy)) {
                         migrated++;
                     } else {
                         CgcmTweaks.LOGGER.warn("[cgcmtweaks-debug] Invalid legacy config value for {}; using default", entry.path());
@@ -231,44 +236,118 @@ public final class TweaksConfigStore {
         return directory.resolve(FILE_NAME);
     }
 
-    private static int readVersion(@Nullable JsonObject root) {
-        if (root == null || !root.has("version")) return 0;
-        JsonElement version = root.get("version");
-        if (version.isJsonPrimitive() && version.getAsJsonPrimitive().isNumber()) {
-            return version.getAsInt();
+    private static Source readSource(JsonReader reader) throws IOException {
+        Map<String, Object> flatRoot = new LinkedHashMap<>();
+        Map<String, Object> nested = new LinkedHashMap<>();
+        int version = 0;
+        reader.beginObject();
+        while (reader.hasNext()) {
+            String key = reader.nextName();
+            if (VERSION_KEY.equals(key) && reader.peek() == JsonToken.NUMBER) {
+                version = (int) reader.nextDouble();
+                continue;
+            }
+            if (reader.peek() == JsonToken.BEGIN_OBJECT) {
+                readNested(reader, key, nested);
+                continue;
+            }
+            Object value = readFlatValue(reader);
+            if (value != null) {
+                flatRoot.put(key, value);
+            }
         }
-        return 0;
+        reader.endObject();
+        if (reader.peek() != JsonToken.END_DOCUMENT) {
+            throw new MalformedJsonException("Unexpected trailing content in config file");
+        }
+        return new Source(version, flatRoot, nested);
     }
 
-    static @Nullable JsonElement findPath(JsonObject root, String path) {
-        JsonElement flat = root.get(path);
-        if (flat != null) return flat.isJsonNull() ? null : flat;
-
-        String[] parts = path.split("\\.");
-        JsonObject current = root;
-        for (int i = 0; i < parts.length - 1; i++) {
-            JsonElement next = current.get(parts[i]);
-            if (!(next instanceof JsonObject child)) return null;
-            current = child;
+    private static void readNested(JsonReader reader, String prefix, Map<String, Object> target) throws IOException {
+        reader.beginObject();
+        while (reader.hasNext()) {
+            String key = reader.nextName();
+            String path = prefix + "." + key;
+            if (reader.peek() == JsonToken.BEGIN_OBJECT) {
+                readNested(reader, path, target);
+                continue;
+            }
+            Object value = readFlatValue(reader);
+            if (value != null) {
+                target.put(path, value);
+            }
         }
-        JsonElement value = current.get(parts[parts.length - 1]);
-        return value == null || value.isJsonNull() ? null : value;
+        reader.endObject();
     }
 
-    private static void insertPath(JsonObject root, String path, JsonElement value) {
-        String[] parts = path.split("\\.");
-        JsonObject current = root;
-        for (int i = 0; i < parts.length - 1; i++) {
-            JsonElement existing = current.get(parts[i]);
-            JsonObject child;
-            if (existing instanceof JsonObject object) {
-                child = object;
+    private static @Nullable Object readFlatValue(JsonReader reader) throws IOException {
+        if (reader.peek() == JsonToken.BEGIN_ARRAY) {
+            return readRawArray(reader);
+        }
+        return JsonUtils.readObject(reader);
+    }
+
+    private static List<Object> readRawArray(JsonReader reader) throws IOException {
+        List<Object> values = new ArrayList<>();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            if (reader.peek() == JsonToken.STRING) {
+                values.add(JsonUtils.readString(reader));
             } else {
-                child = new JsonObject();
-                current.add(parts[i], child);
+                reader.skipValue();
+                values.add(UNSUPPORTED_VALUE);
+            }
+        }
+        reader.endArray();
+        return values;
+    }
+
+    private static void insertPath(Map<String, Object> root, String path, TweaksConfigEntry<?> entry) {
+        String[] parts = path.split("\\.");
+        Map<String, Object> current = root;
+        for (int i = 0; i < parts.length - 1; i++) {
+            Object existing = current.get(parts[i]);
+            Map<String, Object> child;
+            if (existing instanceof Map<?, ?> map) {
+                @SuppressWarnings("unchecked")
+                Map<String, Object> cast = (Map<String, Object>) map;
+                child = cast;
+            } else {
+                child = new LinkedHashMap<>();
+                current.put(parts[i], child);
             }
             current = child;
         }
-        current.add(parts[parts.length - 1], value);
+        current.put(parts[parts.length - 1], entry);
+    }
+
+    private static void writeTree(JsonWriter writer, String key, Object node) throws IOException {
+        if (node instanceof Map<?, ?> map) {
+            writer.name(key);
+            writer.beginObject();
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                writeTree(writer, String.valueOf(entry.getKey()), entry.getValue());
+            }
+            writer.endObject();
+        } else if (node instanceof TweaksConfigEntry<?> entry) {
+            entry.writeJson(writer, key);
+        }
+    }
+
+    private static final class Source {
+        private final int version;
+        private final Map<String, Object> flatRoot;
+        private final Map<String, Object> nested;
+
+        private Source(int version, Map<String, Object> flatRoot, Map<String, Object> nested) {
+            this.version = version;
+            this.flatRoot = flatRoot;
+            this.nested = nested;
+        }
+
+        private @Nullable Object value(String path) {
+            if (flatRoot.containsKey(path)) return flatRoot.get(path);
+            return nested.get(path);
+        }
     }
 }

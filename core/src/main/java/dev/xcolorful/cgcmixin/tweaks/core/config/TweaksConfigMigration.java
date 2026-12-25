@@ -1,8 +1,5 @@
 package dev.xcolorful.cgcmixin.tweaks.core.config;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import org.jetbrains.annotations.Nullable;
@@ -17,7 +14,7 @@ import java.util.function.Function;
 @PureAiGenerated
 public final class TweaksConfigMigration {
 
-    private record LegacyKey(String oldPath, @Nullable Function<JsonElement, JsonElement> converter) {
+    private record LegacyKey(String oldPath, @Nullable Function<Object, Object> converter) {
     }
 
     private static final String BALANCING_PREFIX = "balancing.";
@@ -62,14 +59,14 @@ public final class TweaksConfigMigration {
     private TweaksConfigMigration() {
     }
 
-    public static @Nullable JsonElement resolveLegacy(JsonObject root, String newPath) {
+    public static @Nullable Object resolveLegacy(Function<String, Object> lookup, String newPath) {
         LegacyKey key = LEGACY_KEYS.get(newPath);
         if (key == null && newPath.startsWith(BALANCING_PREFIX)) {
             key = direct(LEGACY_MODIFIERS_PREFIX + newPath.substring(BALANCING_PREFIX.length()));
         }
         if (key == null) return null;
 
-        JsonElement value = TweaksConfigStore.findPath(root, key.oldPath());
+        Object value = lookup.apply(key.oldPath());
         if (value == null) return null;
         return key.converter() != null ? key.converter().apply(value) : value;
     }
@@ -78,8 +75,8 @@ public final class TweaksConfigMigration {
         return new LegacyKey(oldPath, null);
     }
 
-    private static JsonElement convertManualBolting(JsonElement element) {
-        if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isBoolean()) return element;
-        return new JsonPrimitive(element.getAsBoolean() ? "ENABLED" : "DISABLED");
+    private static Object convertManualBolting(Object value) {
+        if (value instanceof Boolean bool) return bool ? "ENABLED" : "DISABLED";
+        return value;
     }
 }

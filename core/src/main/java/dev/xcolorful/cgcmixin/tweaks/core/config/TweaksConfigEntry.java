@@ -1,11 +1,13 @@
 package dev.xcolorful.cgcmixin.tweaks.core.config;
 
-import com.google.gson.JsonElement;
+import com.google.gson.stream.JsonWriter;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.customgun.core.api.config.IModConfigSpec;
 import net.minecraft.network.FriendlyByteBuf;
 import org.jetbrains.annotations.Nullable;
+
+import java.io.IOException;
 
 /**
  * JSON 载体配置项：本地值与服务端下发覆盖值分离，客户端断线后丢弃覆盖值即恢复本地配置
@@ -78,13 +80,13 @@ public final class TweaksConfigEntry<T> implements IModConfigSpec<T> {
         return overrideValue != null;
     }
 
-    public JsonElement toJson() {
-        return codec.toJson(localValue);
+    void writeJson(JsonWriter writer, String key) throws IOException {
+        codec.writeJson(writer, key, localValue);
     }
 
-    public boolean loadJson(JsonElement element) {
+    public boolean loadValue(Object raw) {
         try {
-            localValue = codec.fromJson(element);
+            localValue = codec.fromRaw(raw);
             return true;
         } catch (IllegalArgumentException e) {
             return false;

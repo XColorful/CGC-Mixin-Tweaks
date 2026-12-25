@@ -1,12 +1,12 @@
 package dev.xcolorful.cgcmixin.tweaks.core.config;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonPrimitive;
+import com.google.gson.stream.JsonWriter;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.core.util.JsonUtils;
 import net.minecraft.network.FriendlyByteBuf;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,16 +78,14 @@ public final class ConfigValueCodecs {
         }
 
         @Override
-        public JsonElement toJson(Boolean value) {
-            return new JsonPrimitive(value);
+        public void writeJson(JsonWriter writer, String key, Boolean value) throws IOException {
+            JsonUtils.writeBoolean(writer, key, value);
         }
 
         @Override
-        public Boolean fromJson(JsonElement element) {
-            if (!element.isJsonPrimitive()) throw new IllegalArgumentException("Expected boolean");
-            JsonPrimitive primitive = element.getAsJsonPrimitive();
-            if (primitive.isBoolean()) return primitive.getAsBoolean();
-            if (primitive.isString()) return parse(primitive.getAsString());
+        public Boolean fromRaw(Object raw) {
+            if (raw instanceof Boolean bool) return bool;
+            if (raw instanceof String string) return parse(string);
             throw new IllegalArgumentException("Expected boolean");
         }
 
@@ -130,16 +128,14 @@ public final class ConfigValueCodecs {
         }
 
         @Override
-        public JsonElement toJson(Integer value) {
-            return new JsonPrimitive(value);
+        public void writeJson(JsonWriter writer, String key, Integer value) throws IOException {
+            JsonUtils.writeInt(writer, key, value);
         }
 
         @Override
-        public Integer fromJson(JsonElement element) {
-            if (!element.isJsonPrimitive()) throw new IllegalArgumentException("Expected integer");
-            JsonPrimitive primitive = element.getAsJsonPrimitive();
-            if (primitive.isNumber()) return clamp(primitive.getAsInt());
-            if (primitive.isString()) return parse(primitive.getAsString());
+        public Integer fromRaw(Object raw) {
+            if (raw instanceof Number number) return clamp(number.intValue());
+            if (raw instanceof String string) return parse(string);
             throw new IllegalArgumentException("Expected integer");
         }
 
@@ -187,16 +183,15 @@ public final class ConfigValueCodecs {
         }
 
         @Override
-        public JsonElement toJson(Double value) {
-            return new JsonPrimitive(value);
+        public void writeJson(JsonWriter writer, String key, Double value) throws IOException {
+            writer.name(key);
+            JsonUtils.writeObject(writer, value);
         }
 
         @Override
-        public Double fromJson(JsonElement element) {
-            if (!element.isJsonPrimitive()) throw new IllegalArgumentException("Expected number");
-            JsonPrimitive primitive = element.getAsJsonPrimitive();
-            if (primitive.isNumber()) return clamp(primitive.getAsDouble());
-            if (primitive.isString()) return parse(primitive.getAsString());
+        public Double fromRaw(Object raw) {
+            if (raw instanceof Number number) return clamp(number.doubleValue());
+            if (raw instanceof String string) return parse(string);
             throw new IllegalArgumentException("Expected number");
         }
 
@@ -240,16 +235,14 @@ public final class ConfigValueCodecs {
         }
 
         @Override
-        public JsonElement toJson(String value) {
-            return new JsonPrimitive(value);
+        public void writeJson(JsonWriter writer, String key, String value) throws IOException {
+            JsonUtils.writeString(writer, key, value);
         }
 
         @Override
-        public String fromJson(JsonElement element) {
-            if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
-                throw new IllegalArgumentException("Expected string");
-            }
-            return element.getAsString();
+        public String fromRaw(Object raw) {
+            if (raw instanceof String string) return string;
+            throw new IllegalArgumentException("Expected string");
         }
 
         @Override
@@ -286,16 +279,14 @@ public final class ConfigValueCodecs {
         }
 
         @Override
-        public JsonElement toJson(E value) {
-            return new JsonPrimitive(value.name());
+        public void writeJson(JsonWriter writer, String key, E value) throws IOException {
+            JsonUtils.writeString(writer, key, value.name());
         }
 
         @Override
-        public E fromJson(JsonElement element) {
-            if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
-                throw new IllegalArgumentException("Expected enum name for " + type.getSimpleName());
-            }
-            return parse(element.getAsString());
+        public E fromRaw(Object raw) {
+            if (raw instanceof String string) return parse(string);
+            throw new IllegalArgumentException("Expected enum name for " + type.getSimpleName());
         }
 
         @Override
@@ -332,21 +323,19 @@ public final class ConfigValueCodecs {
         }
 
         @Override
-        public JsonElement toJson(List<String> value) {
-            JsonArray array = new JsonArray();
-            for (String element : value) array.add(element);
-            return array;
+        public void writeJson(JsonWriter writer, String key, List<String> value) throws IOException {
+            JsonUtils.writeStringList(writer, key, value);
         }
 
         @Override
-        public List<String> fromJson(JsonElement element) {
-            if (!element.isJsonArray()) throw new IllegalArgumentException("Expected string list");
-            List<String> values = new ArrayList<>();
-            for (JsonElement child : element.getAsJsonArray()) {
-                if (!child.isJsonPrimitive() || !child.getAsJsonPrimitive().isString()) {
+        public List<String> fromRaw(Object raw) {
+            if (!(raw instanceof List<?> list)) throw new IllegalArgumentException("Expected string list");
+            List<String> values = new ArrayList<>(list.size());
+            for (Object element : list) {
+                if (!(element instanceof String string)) {
                     throw new IllegalArgumentException("Expected string list element");
                 }
-                values.add(child.getAsString());
+                values.add(string);
             }
             return values;
         }

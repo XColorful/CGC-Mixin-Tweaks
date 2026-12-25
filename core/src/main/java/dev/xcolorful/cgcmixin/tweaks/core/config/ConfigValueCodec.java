@@ -1,9 +1,11 @@
 package dev.xcolorful.cgcmixin.tweaks.core.config;
 
-import com.google.gson.JsonElement;
+import com.google.gson.stream.JsonWriter;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.tweaks.core.api.annotation.PureAiGenerated;
 import net.minecraft.network.FriendlyByteBuf;
+
+import java.io.IOException;
 
 /**
  * 单个配置值的 JSON 与网络编码规则
@@ -14,9 +16,9 @@ public interface ConfigValueCodec<T> {
 
     int networkId();
 
-    JsonElement toJson(T value);
+    void writeJson(JsonWriter writer, String key, T value) throws IOException;
 
-    T fromJson(JsonElement element);
+    T fromRaw(Object raw);
 
     void write(FriendlyByteBuf buffer, T value);
 

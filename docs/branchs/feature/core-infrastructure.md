@@ -19,9 +19,9 @@
 
 ### F01 配置系统（JSON / 同步 / 迁移）
 
-- **配置载体**：不引入 YACL 或其它依赖、离线可编译；不再注册 Forge `ModConfig`（旧 `config/cgcmtweaks-server.toml` 不再读取）。`TweaksConfig` 仍通过 CGC `IModConfigSpec` / `IModConfigSpecBuilder` 接口定义全部现有配置项与默认值，由 `TweaksConfigBuilder` 注册到 `TweaksConfigStore`，持久化为 `config/tacztweaks.json`（`version: 1`）；全部既有路径与 getter 不变，F07–F09、F14、F22、F26、F34–F46、F48–F59 读取逻辑无需修改。
+- **配置载体**：不引入 YACL 或其它依赖、离线可编译；不再注册 Forge `ModConfig`（旧 `config/cgcmtweaks-server.toml` 不再读取）。`TweaksConfig` 仍通过 CGC `IModConfigSpec` / `IModConfigSpecBuilder` 接口定义全部现有配置项与默认值，由 `TweaksConfigBuilder` 注册到 `TweaksConfigStore`，持久化为 `config/cgcmtweaks.json`（`version: 1`，JSON 读写复用 CGC `JsonUtils` 流式 `JsonReader` / `JsonWriter`，与 `ResourcePojo` 风格一致）；全部既有路径与 getter 不变，F07–F09、F14、F22、F26、F34–F46、F48–F59 读取逻辑无需修改。
 - **JSON 持久化与 V2 迁移**：
-  - `TweaksConfigStore` 按点分路径读写嵌套 JSON 对象（也兼容平铺点分键名）；支持布尔、整数/范围、浮点/范围、字符串、枚举、字符串列表 6 类值；越界数值夹取、类型非法/枚举未知时保留默认并输出告警日志；非法 JSON/非对象根节点不覆盖原文件；高于当前版本的配置只读不回写。
+  - `TweaksConfigStore` 通过 CGC `JsonUtils`（`JsonReader` / `JsonWriter`）按点分路径读写嵌套 JSON 对象（也兼容平铺点分键名）；支持布尔、整数/范围、浮点/范围、字符串、枚举、字符串列表 6 类值；越界数值夹取、类型非法/枚举未知时保留默认并输出告警日志；非法 JSON/非对象根节点不覆盖原文件；高于当前版本的配置只读不回写。
   - `TweaksConfigMigration` 在 `version < 1` 时尝试读取 TaCZ Tweaks V2 旧键名：`gun.*`、`tweaks.*`、`crawl.*`、`modifiers.<key>.*` 映射到当前 `gameplay.*`、`audioAndVisuals.*`、`keyActions.*`、`general.*`、`balancing.*`；`gun.manualBolting` 布尔值转换为 `DISABLED` / `ENABLED`；无对应项的旧键忽略，不阻塞启动；加载后写回 `version: 1`。
 - **同步框架**：
   - `TweaksConfigEntry` 区分本地值与服务端覆盖值，`get()` 在存在覆盖值时返回覆盖值；`TweaksConfigStore` 维护 `syncedWithServer`。
@@ -53,7 +53,7 @@
 
 ## 配置新增
 
-无新增配置项；原有配置项路径与默认值保持不变，配置载体由 `config/cgcmtweaks-server.toml` 改为 `config/tacztweaks.json`（`version: 1`），并支持读取 TaCZ Tweaks V2 旧键名 JSON 迁移。
+无新增配置项；原有配置项路径与默认值保持不变，配置载体由 `config/cgcmtweaks-server.toml` 改为 `config/cgcmtweaks.json`（`version: 1`），并支持读取 TaCZ Tweaks V2 旧键名 JSON 迁移。
 
 ## 待测试项与测试状态
 
@@ -92,4 +92,5 @@
 
 ## 变更日志
 
-- 2026-12-25：初始化分支；实现 F01 JSON 配置载体（`config/tacztweaks.json`，`version=1`，V2 旧键名迁移）、配置同步框架（登录下发、权限 2 客户端提交、断线恢复本地）与客户端配置指令；完成 F02 五类网络消息评估（配置同步实现 ID 69/70，声音广播由 F49 覆盖，滑铲/airspace/声音物理提示阻塞）；更新文档、测试清单与 Wiki（`0.0.0`.18，本地 Wiki 提交 `1e2af88`）；编译与重混淆通过，待游戏内测试。
+- 2026-12-25：初始化分支；实现 F01 JSON 配置载体（`config/cgcmtweaks.json`，`version=1`，V2 旧键名迁移）、配置同步框架（登录下发、权限 2 客户端提交、断线恢复本地）与客户端配置指令；完成 F02 五类网络消息评估（配置同步实现 ID 69/70，声音广播由 F49 覆盖，滑铲/airspace/声音物理提示阻塞）；更新文档、测试清单与 Wiki（`0.0.0`.18，本地 Wiki 提交 `1e2af88`）；编译与重混淆通过，待游戏内测试。
+- 2026-12-25：按审查意见（`NeedHumanReview#todo`）将配置文件名改为 `config/cgcmtweaks.json`，JSON 读写改用 CGC `JsonUtils` 流式 `JsonReader` / `JsonWriter`（与 `ResourcePojo` 一致）；已在专用服务端验证首次生成、V2 旧键名迁移、非法值回退与非法 JSON 不覆盖原文件，Wiki 更新至 `0.0.0`.20 / 调试指令 `0.0.0`.3。

@@ -1,7 +1,7 @@
 [English](#English)
 
 # 功能说明
-> wiki 版本：`0.0.0`.19
+> wiki 版本：`0.0.0`.20
 
 本模组需要与 [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) 一同安装，且服务端与客户端都需要安装本模组。
 
@@ -9,7 +9,7 @@
 
 | 编号 | 功能 | 说明 |
 | --- | --- | --- |
-| F01 | 配置系统（JSON / 迁移 / 同步） | 配置持久化于 `config/tacztweaks.json`（`version=1`），支持 TaCZ Tweaks V2 旧键名迁移；登录时下发服务端配置，断线恢复本地配置，权限等级 2 客户端可提交修改服务端配置；不包含 YACL 图形界面，使用客户端指令 `/cgcmtweaks config get\|set` 查看与修改（见[调试指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command)） |
+| F01 | 配置系统（JSON / 迁移 / 同步） | 配置持久化于 `config/cgcmtweaks.json`（`version=1`），支持 TaCZ Tweaks V2 旧键名迁移；登录时下发服务端配置，断线恢复本地配置，权限等级 2 客户端可提交修改服务端配置；不包含 YACL 图形界面，使用客户端指令 `/cgcmtweaks config get\|set` 查看与修改（见[调试指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command)） |
 | F02 | 网络消息与同步框架 | 复用 CGC 消息通道注册配置同步消息（C2S ID 69 / S2C ID 70）；第一人称枪声广播由 F49 实现；滑铲状态、airspace 音效与声音物理缺失提示分别阻塞于 F47 / F63 / F68 |
 | F03 | 自定义属性系统 | 注册 `cgcmtweaks:stats.damage`（枪械伤害属性，随枪械修饰缓存更新并缩放子弹伤害，在枪械工具提示中显示）、能力布尔属性 `capability.enabled` / `capability.shooting` / `capability.reloading` / `capability.refitting` 与操作布尔属性 `handling.shoot_while_sprinting` / `handling.sprint_while_reloading`（0/1 数值，默认值来自配置 `gameplay.handling.shootWhileSprinting` / `reloadWhileSprinting`，可用 `/attribute` 修改） |
 | F04 | 缴械效果（Disarm） | 注册状态效果 `cgcmtweaks:disarm`。持有期间服务端与客户端均禁止瞄准/缩放、拉栓、趴下、近战、换弹、切换开火模式、射击、检视、改装与配件装卸；该效果为标记效果，不能通过牛奶等常规方式清除 |
@@ -50,7 +50,7 @@
 
 ## 配置
 
-配置文件：`config/tacztweaks.json`（JSON，`version=1`；服务端配置，登录时下发客户端，客户端断线后恢复本地配置；兼容 TaCZ Tweaks V2 旧键名迁移；旧 `config/cgcmtweaks-server.toml` 不再使用）。
+配置文件：`config/cgcmtweaks.json`（JSON，`version=1`；服务端配置，登录时下发客户端，客户端断线后恢复本地配置；兼容 TaCZ Tweaks V2 旧键名迁移；旧 `config/cgcmtweaks-server.toml` 不再使用）。
 
 权限等级 2 的客户端可通过 `/cgcmtweaks config set <路径> <值>` 修改服务端配置并广播给所有客户端；未连接服务端时修改本地配置（详见[调试指令](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command)）。
 
@@ -122,7 +122,7 @@
 布尔属性使用 0/1 数值；在枪械工具提示中，被修改的布尔属性以启用 / 禁用（`Enabled` / `Disabled`）专用格式显示。
 
 # English
-> wiki version: `0.0.0`.19
+> wiki version: `0.0.0`.20
 
 This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun-Continued) and must be installed on both the server and the client.
 
@@ -130,7 +130,7 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 
 | ID | Feature | Description |
 | --- | --- | --- |
-| F01 | Config system (JSON / migration / sync) | Persists config to `config/tacztweaks.json` (`version=1`) with TaCZ Tweaks V2 key-name migration; pushes server config on login, restores local config on disconnect, and lets permission level 2 clients submit server config updates; no YACL GUI — use the client command `/cgcmtweaks config get\|set` (see [Debug command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command#English)) |
+| F01 | Config system (JSON / migration / sync) | Persists config to `config/cgcmtweaks.json` (`version=1`) with TaCZ Tweaks V2 key-name migration; pushes server config on login, restores local config on disconnect, and lets permission level 2 clients submit server config updates; no YACL GUI — use the client command `/cgcmtweaks config get\|set` (see [Debug command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command#English)) |
 | F02 | Network messages and sync framework | Reuses the CGC message channel for config sync messages (C2S ID 69 / S2C ID 70); first-person gun sound broadcast is covered by F49; slide state, airspace sounds and sound-physics notice remain blocked by F47 / F63 / F68 |
 | F03 | Custom attribute system | Registers `cgcmtweaks:stats.damage` (gun damage attribute, refreshed from the gun modifier cache and scaling bullet damage, shown in gun tooltips), capability boolean attributes `capability.enabled` / `capability.shooting` / `capability.reloading` / `capability.refitting` and handling boolean attributes `handling.shoot_while_sprinting` / `handling.sprint_while_reloading` (0/1 values, defaults from config `gameplay.handling.shootWhileSprinting` / `reloadWhileSprinting`, editable with `/attribute`) |
 | F04 | Disarm effect | Registers status effect `cgcmtweaks:disarm`. While active, both server and client block aiming/zooming, bolting, going prone, melee, reloading, switching fire mode, shooting, inspecting, refitting and attachment install/removal; it is a flag effect and cannot be removed by milk or other regular means |
@@ -171,7 +171,7 @@ This mod requires [Custom Gun Continued](https://github.com/XColorful/Custom-Gun
 
 ## Configuration
 
-Config file: `config/tacztweaks.json` (JSON, `version=1`; server config pushed to clients on login, clients restore local config on disconnect; TaCZ Tweaks V2 key-name migration is supported; the old `config/cgcmtweaks-server.toml` is no longer used).
+Config file: `config/cgcmtweaks.json` (JSON, `version=1`; server config pushed to clients on login, clients restore local config on disconnect; TaCZ Tweaks V2 key-name migration is supported; the old `config/cgcmtweaks-server.toml` is no longer used).
 
 Clients with permission level 2 can modify the server config and broadcast it to all clients via `/cgcmtweaks config set <path> <value>`; when not connected to a server the command edits the local config (see [Debug command](https://github.com/XColorful/CGC-Mixin-Tweaks/wiki/Debug-command#English)).
 
