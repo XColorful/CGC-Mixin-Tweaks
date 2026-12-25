@@ -39,12 +39,6 @@
 属性 ID（命名空间 `cgcmtweaks:`）：`stats.damage`、`capability.enabled`、`capability.shooting`、`capability.reloading`、`capability.refitting`、`handling.shoot_while_sprinting`、`handling.sprint_while_reloading`。
 可用原版 `/attribute` 指令测试（例如 `/attribute @s cgcmtweaks:capability.shooting base set 0`，恢复时 `base set 1` 或 `base reset`；`/attribute @s cgcmtweaks:stats.damage modifier add cgcmtweaks:test 2 multiply` 等，移除用 `modifier remove cgcmtweaks:test`）；专用服务器需双端安装本模组。
 
-- [ ] 属性注册：进入世界后执行 `/attribute @s cgcmtweaks:capability.enabled get` 等 7 个属性均能查询到（默认值：伤害为 `1`，6 个布尔属性为 `0` 或 `1`，其中配置默认均为 `true` 时按 `1`）；`/attribute` 补全列表或标签页切换正常，无 Mixin 应用失败日志
-- [ ] 工具提示：主手持枪并打开物品栏悬停枪械物品，提示框基础信息区域显示 “伤害：<数值>”（英文 `Damage: <数值>`），数值与当前枪械伤害（含配件/开火模式修正，开启 `balancing.damage` 时按修正后数值）一致；通过 `/attribute @s cgcmtweaks:capability.shooting base set 0` 修改后，提示框追加 “可射击：禁用”（绿色/红色专用格式），恢复后该行消失
-- [ ] `capability.enabled`：`/attribute @s cgcmtweaks:capability.enabled base set 0` 后无法射击、瞄准、拉栓、换弹、近战、趴下、切开火模式、缩放、检视、打开改装界面与卸弹（行为与缴械效果一致）；恢复 `1` 后全部恢复
-- [ ] `capability.shooting`：`base set 0` 后无法射击与开火，仍可瞄准/换弹/改装；恢复 `1` 后可正常射击；专用服务器上绕过客户端发送射击请求仍被服务端拒绝
-- [ ] `capability.reloading`：`base set 0` 后按换弹键不开始换弹（客户端无换弹动画、服务端拒绝），射击仍正常；恢复 `1` 后换弹正常
-- [ ] `capability.refitting`：`base set 0` 后按改装键无法打开改装界面，改装界面内的配件安装/卸载消息也被拒绝（重开后仍无法打开）；恢复 `1` 后改装恢复正常
 - [ ] `handling.shoot_while_sprinting` 个体覆盖：默认（配置 `true`）下冲刺时可射击；`/attribute @s cgcmtweaks:handling.shoot_while_sprinting base set 0` 后冲刺中无法射击（客户端拦截且服务端拒绝），停止冲刺后可射击；恢复后恢复冲刺射击。将配置 `gameplay.handling.shootWhileSprinting` 设为 `false` 并重启后默认禁止冲刺射击，此时把该属性 `base reset` 后设为 `1`（或添加 modifier）可个体放行
 - [ ] `handling.sprint_while_reloading` 个体覆盖：默认（配置 `true`）下换弹时可继续冲刺且换弹不被打断；`/attribute @s cgcmtweaks:handling.sprint_while_reloading base set 0` 后换弹期间尝试冲刺被阻止（换弹继续）；恢复后恢复冲刺换弹。将配置 `gameplay.handling.reloadWhileSprinting` 设为 `false` 并重启后默认禁止换弹时冲刺，此时把该属性设为 `1` 可个体放行；专用服务器双端行为一致
 - [ ] `stats.damage` 伤害属性：对生物射击记录基础伤害；`/attribute @s cgcmtweaks:stats.damage modifier add cgcmtweaks:test 1 multiply` 后同一枪械对同一目标伤害约为基础值的 2 倍，工具提示伤害同步翻倍；`modifier add cgcmtweaks:test2 5 addition` 等其他 modifier 生效；移除 modifier 后伤害与提示恢复。切换枪械/安装或卸载配件/切换开火模式后属性基础值更新为新枪械缓存伤害（`/attribute @s cgcmtweaks:stats.damage get` 与提示一致）
@@ -301,17 +295,7 @@
 
 ## 堆积测试
 
-### 来源：`feature/status-effects-and-command`
-
-> 归档记录：[docs/branchs/feature/status-effects-and-command.md](docs/branchs/feature/status-effects-and-command.md)
-
-#### F04 缴械（Disarm）
-
-- [x] 牛奶等常规方式不能清除该效果
-
-#### F06 指令 `/cgcmtweaks refill_ammo`
-
-- [x] 无权限（权限等级 < 2）执行被拒绝
+（无）
 
 ## 调试指令
 

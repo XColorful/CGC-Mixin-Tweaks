@@ -5,7 +5,7 @@
 
 - **基线分支**：`core1.20.1`（基线提交 `9874ce0`）
 - **当前分支**：`feature/attribute-system`
-- **开发状态**：已完成 F03 自定义属性系统（7 个属性、能力/操作属性门控、伤害属性与枪械工具提示、2 个配置项与 V2 迁移）；代码与文档已构建，待游戏内手动测试
+- **开发状态**：已完成 F03 自定义属性系统（7 个属性、能力/操作属性门控、伤害属性与枪械工具提示、2 个配置项与 V2 迁移）；2026-12-25 首轮游戏内测试通过 6 项（属性注册、工具提示与 4 项能力门控）并归档，剩余 4 项待测试
 - **PR / 推送进度**：已推送 origin/feature/attribute-system、PR https://github.com/XColorful/CGC-Mixin-Tweaks/pull/9
 
 ## 处理记录
@@ -51,10 +51,19 @@
 - [x] 新增 Mixin 均已登记到 `cgcmtweaks.mixins.json` / `cgcmtweaksclient.mixins.json`，未新增美术/音频资源、未新增第三方依赖或 `implementation` / `runtimeOnly`
 - [x] `@NeedHumanReview(todo` 计数为 0
 
+### 已通过的游戏内手动测试（2026-12-25，已归档）
+
+- [x] 属性注册：进入世界后执行 `/attribute @s cgcmtweaks:capability.enabled get` 等 7 个属性均能查询到（默认值：伤害为 `1`，6 个布尔属性为 `0` 或 `1`，其中配置默认均为 `true` 时按 `1`）；`/attribute` 补全列表或标签页切换正常，无 Mixin 应用失败日志
+- [x] 工具提示：主手持枪并打开物品栏悬停枪械物品，提示框基础信息区域显示 “伤害：<数值>”（英文 `Damage: <数值>`），数值与当前枪械伤害（含配件/开火模式修正，开启 `balancing.damage` 时按修正后数值）一致；通过 `/attribute @s cgcmtweaks:capability.shooting base set 0` 修改后，提示框追加 “可射击：禁用”（绿色/红色专用格式），恢复后该行消失
+- [x] `capability.enabled`：`/attribute @s cgcmtweaks:capability.enabled base set 0` 后无法射击、瞄准、拉栓、换弹、近战、趴下、切开火模式、缩放、检视、打开改装界面与卸弹（行为与缴械效果一致）；恢复 `1` 后全部恢复
+- [x] `capability.shooting`：`base set 0` 后无法射击与开火，仍可瞄准/换弹/改装；恢复 `1` 后可正常射击；专用服务器上绕过客户端发送射击请求仍被服务端拒绝
+- [x] `capability.reloading`：`base set 0` 后按换弹键不开始换弹（客户端无换弹动画、服务端拒绝），射击仍正常；恢复 `1` 后换弹正常
+- [x] `capability.refitting`：`base set 0` 后按改装键无法打开改装界面，改装界面内的配件安装/卸载消息也被拒绝（重开后仍无法打开）；恢复 `1` 后改装恢复正常
+
 ### 待游戏内测试
 
-- F03 详细条目见根目录 [TESTING.md](../../../TESTING.md) `## 当前测试`（属性注册、工具提示、各能力门控、操作属性覆盖、伤害属性缩放与多人同步）。
-- 全部功能未做游戏内运行时验证，需按 `TESTING.md` 手动测试。
+- 已通过项见上方「已通过的游戏内手动测试」；剩余待测项（`handling.shoot_while_sprinting`、`handling.sprint_while_reloading`、`stats.damage` 与多人同步）见根目录 [TESTING.md](../../../TESTING.md) `## 当前测试`。
+- 剩余功能未做游戏内运行时验证，需按 `TESTING.md` 手动测试。
 - 新增平台 API 用法：`Forge` 属性注册复用 `IRegistrarFactory` / `BuiltInRegistries.ATTRIBUTE`（core 侧沿用既有 `ModStatusEffects` 模式），未引入新的平台侧封装需求。
 
 ## AI 标注统计
