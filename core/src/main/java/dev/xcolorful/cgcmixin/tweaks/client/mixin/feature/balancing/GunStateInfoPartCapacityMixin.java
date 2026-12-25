@@ -17,9 +17,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @PureAiGenerated
 @Mixin(value = GunStateInfoPart.class, remap = false)
 public abstract class GunStateInfoPartCapacityMixin {
-    @Redirect(method = "_buildAmmoCount", at = @At(value = "INVOKE",
+    @Redirect(method = "build", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/core/api/item/IGun;getMagAmmoLimit(Lnet/minecraft/world/item/ItemStack;)I"))
-    private static int cgcmtweaks$_buildAmmoCount$capacity(IGun iGun, ItemStack gunItem) {
+    private static int cgcmtweaks$build$capacity(IGun iGun, ItemStack gunItem) {
         return BalancingModifiers.evalCapacity(iGun.getMagAmmoLimit(gunItem));
     }
 }
