@@ -10,9 +10,7 @@ import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @NeedHumanReview
 @PureAiGenerated
@@ -37,15 +35,15 @@ public abstract class PlayerRendererMixin {
         return Mth.lerp(delta, start, end);
     }
 
-    @ModifyArgs(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
+    @Redirect(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
             at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
-    private void cgcmtweaks$setupRotations$smoothSwimTranslate(Args args) {
-        if (!TweaksConfig.smootherCrawlAnimation()) return;
+    private void cgcmtweaks$setupRotations$smoothSwimTranslate(PoseStack poseStack, float x, float y, float z) {
+        if (!TweaksConfig.smootherCrawlAnimation()) {
+            poseStack.translate(x, y, z);
+            return;
+        }
         float f = this.cgcmtweaks$swimAmount;
-        float y = args.get(1);
-        float z = args.get(2);
         // 与原版相同，仅处理 Y/Z；Y 额外扣除 -0.4 抵消趴伏时模型高度偏移
-        args.set(1, Mth.lerp(f, 0.0F, y - 0.4F));
-        args.set(2, Mth.lerp(f, 0.0F, z));
+        poseStack.translate(x, Mth.lerp(f, 0.0F, y - 0.4F), Mth.lerp(f, 0.0F, z));
     }
 }

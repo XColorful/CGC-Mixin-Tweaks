@@ -29,6 +29,6 @@
   - 客户端 Mixin：`client/mixin/feature/visual/smoothercrawlanimation/PlayerRendererMixin`（原版类，refmap 正常重映射）：
     - `@Redirect` `AbstractClientPlayer#isVisuallySwimming`：配置开启时在 `setupRotations` 的过渡分支内恒返回 `true`，使位移植在退出过渡期间也继续生效；
     - `@Redirect` `Mth#lerp`：记录该分支使用的 `swimAmount`（`f`）；
-    - `@ModifyArgs` `PoseStack#translate`：配置开启时将 Y 改为 `Mth.lerp(f, 0.0F, y - 0.4F)`、Z 改为 `Mth.lerp(f, 0.0F, z)`，与上游 TaCZ Tweaks 一致。
+    - `@Redirect` `PoseStack#translate`：配置开启时原样保留 X，将 Y 改为 `Mth.lerp(f, 0.0F, y - 0.4F)`、Z 改为 `Mth.lerp(f, 0.0F, z)`，与上游 TaCZ Tweaks 一致。上游用 MixinExtras `@ModifyArg`，此处改用 Mixin 原生 `@Redirect`（`@ModifyArgs` 生成的合成类 `org.spongepowered.asm.synthetic.args.Args$N` 在 Forge 1.20.1 的 ModLauncher 模块类加载器下无法加载，会导致 `NoClassDefFoundError: Args$1` 并破坏实体渲染器注册）。
   - 已在 `cgcmtweaksclient.mixins.json` 登记；关闭配置后三个注入均原样返回，恢复原版行为。
 - **作用范围与限制**：mixin 未限定枪械或 CGC Prone 状态，作用于所有 `PlayerRenderer#setupRotations` 的游泳 / 趴下姿态过渡，因此同时平滑 CGC Prone 与原版游泳（含非枪械游泳）；这与上游 TaCZ Tweaks 直接无差别作用于原版 `PlayerRenderer` 的行为一致。未按 CGC Prone 限定是因为退出趴下时强制姿态已被清除（`isVisuallySwimming` 转假），且远程玩家的 `forcedPose` 不可用于区分 CGC Prone 与原版游泳；如不希望影响原版游泳可通过配置关闭。该功能只改位移植，不改变旋转、瞄准姿态、第一人称渲染或判定逻辑。
