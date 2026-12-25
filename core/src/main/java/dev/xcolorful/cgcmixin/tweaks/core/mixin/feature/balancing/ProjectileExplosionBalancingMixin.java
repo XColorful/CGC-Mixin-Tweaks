@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @PureAiGenerated
 @Mixin(targets = "dev.xcolorful.customgun.core.projectile.impact._TempExplode$ProjectileExplosion", remap = false)
 public abstract class ProjectileExplosionBalancingMixin {
-    @Redirect(method = "explode", at = @At(value = "INVOKE",
+    @Redirect(method = "m_46061_", at = @At(value = "INVOKE",
             target = "Ldev/xcolorful/customgun/core/util/EntityUtils;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
     private static boolean cgcmtweaks$explode$playerExplosionDamage(Entity entity, DamageSource source, float amount) {
         if (entity instanceof Player) {
